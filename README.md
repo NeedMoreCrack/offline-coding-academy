@@ -1,3 +1,11 @@
+## Live Demo
+
+🌐 [Offline Coding Academy](https://needmorecrack.github.io/offline-coding-academy/)
+
+無須安裝、無須註冊、無須後端伺服器，開啟瀏覽器即可開始學習。
+
+支援瀏覽器端程式碼執行，完成資源快取後可離線使用。
+
 # Offline Coding Academy
 
 ![Version](https://img.shields.io/badge/version-0.3.0-blue)
