@@ -1,6 +1,6 @@
 # Offline Coding Academy
 
-![Version](https://img.shields.io/badge/version-0.4.2-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 ![Vue](https://img.shields.io/badge/Vue-3-42b883)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178c6)
 ![WebAssembly](https://img.shields.io/badge/WebAssembly-WASM-654ff0)
@@ -17,7 +17,7 @@
 
 Offline Coding Academy 是以繁體中文為主、面向零基礎學習者的純前端程式設計學習平台。結合課程、Monaco Editor、真實瀏覽器端執行環境及互動式資料結構圖解，讓學習者在同一個工作區理解概念、修改程式、觀察結果。
 
-目前為 **v0.4.2 開發預覽版**，原始碼公開；專案自身的正式開源授權尚待擁有者決定。第三方元件仍適用其各自授權。
+目前為 **v0.5.0 開發預覽版（待本機驗收及部署）**，原始碼公開；專案自身的正式開源授權尚待擁有者決定。第三方元件仍適用其各自授權。
 
 ## 功能特色
 
@@ -27,7 +27,8 @@ Offline Coding Academy 是以繁體中文為主、面向零基礎學習者的純
 - 標準輸入、輸出、編譯診斷及程式結束代碼（依執行環境而異）。
 - 資料結構互動圖解、演算法步驟、部分課程練習及測資。
 - 本機學習進度、草稿與介面偏好保存。
-- PWA 離線支援、Clang 資源按需載入及快取明細檢查。
+- PWA 離線支援、Clang 手動下載／清除及進度、快取明細與獨立網站連線探測。
+- 全站介面文字大小設定（Monaco 與 Terminal 維持獨立字體設定；SVG 圖解維持比例）。
 
 ## 語言支援
 
@@ -101,9 +102,11 @@ pnpm preview
 3. 點擊「檢查離線狀態」，確認 MemFS、Sysroot 及任一完整 Clang/LLD 組合已快取。非同步寫入可能晚於執行結束，必要時再次檢查。
 4. 中斷網路，普通重新整理網頁，再以新程式碼測試。
 
-檢查按鈕只讀取快取，不會下載或清除資源。4/6 若為完整組合即可，不要求兩種編譯器變體都存在。瀏覽器可能清除網站資料，離線可用性不保證永久保留。詳見 [離線使用指南](docs/OFFLINE.md)。
+右上角「離線資源」可展開管理面板；Clang 可選擇一般版、相容版或兩組，下載後等待 Cache.put 完成，亦可清除本網站 Clang 二進位快取。其他語言仍由預快取管理。檢查按鈕本身只讀取快取。4/6 若為完整組合即可，不要求兩種編譯器變體都存在。瀏覽器可能清除網站資料，離線可用性不保證永久保留。詳見 [離線使用指南](docs/OFFLINE.md)。
 
 ## 測試狀態
+
+v0.5.0 新增網路狀態、字體設定、Clang 手動快取及清除測試，尚待完整 Vue/Vite 與 Playwright 驗收。下列為已部署 v0.4.2 的歷史基準，不代表新版測試結果。
 
 v0.4.2 本機驗收（2026-11-29）：Vitest 5 通過；Playwright 26 通過、2 略過、0 失敗。Chromium 14/14，Firefox 12 通過、2 略過。已驗證 C/C++ 編譯、標準輸入、錯誤診斷、逾時及離線按鈕；Chromium 離線編譯與 Python 離線執行通過。Firefox C/C++ 正式網站斷網實測成功（v0.4.1），兩項 Firefox 離線自動化案例仍略過。v0.4.2 正式網站已確認 C/C++ 執行與快取明細。
 
@@ -147,6 +150,8 @@ offline-coding-academy/
 - [開發指南](docs/DEVELOPMENT.md)
 - [Clang Runtime](docs/CLANG-RUNTIME.md)
 - [開發路線](docs/ROADMAP.md)
+- [Go / Rust 編譯器研究](docs/COMPILER-RESEARCH.md)
+- [v0.5.0 驗收指南](docs/V0.5.0-VALIDATION.md)
 - [貢獻指南](CONTRIBUTING.md)
 - [安全性說明](SECURITY.md)
 - [第三方授權聲明](THIRD_PARTY_NOTICES.md)

@@ -32,3 +32,7 @@ Firefox 略過 Clang cached offline compilation 與 offline reload and Python ex
 - 確認 GitHub Actions、正式網站版本與子路徑資源。
 - 線上準備資源、確認 Service Worker、斷網普通重新整理、執行新程式。
 - 執行 `pnpm audit` 並稽核非 npm WASM 資源及第三方授權；過往 audit 結果非本次證明。
+
+## v0.5.0 新增測試（尚未執行完整套件）
+
+`src/__tests__/offlineResourceManager.spec.ts` 驗證組合配對、子目錄 URL、下載檔頭與大小。`e2e/foundation.spec.ts` 驗證網路狀態（線上、離線、本站無法連線、恢復）、字體持久化、明確寫入 Clang 快取、Chromium 斷網編譯及清除範圍。Firefox 仍須手動做真實斷網驗收。既有 5 項 Vitest 及 28 項 Playwright 測試均保留，預期新增 3 項單元測試與 6 項瀏覽器案例；實際結果以本機測試為準。

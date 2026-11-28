@@ -1,0 +1,80 @@
+import { test, expect } from '@playwright/test'
+
+test.describe('network indicator without cached probe',()=>{
+  test.use({serviceWorkers:'block'})
+  test('distinguishes browser offline from unreachable origin and recovers',async({page})=>{
+    await page.addInitScript(()=>Object.defineProperty(navigator,'onLine',{value:true,configurable:true}))
+    const pattern=/\/network-check\.txt\?/
+    await page.route(pattern,route=>route.fulfill({status:200,contentType:'text/plain',body:'oca-network-probe-v1'}))
+    await page.goto('/')
+    const status=page.getByTestId('network-status')
+    await expect(status).toHaveText('線上')
+    await page.evaluate(()=>{Object.defineProperty(navigator,'onLine',{value:false,configurable:true});window.dispatchEvent(new Event('offline'))})
+    await expect(status).toHaveText('離線')
+    await page.unroute(pattern)
+    await page.route(pattern,route=>route.abort())
+    await page.evaluate(()=>{Object.defineProperty(navigator,'onLine',{value:true,configurable:true});window.dispatchEvent(new Event('online'))})
+    await expect(status).toHaveText('網站無法連線')
+    await page.unroute(pattern)
+    await page.route(pattern,route=>route.fulfill({status:200,contentType:'text/plain',body:'oca-network-probe-v1'}))
+    await page.getByRole('button',{name:'重新檢查網站連線'}).click()
+    await expect(status).toHaveText('線上')
+  })
+})
+
+test('UI font setting persists without changing editor font',async({page})=>{
+  await page.goto('/')
+  await page.getByRole('button',{name:'介面設定'}).click()
+  const slider=page.getByLabel('介面字體',{exact:true})
+  await slider.focus()
+  await slider.press('End')
+  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).fontSize)).toBe('22px')
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('oca-v4-settings')??'{}').font)).toBe(16)
+  await page.reload()
+  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).fontSize)).toBe('22px')
+  await page.getByRole('button',{name:'介面設定'}).click()
+  await page.getByRole('button',{name:'恢復預設'}).click()
+  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).fontSize)).toBe('16px')
+})
+
+test('Clang explicit download waits for committed cache, offline run and scoped removal',async({page,context,browserName})=>{
+  test.setTimeout(300000)
+  await page.goto('/')
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller),{timeout:90000}).toBe(true)
+  await expect(page.getByTestId('network-status')).toHaveText('線上',{timeout:30000})
+  await page.getByRole('button',{name:'離線資源',exact:true}).click()
+  const details=page.getByRole('region',{name:'離線資源明細'})
+  const download=details.getByRole('button',{name:'下載 Clang 離線資源'})
+  await expect(download).toBeEnabled()
+  await download.click()
+  await expect(details).toContainText('所選資源已寫入快取',{timeout:180000})
+  await expect(details).toContainText('100%（4 / 4 個檔案已確認）')
+  await expect(details).toContainText('必要資源已快取')
+  const core=async()=>page.evaluate(async()=> (await caches.keys()).filter(n=>n.startsWith('workbox-precache-')).sort())
+  const previousCore=await core()
+  expect(previousCore.length).toBeGreaterThan(0)
+  if(browserName==='chromium'){
+    await context.setOffline(true)
+    try{
+      await page.reload()
+      await expect(page.getByTestId('network-status')).toHaveText('離線',{timeout:25000})
+      // Simulate an enabled network adapter with no actual route to the site.
+      await page.evaluate(()=>Object.defineProperty(navigator,'onLine',{value:true,configurable:true}))
+      await page.getByRole('button',{name:'重新檢查網站連線'}).click()
+      await expect(page.getByTestId('network-status')).toHaveText('網站無法連線',{timeout:25000})
+      await page.evaluate(()=>Reflect.deleteProperty(navigator,'onLine'))
+      await page.getByLabel('程式語言').selectOption('C++')
+      await page.getByRole('button',{name:'▶ 執行',exact:true}).click()
+      await expect(page.locator('.terminal .section-head')).toContainText('SUCCESS',{timeout:130000})
+    }finally{await context.setOffline(false)}
+  }
+  // Keep Firefox's manual offline acceptance policy from the existing suite.
+  await page.getByRole('button',{name:'離線資源',exact:true}).click()
+  const clear=details.getByRole('button',{name:'清除 Clang 快取'})
+  await expect(clear).toBeEnabled()
+  page.once('dialog',dialog=>dialog.accept())
+  await clear.click()
+  await expect(details).toContainText('已清除本網站 C/C++ 二進位資源')
+  await expect(details).toContainText('Clang 快取：0 / 6')
+  expect(await core()).toEqual(previousCore)
+})
