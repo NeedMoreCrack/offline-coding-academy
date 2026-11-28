@@ -1,0 +1,20 @@
+{
+  "tag": "v0.1.0",
+  "files": {
+    "shared.js": "27585644f3d8f6a77de392ad98e17b9c195118262a8fa8a3b1e254964d267e4e",
+    "compiler-bridge.js": "33f5dfc3b0663f3bd748e0b48266bda0f5062201c21f6b31e4622e219ac341c1",
+    "error-parser.js": "bb86b456ab519bf50b9dff5e05f199487ad1dc2715dcad29288651acf9144b48",
+    "memfs/memfs.c": "7a417a9183f9cedb923d2d2c14963ae4d651cd94991678704cf89be4486102c0",
+    "memfs/stb_sprintf.h": "2f985eb41aae52d1853fe4f90693bb899305d734e04ecad9346356037873d3f7"
+  },
+  "patches": [
+    {
+      "before": "  async compile(options) {\n    const input = options.input;\n    const contents = options.contents;\n    const obj = options.obj;\n    const opt = options.opt || '2';\n\n    await this.ready;\n    this.memfs.addFile(input, contents);\n    const clang = await this.getModule(this.clangFilename);\n    return await this.run(clang, 'clang', '-cc1', '-emit-obj',\n                          ...this.clangCommonArgs, '-O2', '-o', obj, '-x',\n                          'c++', input);\n  }\n\n",
+      "after": "  async compile(options) {\n    const input = options.input;\n    const contents = options.contents;\n    const obj = options.obj;\n\n    // 根據副檔名判斷語言\n    const isC = input.endsWith('.c');\n    const language = isC ? 'c' : 'c++';\n    const standard = isC ? 'c17' : 'c++23';\n\n    await this.ready;\n\n    this.memfs.addFile(input, contents);\n\n    const clang = await this.getModule(\n        this.clangFilename\n    );\n\n    // C 語言不應載入 C++ 標頭檔路徑\n    const commonArgs = [];\n\n    for (let i = 0; i < this.clangCommonArgs.length; i++) {\n        const arg = this.clangCommonArgs[i];\n\n        if (\n            isC &&\n            arg === '-internal-isystem' &&\n            this.clangCommonArgs[i + 1]?.includes('/c++/')\n        ) {\n            i++;\n            continue;\n        }\n\n        commonArgs.push(arg);\n    }\n\n    return await this.run(\n        clang,\n        'clang',\n        '-cc1',\n        '-emit-obj',\n        ...commonArgs,\n        '-O2',\n        '-o',\n        obj,\n        '-x',\n        language,\n        `-std=${standard}`,\n        input\n    );\n  }\n\n"
+    },
+    {
+      "before": "  async link(obj, wasm) {\n    const stackSize = 1024 * 1024;\n\n    const libdir = this.lldLibdir;\n    const crt1 = `${libdir}/crt1.o`;\n    await this.ready;\n    const lld = await this.getModule(this.lldFilename);\n    return await this.run(\n        lld, 'wasm-ld', ...this.lldFlags,\n        '-z', `stack-size=${stackSize}`, `-L${libdir}`, crt1, obj,\n        ...this.lldLibs, '-o', wasm)\n  }\n\n",
+      "after": "  async link(obj, wasm) {\n    const stackSize = 1024 * 1024;\n    const libdir = this.lldLibdir;\n    const crt1 = `${libdir}/crt1.o`;\n\n    const isC = obj.endsWith('.c.o');\n\n    const libs = isC\n      ? this.lldLibs.filter(\n          lib => lib !== '-lc++' &&\n                lib !== '-lc++abi'\n      )\n      : this.lldLibs;\n\n    await this.ready;\n\n  const lld = await this.getModule(\n      this.lldFilename\n    );\n\n    return await this.run(\n      lld,\n      'wasm-ld',\n      ...this.lldFlags,\n      '-z',\n      `stack-size=${stackSize}`,\n      `-L${libdir}`,\n      crt1,\n      obj,\n      ...libs,\n      '-o',\n      wasm\n    );\n  }\n\n"
+    }
+  ]
+}

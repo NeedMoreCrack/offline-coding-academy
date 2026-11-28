@@ -122,7 +122,8 @@
       "group": "03　資料結構",
       "title": "HashMap 雜湊映射",
       "sub": "以 key 對應 value，透過雜湊快速定位。",
-      "body": "<h3>核心觀念</h3><p>以 key 對應 value，透過雜湊快速定位。</p><h3>逐步理解</h3><p>新增 apple→2，再更新為 3。查找平均 O(1)，但碰撞與實作會影響最壞情況。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+      "body": "<h3>核心觀念</h3><p>以 key 對應 value，透過雜湊快速定位。</p><h3>逐步理解</h3><p>新增 apple→2，再更新為 3。查找平均 O(1)，但碰撞與實作會影響最壞情況。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "viz": "hashmap"
     },
     {
       "id": "set",
@@ -136,21 +137,24 @@
       "group": "03　資料結構",
       "title": "Tree 與 BST",
       "sub": "樹由根節點與子節點組成；二元搜尋樹左側較小、右側較大。",
-      "body": "<h3>核心觀念</h3><p>樹由根節點與子節點組成；二元搜尋樹左側較小、右側較大。</p><h3>逐步理解</h3><p>由根 8 搜尋 6，先往左到 4，再往右到 6。平衡時搜尋 O(log n)，退化時 O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+      "body": "<h3>核心觀念</h3><p>樹由根節點與子節點組成；二元搜尋樹左子樹所有鍵小於節點，右子樹所有鍵大於節點（此處不允許重複鍵）。</p><h3>逐步理解</h3><p>由根 8 搜尋 6，先往左到 4，再往右到 6。平衡時搜尋 O(log n)，退化時 O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "viz": "tree"
     },
     {
       "id": "heap",
       "group": "03　資料結構",
       "title": "Heap 最小堆積",
       "sub": "最小堆積的父節點不大於子節點，根節點是最小值。",
-      "body": "<h3>核心觀念</h3><p>最小堆積的父節點不大於子節點，根節點是最小值。</p><h3>逐步理解</h3><p>陣列索引 i 的子節點是 2i+1、2i+2。插入時向上交換，直到滿足堆積性質。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+      "body": "<h3>核心觀念</h3><p>最小堆積的父節點不大於子節點，根節點是最小值。</p><h3>逐步理解</h3><p>陣列索引 i 的子節點是 2i+1、2i+2。插入時向上交換，直到滿足堆積性質。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "viz": "heap"
     },
     {
       "id": "graph",
       "group": "03　資料結構",
       "title": "Graph 圖",
       "sub": "圖包含頂點與邊，可用鄰接串列描述相鄰關係。",
-      "body": "<h3>核心觀念</h3><p>圖包含頂點與邊，可用鄰接串列描述相鄰關係。</p><h3>逐步理解</h3><p>例如 A 連向 B、C，B 連向 D。無向圖須在兩端都記錄邊。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+      "body": "<h3>核心觀念</h3><p>圖包含頂點與邊，可用鄰接串列描述相鄰關係。</p><h3>逐步理解</h3><p>例如 A 連向 B、C，B 連向 D。無向圖須在兩端都記錄邊。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "viz": "graph"
     },
     {
       "id": "binary",
@@ -230,7 +234,8 @@
       "group": "04　演算法",
       "title": "Merge Sort 合併排序",
       "sub": "分治法：拆成兩半，再合併排序結果。",
-      "body": "<h3>核心觀念</h3><p>先遞迴拆分，直到只有一個元素，再依序合併兩個已排序陣列。時間 O(n log n)，典型陣列版本額外空間 O(n)。</p>"
+      "body": "<h3>核心觀念</h3><p>先遞迴拆分，直到只有一個元素，再依序合併兩個已排序陣列。時間 O(n log n)，典型陣列版本額外空間 O(n)。</p>",
+      "viz": "merge"
     },
     {
       "id": "recursion",
@@ -265,70 +270,106 @@
       "group": "05　進階程式設計",
       "title": "Pointer 指標與參考",
       "sub": "C 指標保存記憶體位址；取址與解參考是不同操作。",
-      "body": "<h3>核心觀念</h3><p>C 指標保存記憶體位址；取址與解參考是不同操作。</p><h3>逐步理解</h3><p>&x 取得 x 的位址；*p 存取 p 指向的物件。JavaScript 的物件參考不是可直接操作的 C 指標。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+      "body": "<h3>核心觀念</h3><p>C 指標保存記憶體位址；取址與解參考是不同操作。</p><h3>逐步理解</h3><p>&x 取得 x 的位址；*p 存取 p 指向的物件。JavaScript 的物件參考不是可直接操作的 C 指標。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "viz": "pointer"
     },
     {
       "id": "ownership",
       "group": "05　進階程式設計",
       "title": "Rust Ownership 所有權",
       "sub": "Rust 透過所有權及借用控制資源生命週期。",
-      "body": "<h3>核心觀念</h3><p>String 移動後，原變數通常不能繼續使用。借用 &s 可以在不轉移所有權的情況下讀取。</p>"
+      "body": "<h3>核心觀念</h3><p>String 移動後，原變數通常不能繼續使用。借用 &s 可以在不轉移所有權的情況下讀取。</p>",
+      "languages": [
+        "Rust"
+      ]
     },
     {
       "id": "sqlselect",
       "group": "06　資料庫",
       "title": "SELECT 與 WHERE",
       "sub": "SELECT 指定欄位，WHERE 篩選資料列。",
-      "body": "<h3>核心觀念</h3><p>SELECT 指定欄位，WHERE 篩選資料列。</p><h3>逐步理解</h3><p>先從 employee 取資料，再留下薪資至少 60000 的員工。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+      "body": "<h3>核心觀念</h3><p>SELECT 指定欄位，WHERE 篩選資料列。</p><h3>逐步理解</h3><p>先從 employee 取資料，再留下薪資至少 60000 的員工。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "sqljoin",
       "group": "06　資料庫",
       "title": "JOIN 與關聯",
       "sub": "JOIN 根據關聯條件結合不同表格。",
-      "body": "<h3>核心觀念</h3><p>JOIN 根據關聯條件結合不同表格。</p><h3>逐步理解</h3><p>employee.dept_id 對應 department.id。INNER JOIN 僅保留符合條件的列。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+      "body": "<h3>核心觀念</h3><p>JOIN 根據關聯條件結合不同表格。</p><h3>逐步理解</h3><p>employee.dept_id 對應 department.id。INNER JOIN 僅保留符合條件的列。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "sqlgroup",
       "group": "06　資料庫",
       "title": "GROUP BY 與 HAVING",
       "sub": "GROUP BY 將資料分組，HAVING 篩選聚合後的群組。",
-      "body": "<h3>核心觀念</h3><p>GROUP BY 將資料分組，HAVING 篩選聚合後的群組。</p><h3>逐步理解</h3><p>先依部門分組並計算平均薪資，再保留平均薪資大於 55000 的部門。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+      "body": "<h3>核心觀念</h3><p>GROUP BY 將資料分組，HAVING 篩選聚合後的群組。</p><h3>逐步理解</h3><p>先依部門分組並計算平均薪資，再保留平均薪資大於 55000 的部門。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "sqlindex",
       "group": "06　資料庫",
       "title": "Index 與執行計畫",
       "sub": "索引以額外儲存空間及寫入成本換取部分查詢速度。",
-      "body": "<h3>核心觀念</h3><p>索引以額外儲存空間及寫入成本換取部分查詢速度。</p><h3>逐步理解</h3><p>建立 salary 索引後，使用 EXPLAIN 查看執行計畫；小表不一定採用索引。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+      "body": "<h3>核心觀念</h3><p>索引以額外儲存空間及寫入成本換取部分查詢速度。</p><h3>逐步理解</h3><p>建立 salary 索引後，使用 EXPLAIN 查看執行計畫；小表不一定採用索引。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "sqltx",
       "group": "06　資料庫",
       "title": "Transaction 與 ACID",
       "sub": "交易將多個操作視為一個邏輯單位，ACID 涵蓋原子性、一致性、隔離性、持久性。",
-      "body": "<h3>核心觀念</h3><p>交易將多個操作視為一個邏輯單位，ACID 涵蓋原子性、一致性、隔離性、持久性。</p><h3>逐步理解</h3><p>BEGIN 開始交易，UPDATE 修改資料，ROLLBACK 撤銷未提交的修改。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+      "body": "<h3>核心觀念</h3><p>交易將多個操作視為一個邏輯單位，ACID 涵蓋原子性、一致性、隔離性、持久性。</p><h3>逐步理解</h3><p>BEGIN 開始交易，UPDATE 修改資料，ROLLBACK 撤銷未提交的修改。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "sqlkeys",
       "group": "06　資料庫",
       "title": "主鍵、外鍵與正規化",
       "sub": "主鍵辨識唯一資料列；外鍵維護表格間參照完整性。",
-      "body": "<h3>核心觀念</h3><p>主鍵辨識唯一資料列；外鍵維護表格間參照完整性。</p><h3>逐步理解</h3><p>將部門名稱獨立成 department，員工只保存 dept_id，避免部門名稱在多列重複。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+      "body": "<h3>核心觀念</h3><p>主鍵辨識唯一資料列；外鍵維護表格間參照完整性。</p><h3>逐步理解</h3><p>將部門名稱獨立成 department，員工只保存 dept_id，避免部門名稱在多列重複。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "sqlcrud",
       "group": "06　資料庫",
       "title": "INSERT、UPDATE、DELETE",
       "sub": "新增、修改、刪除資料列。",
-      "body": "<h3>核心觀念</h3><p>UPDATE 或 DELETE 不加 WHERE 可能影響整張表。先用 SELECT 確認範圍。</p>"
+      "body": "<h3>核心觀念</h3><p>UPDATE 或 DELETE 不加 WHERE 可能影響整張表。先用 SELECT 確認範圍。</p>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "sqlcte",
       "group": "06　資料庫",
       "title": "CTE 與視窗函式",
       "sub": "以 WITH 拆解查詢；視窗函式保留原始列。",
-      "body": "<h3>核心觀念</h3><p>ROW_NUMBER() OVER (ORDER BY salary DESC) 為每列給予排名序號；同薪資時用 id 作為第二排序鍵。</p>"
+      "body": "<h3>核心觀念</h3><p>ROW_NUMBER() OVER (ORDER BY salary DESC) 為每列給予排名序號；同薪資時用 id 作為第二排序鍵。</p>",
+      "languages": [
+        "SQL (PostgreSQL)",
+        "SQL (MySQL)"
+      ]
     },
     {
       "id": "htmlform",
@@ -337,7 +378,10 @@
       "sub": "HTML 描述頁面的語意結構。",
       "body": "<h3>核心觀念</h3><p>HTML 描述頁面的語意結構。</p><h3>逐步理解</h3><p>label 與 input 配對，button 提供操作入口。此版本預覽禁止送出表單。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
       "html": "<label for=\"name\">姓名</label>\n<input id=\"name\" placeholder=\"輸入姓名\">\n<button>確認</button>",
-      "css": null
+      "css": null,
+      "languages": [
+        "HTML"
+      ]
     },
     {
       "id": "cssbox",
@@ -346,7 +390,10 @@
       "sub": "元素由 content、padding、border、margin 組成。",
       "body": "<h3>核心觀念</h3><p>元素由 content、padding、border、margin 組成。</p><h3>逐步理解</h3><p>padding 是內容和框線間距，margin 是框線外間距。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
       "html": "<div style=\"padding:20px;border:2px solid blue;margin:15px\">盒模型</div>",
-      "css": "h1 { padding:20px; border:2px solid blue; margin:15px; }"
+      "css": "h1 { padding:20px; border:2px solid blue; margin:15px; }",
+      "languages": [
+        "CSS"
+      ]
     },
     {
       "id": "flex",
@@ -355,7 +402,151 @@
       "sub": "Flexbox 在一個主要方向分配元素。",
       "body": "<h3>核心觀念</h3><p>Flexbox 在一個主要方向分配元素。</p><h3>逐步理解</h3><p>display:flex 建立容器，gap 控制間距，justify-content 控制主軸對齊。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
       "html": "<div style=\"display:flex;gap:12px\"><button>A</button><button>B</button><button>C</button></div>",
-      "css": "body { display:flex; gap:12px; align-items:center; }"
+      "css": "body { display:flex; gap:12px; align-items:center; }",
+      "languages": [
+        "CSS"
+      ]
+    },
+    {
+      "id": "quick",
+      "group": "04　演算法",
+      "title": "Quick Sort 快速排序",
+      "sub": "選基準值並分割區間",
+      "body": "<h3>分割（Partition）</h3><p>選最後一個元素為 pivot，掃描區間，將不大於 pivot 的值移到左側，最後把 pivot 放在兩區間中間。</p><h3>為什麼需要遞迴？</h3><p>分割只確定 pivot 的最終位置，左右兩側仍未排序。遞迴處理兩側，直到區間只有零或一個元素。</p><h3>複雜度</h3><p>平均 O(n log n)，最壞 O(n²)。此版本不是穩定排序，遞迴堆疊平均 O(log n)、最壞 O(n)。</p><div class=\"notice\">逐步觀察 pivot、比較及交換，試著預測下一步。</div>",
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "C",
+        "C++",
+        "Rust",
+        "Go",
+        "Java",
+        "Kotlin"
+      ],
+      "viz": "quick"
+    },
+    {
+      "id": "cmain",
+      "group": "08　C 語言專題",
+      "title": "main、標頭檔與 printf",
+      "sub": "從完整的 C 程式開始",
+      "body": "<p><code>#include &lt;stdio.h&gt;</code> 引入標準輸入輸出函式的宣告。<code>main</code> 是程式入口，<code>return 0</code> 代表正常結束。</p><h3>格式化輸出</h3><p>printf 的 %d 代表整數，\\n 代表換行。參數型別必須符合格式。</p><h3>練習</h3><p>將 10 改成 20，預測結果。刪除一個分號，觀察本機 C 編譯器的錯誤。</p>",
+      "languages": [
+        "C"
+      ]
+    },
+    {
+      "id": "cinput",
+      "group": "08　C 語言專題",
+      "title": "scanf 與取址",
+      "sub": "讓使用者輸入整數",
+      "body": "<p>scanf 需要知道將結果寫到哪個記憶體位置，因此 int 變數 x 要傳 &amp;x。回傳值是成功轉換的欄位數，應檢查它。</p><h3>練習</h3><p>輸入 10 20；預期輸出 30。再試 abc，觀察錯誤處理。</p>",
+      "languages": [
+        "C"
+      ]
+    },
+    {
+      "id": "carray",
+      "group": "08　C 語言專題",
+      "title": "陣列與 sizeof",
+      "sub": "固定長度的連續記憶體",
+      "body": "<p>int a[3] 保留三個 int 元素的空間。有效索引是 0、1、2。C 不保證替你檢查越界存取。</p><p>在陣列本身仍可見的作用域，sizeof a / sizeof a[0] 得到元素個數。傳進一般函式參數後通常退化為指標，不能用同一公式。</p>",
+      "languages": [
+        "C"
+      ]
+    },
+    {
+      "id": "cpointer",
+      "group": "08　C 語言專題",
+      "title": "多層指標",
+      "sub": "int*、int** 與解參考",
+      "body": "<p>p 保存 x 的位址，pp 保存 p 的位址。*pp 得到 p，**pp 得到 x 的值。透過 **pp 賦值會修改 x。</p><p>圖中的 0x1000 等位址只是示意，真實位址由執行環境決定。</p>",
+      "languages": [
+        "C"
+      ],
+      "viz": "pointer"
+    },
+    {
+      "id": "cmalloc",
+      "group": "08　C 語言專題",
+      "title": "malloc 與 free",
+      "sub": "動態配置及釋放",
+      "body": "<p>malloc 配置指定大小的記憶體，失敗回傳 NULL。使用完成必須 free，之後不得再解參考該指標。重複 free 或越界都會造成未定義行為。</p><p>使用 sizeof *p 避免硬編碼 int 的大小。</p>",
+      "languages": [
+        "C"
+      ]
+    },
+    {
+      "id": "cstruct",
+      "group": "08　C 語言專題",
+      "title": "struct 結構",
+      "sub": "將不同欄位組合為一個型別",
+      "body": "<p>struct 可以組合多個資料欄位。使用 . 存取物件欄位，使用 -&gt; 存取指標指向的欄位。這是鏈結串列節點的基礎。</p>",
+      "languages": [
+        "C"
+      ]
+    },
+    {
+      "id": "cppmain",
+      "group": "08　C++ 語言專題",
+      "title": "iostream 與 cin / cout",
+      "sub": "C++ 的輸入輸出",
+      "body": "<p>iostream 是 C++ 的串流函式庫。std::cout 使用 &lt;&lt; 輸出，std::cin 使用 &gt;&gt; 讀取；std:: 是標準函式庫命名空間。</p><p>輸入失敗時串流會進入失敗狀態，所以要先檢查。</p>",
+      "languages": [
+        "C++"
+      ]
+    },
+    {
+      "id": "cppvector",
+      "group": "08　C++ 語言專題",
+      "title": "std::vector 動態陣列",
+      "sub": "容器會管理自己的記憶體",
+      "body": "<p>vector 的 size() 是元素數量，capacity() 是目前可容納的數量。push_back 可能觸發重新配置，導致既有指標與迭代器失效。</p><p>push_back 攤銷 O(1)，索引存取 O(1)。at() 檢查邊界，operator[] 不保證檢查。</p>",
+      "languages": [
+        "C++"
+      ]
+    },
+    {
+      "id": "cppref",
+      "group": "08　C++ 語言專題",
+      "title": "Reference 參考",
+      "sub": "傳值與傳參考",
+      "body": "<p>傳值會複製 int；傳參考 int&amp; 讓函式操作呼叫端的原始變數。const int&amp; 可用來避免複製並禁止透過該參考修改。</p>",
+      "languages": [
+        "C++"
+      ]
+    },
+    {
+      "id": "cppraii",
+      "group": "08　C++ 語言專題",
+      "title": "RAII 與 unique_ptr",
+      "sub": "讓物件生命週期管理資源",
+      "body": "<p>RAII 將資源生命週期綁定物件生命週期。unique_ptr 是獨占所有權的智慧指標，離開作用域時自動釋放資源。</p><p>不可複製 unique_ptr；可透過 std::move 轉移所有權。</p>",
+      "languages": [
+        "C++"
+      ]
+    },
+    {
+      "id": "cppmap",
+      "group": "08　C++ 語言專題",
+      "title": "unordered_map 與 map",
+      "sub": "雜湊表及有序映射",
+      "body": "<p>unordered_map 平均查找 O(1)，最壞 O(n)，不保證遍歷順序。map 以鍵排序，常見實作為平衡搜尋樹，查找 O(log n)。</p><p>operator[] 對不存在的鍵會建立預設值；只想查詢時用 find。</p>",
+      "languages": [
+        "C++"
+      ],
+      "viz": "hashmap"
+    },
+    {
+      "id": "cppclass",
+      "group": "08　C++ 語言專題",
+      "title": "class、建構子與封裝",
+      "sub": "以物件管理狀態",
+      "body": "<p>private 限制外界直接存取欄位，public 提供操作介面。建構子的初始化列表先初始化欄位，再執行函式主體。</p><p>const 成員函式不應修改一般物件狀態。</p>",
+      "languages": [
+        "C++"
+      ]
     }
   ],
   "samples": {
@@ -442,7 +633,8 @@
       "oop": "class Counter:\n    def __init__(self):self._value=0\n    def increment(self):self._value+=1\nc=Counter();c.increment();print(c._value)",
       "exceptions": "try:\n    raise ValueError(\"輸入無效\")\nexcept ValueError as e:\n    print(e)\nfinally:\n    print(\"完成\")",
       "input": "a = int(input())\nb = int(input())\nprint(a+b)",
-      "merge": "def sort(a):\n    if len(a)<2: return a\n    m=len(a)//2\n    l,r=sort(a[:m]),sort(a[m:])\n    out=[]; i=j=0\n    while i<len(l) and j<len(r):\n        if l[i]<=r[j]: out.append(l[i]); i+=1\n        else: out.append(r[j]); j+=1\n    return out+l[i:]+r[j:]\nprint(sort([5,1,4,2]))"
+      "merge": "def sort(a):\n    if len(a)<2: return a\n    m=len(a)//2\n    l,r=sort(a[:m]),sort(a[m:])\n    out=[]; i=j=0\n    while i<len(l) and j<len(r):\n        if l[i]<=r[j]: out.append(l[i]); i+=1\n        else: out.append(r[j]); j+=1\n    return out+l[i:]+r[j:]\nprint(sort([5,1,4,2]))",
+      "quick": "def quick(a, l, r):\n    if l >= r:\n        return\n    p = a[r]\n    i = l\n    for j in range(l, r):\n        if a[j] <= p:\n            a[i], a[j] = a[j], a[i]\n            i += 1\n    a[i], a[r] = a[r], a[i]\n    quick(a, l, i - 1)\n    quick(a, i + 1, r)\na = [5, 2, 8, 1, 7, 3]\nquick(a, 0, len(a) - 1)\nprint(a)"
     },
     "C": {
       "intro": "#include <stdio.h>\nint main(void) {\n    puts(\"Hello World!\");\n    return 0;\n}",
@@ -454,7 +646,13 @@
       "func": "#include <stdio.h>\nint add(int a, int b) { return a+b; }\nint main(void) { printf(\"%d\\n\", add(3,5)); return 0; }",
       "pointer": "#include <stdio.h>\n\nint main(void) {\n    int x = 100;\n    int *p = &x;\n    *p = 200;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
       "input": "#include <stdio.h>\n\nint main(void) {\n    int a,b;\n    if (scanf(\"%d%d\", &a,&b) == 2) printf(\"%d\\n\",a+b);\n    return 0;\n}",
-      "linked": "#include <stdio.h>\n\nint main(void) {\n    struct Node { int value; struct Node *next; };\n    struct Node tail={20,NULL}, head={10,&tail};\n    for (struct Node *p=&head;p;p=p->next) printf(\"%d\\n\",p->value);\n    return 0;\n}"
+      "linked": "#include <stdio.h>\n\nint main(void) {\n    struct Node { int value; struct Node *next; };\n    struct Node tail={20,NULL}, head={10,&tail};\n    for (struct Node *p=&head;p;p=p->next) printf(\"%d\\n\",p->value);\n    return 0;\n}",
+      "cmain": "#include <stdio.h>\nint main(void) {\n    int n = 10;\n    printf(\"n = %d\\n\", n);\n    return 0;\n}",
+      "cinput": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) {\n        puts(\"Invalid input\");\n        return 1;\n    }\n    printf(\"%d\\n\", a + b);\n    return 0;\n}",
+      "carray": "#include <stdio.h>\nint main(void) {\n    int a[] = {10, 20, 30};\n    size_t n = sizeof a / sizeof a[0];\n    for (size_t i = 0; i < n; i++) printf(\"%d\\n\", a[i]);\n    return 0;\n}",
+      "cpointer": "#include <stdio.h>\nint main(void) {\n    int x = 100;\n    int *p = &x;\n    int **pp = &p;\n    **pp = 200;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "cmalloc": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p = malloc(3 * sizeof *p);\n    if (!p) return 1;\n    for (int i = 0; i < 3; i++) p[i] = i * 10;\n    printf(\"%d\\n\", p[2]);\n    free(p);\n    p = NULL;\n    return 0;\n}",
+      "cstruct": "#include <stdio.h>\nstruct Node { int value; struct Node *next; };\nint main(void) {\n    struct Node b = {20, NULL};\n    struct Node a = {10, &b};\n    for (struct Node *p = &a; p; p = p->next) printf(\"%d\\n\", p->value);\n    return 0;\n}"
     },
     "C++": {
       "intro": "#include <iostream>\nint main() {\n    std::cout << \"Hello World!\" << std::endl;\n}",
@@ -470,7 +668,13 @@
       "pointer": "#include <iostream>\n\nint main() {\n    int x=100;\n    int* p=&x;\n    int** pp=&p;\n    **pp=200;\n    std::cout << x;\n}",
       "queue": "#include <iostream>\n#include <queue>\nint main() {\n    std::queue<int> q;\n    q.push(10); q.push(20);\n    std::cout << q.front(); q.pop();\n}",
       "hashmap": "#include <iostream>\n#include <unordered_map>\n#include <string>\nint main() {\n    std::unordered_map<std::string,int> m;\n    m[\"apple\"]=2;\n    std::cout << m.at(\"apple\");\n}",
-      "generics": "#include <iostream>\ntemplate<class T> T identity(T v){return v;}\nint main(){std::cout<<identity(42);}"
+      "generics": "#include <iostream>\ntemplate<class T> T identity(T v){return v;}\nint main(){std::cout<<identity(42);}",
+      "cppmain": "#include <iostream>\nint main() {\n    int a{}, b{};\n    if (!(std::cin >> a >> b)) return 1;\n    std::cout << a + b << \"\\n\";\n}",
+      "cppvector": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> a{10,20,30};\n    a.push_back(40);\n    for (int n : a) std::cout << n << \"\\n\";\n}",
+      "cppref": "#include <iostream>\nvoid inc(int& n) { ++n; }\nint main() {\n    int x = 10;\n    inc(x);\n    std::cout << x << \"\\n\";\n}",
+      "cppraii": "#include <iostream>\n#include <memory>\nint main() {\n    auto p = std::make_unique<int>(42);\n    std::cout << *p << \"\\n\";\n}",
+      "cppmap": "#include <iostream>\n#include <unordered_map>\nint main() {\n    std::unordered_map<int,int> m;\n    m[1] = 100;\n    m[6] = 200;\n    if (auto it = m.find(6); it != m.end()) std::cout << it->second << \"\\n\";\n}",
+      "cppclass": "#include <iostream>\nclass Counter {\n    int value;\npublic:\n    explicit Counter(int start): value(start) {}\n    void inc() { ++value; }\n    int get() const { return value; }\n};\nint main() { Counter c(10); c.inc(); std::cout << c.get() << \"\\n\"; }"
     },
     "Rust": {
       "intro": "fn main() {\n    println!(\"Hello World!\");\n}",
@@ -610,7 +814,8 @@
       "cssbox": "// 請切換 HTML 或 CSS 進行預覽。",
       "flex": "// 請切換 HTML 或 CSS 進行預覽。",
       "input": "const a = Number(readline());\nconst b = Number(readline());\nconsole.log(a+b);",
-      "merge": "function sort(a) {\n    if(a.length<2) return a;\n    const m=Math.floor(a.length/2), l=sort(a.slice(0,m)), r=sort(a.slice(m));\n    const out=[]; let i=0,j=0;\n    while(i<l.length && j<r.length) out.push(l[i]<=r[j]?l[i++]:r[j++]);\n    return out.concat(l.slice(i),r.slice(j));\n}\nconsole.log(sort([5,1,4,2]));"
+      "merge": "function sort(a) {\n    if(a.length<2) return a;\n    const m=Math.floor(a.length/2), l=sort(a.slice(0,m)), r=sort(a.slice(m));\n    const out=[]; let i=0,j=0;\n    while(i<l.length && j<r.length) out.push(l[i]<=r[j]?l[i++]:r[j++]);\n    return out.concat(l.slice(i),r.slice(j));\n}\nconsole.log(sort([5,1,4,2]));",
+      "quick": "function quick(a, l, r) {\n    if (l >= r) return;\n    const pivot = a[r];\n    let i = l;\n    for (let j = l; j < r; j++) {\n        if (a[j] <= pivot) {\n            [a[i], a[j]] = [a[j], a[i]];\n            i++;\n        }\n    }\n    [a[i], a[r]] = [a[r], a[i]];\n    quick(a, l, i - 1);\n    quick(a, i + 1, r);\n}\nconst a = [5, 2, 8, 1, 7, 3];\nquick(a, 0, a.length - 1);\nconsole.log(a);"
     }
   },
   "languages": [

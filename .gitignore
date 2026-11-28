@@ -116,3 +116,8 @@ temp/
 /backups/
 /releases/
 /offline-coding-academy-*.zip
+
+# Experimental Clang Runtime
+/.clang-lab/
+/public/runtimes/
+/public/licenses/

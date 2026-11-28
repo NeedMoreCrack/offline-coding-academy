@@ -44,3 +44,8 @@ for(const [name,candidates] of Object.entries(workers)) {
   workerSource += `export { default as ${name} } from '../../node_modules/monaco-editor/esm/vs/${found}?worker'\n`
 }
 await writeFile(path('src/components/monaco-workers.ts'),workerSource)
+
+// Clang assets are generated separately so normal builds remain offline after preparation.
+const { execFileSync } = await import('node:child_process')
+const { fileURLToPath } = await import('node:url')
+execFileSync(process.execPath, [fileURLToPath(path('scripts/prepare-clang-runtime.mjs')), ...(process.env.CI==='true'?['--bootstrap']:[])], {stdio:'inherit'})
