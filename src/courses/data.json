@@ -547,6 +547,36 @@
       "languages": [
         "C++"
       ]
+    },
+    {
+      "id": "goslice",
+      "group": "05 Go 專屬",
+      "title": "Slice 切片",
+      "sub": "長度、容量與共享底層陣列",
+      "body": "<p>Slice 是底層陣列的視圖，具有長度與容量。append 可能配置新的底層陣列，因此應接收其回傳值。</p><p>觀察 len、cap 與切片元素的改變。容量增長規則不是語言保證。</p>",
+      "languages": [
+        "Go"
+      ]
+    },
+    {
+      "id": "gostruct",
+      "group": "05 Go 專屬",
+      "title": "Struct 結構體",
+      "sub": "自訂資料型別",
+      "body": "<p>struct 將多個欄位組成一個值。直接賦值通常複製其值；使用指標可修改同一個結構體。</p>",
+      "languages": [
+        "Go"
+      ]
+    },
+    {
+      "id": "gochannel",
+      "group": "05 Go 專屬",
+      "title": "Goroutine 與 Channel",
+      "sub": "透過 Channel 傳遞資料",
+      "body": "<p>go 關鍵字啟動 goroutine；channel 用來傳遞值及同步。無緩衝 channel 的傳送和接收需要相互配合。</p><p>本環境為 js/wasm，並行排程不代表原生多核心平行執行。</p>",
+      "languages": [
+        "Go"
+      ]
     }
   ],
   "samples": {
@@ -701,7 +731,13 @@
       "stack": "package main\nimport \"fmt\"\nfunc main() {\n    stack:=[]int{10,20,30}\n    fmt.Println(stack[len(stack)-1])\n    stack=stack[:len(stack)-1]\n    fmt.Println(stack)\n}",
       "queue": "package main\nimport \"fmt\"\nfunc main() {\n    q:=[]int{10,20,30}\n    fmt.Println(q[0])\n    q=q[1:]\n    fmt.Println(q)\n}",
       "hashmap": "package main\nimport \"fmt\"\nfunc main() {\n    m:=map[string]int{\"apple\":2}\n    fmt.Println(m[\"apple\"])\n}",
-      "pointer": "package main\nimport \"fmt\"\nfunc main() {\n    x:=100\n    p:=&x\n    *p=200\n    fmt.Println(x)\n}"
+      "pointer": "package main\nimport \"fmt\"\nfunc main() {\n    x:=100\n    p:=&x\n    *p=200\n    fmt.Println(x)\n}",
+      "input": "package main\nimport \"fmt\"\nfunc main() {\n    var a, b int\n    fmt.Scan(&a, &b)\n    fmt.Println(a+b)\n}",
+      "generics": "package main\nimport \"fmt\"\nfunc First[T any](s []T) T { return s[0] }\nfunc main() { fmt.Println(First([]int{10,20})) }",
+      "sort": "package main\nimport (\"fmt\"; \"sort\")\nfunc main() { nums := []int{50,10,40,20,30}; sort.Ints(nums); fmt.Println(nums) }",
+      "goslice": "package main\nimport \"fmt\"\nfunc main() {\n    s := make([]int, 0, 3)\n    s = append(s, 10, 20)\n    fmt.Println(s, len(s), cap(s))\n}",
+      "gostruct": "package main\nimport \"fmt\"\ntype Person struct { Name string; Age int }\nfunc main() { p := Person{Name:\"Tom\", Age:30}; fmt.Println(p.Name, p.Age) }",
+      "gochannel": "package main\nimport \"fmt\"\nfunc main() {\n    ch := make(chan int)\n    go func(){ ch <- 42 }()\n    fmt.Println(<-ch)\n}"
     },
     "Java": {
       "intro": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello World!\");\n    }\n}",

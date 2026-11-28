@@ -121,3 +121,6 @@ temp/
 /.clang-lab/
 /public/runtimes/
 /public/licenses/
+
+# Experimental Go WASM compiler
+/.go-lab/

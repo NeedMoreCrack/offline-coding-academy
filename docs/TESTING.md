@@ -33,6 +33,21 @@ Firefox 略過 Clang cached offline compilation 與 offline reload and Python ex
 - 線上準備資源、確認 Service Worker、斷網普通重新整理、執行新程式。
 - 執行 `pnpm audit` 並稽核非 npm WASM 資源及第三方授權；過往 audit 結果非本次證明。
 
-## v0.5.0 新增測試（尚未執行完整套件）
+## v0.5.0 實際測試
 
-`src/__tests__/offlineResourceManager.spec.ts` 驗證組合配對、子目錄 URL、下載檔頭與大小。`e2e/foundation.spec.ts` 驗證網路狀態（線上、離線、本站無法連線、恢復）、字體持久化、明確寫入 Clang 快取、Chromium 斷網編譯及清除範圍。Firefox 仍須手動做真實斷網驗收。既有 5 項 Vitest 及 28 項 Playwright 測試均保留，預期新增 3 項單元測試與 6 項瀏覽器案例；實際結果以本機測試為準。
+`src/__tests__/offlineResourceManager.spec.ts` 驗證組合配對、子目錄 URL、下載檔頭與大小。`e2e/foundation.spec.ts` 驗證網路狀態（線上、離線、本站無法連線、恢復）、字體持久化、明確寫入 Clang 快取、Chromium 斷網編譯及清除範圍。Firefox 仍須手動做真實斷網驗收。既有 5 項 Vitest 及 28 項 Playwright 測試均保留，預期新增 3 項單元測試與 6 項瀏覽器案例；使用者回報 Vitest 8 通過、Playwright 32 通過、2 略過、0 失敗；正式站實體斷網偵測成功。
+
+## v0.5.1 候選驗收（僅 Chromium / Firefox）
+
+```powershell
+node scripts/prepare-go-runtime.mjs
+node scripts/test-go-runtime.mjs
+pnpm build
+pnpm exec vitest run
+pnpm exec playwright test e2e/go.spec.ts
+pnpm exec playwright test
+```
+
+Node WASM 測試 9 項；新增 Go E2E 每個引擎 10 項（9 種功能與 1 種按需下載、離線重載、清除範圍）。預計 Vitest 9 項，完整 E2E 54 項，其中原有 Firefox 2 項略過仍保留，新增 Go 離線案例不預先略過。若 Firefox 模擬離線失敗，保留錯誤報告並手動停伺服器實測；不可把略過算通過。
+
+交付時：使用 Go 1.23.2 暫存副本的新介接層 Node WASM 9/9，模擬 Cache API 驗證及 JS/TS 基本語法檢查通過。Go 1.27.4 本機下載受環境 DNS 限制，無法執行目標工具鏈、完整 Vue 型別檢查與瀏覽器 E2E。正式合併前須完成這些測試。

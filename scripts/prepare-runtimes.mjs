@@ -49,3 +49,6 @@ await writeFile(path('src/components/monaco-workers.ts'),workerSource)
 const { execFileSync } = await import('node:child_process')
 const { fileURLToPath } = await import('node:url')
 execFileSync(process.execPath, [fileURLToPath(path('scripts/prepare-clang-runtime.mjs')), ...(process.env.CI==='true'?['--bootstrap']:[])], {stdio:'inherit'})
+
+// Go uses a pinned full toolchain and content-addressed binary assets.
+execFileSync(process.execPath,[fileURLToPath(path('scripts/prepare-go-runtime.mjs'))],{stdio:'inherit'})

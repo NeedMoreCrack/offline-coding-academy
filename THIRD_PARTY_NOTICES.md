@@ -1,6 +1,6 @@
 # 第三方授權與來源聲明
 
-適用於 v0.4.2 開發預覽版。此文件為授權索引及稽核待辦，**不是完整的第三方授權集合或 SBOM，亦非已完成合規的證明**。專案自有原始碼的授權由擁有者另行決定；不得以專案授權取代下列元件原始條款。
+適用於 v0.5.1 整合候選版。此文件為授權索引及稽核待辦，**不是完整的第三方授權集合或 SBOM，亦非已完成合規的證明**。專案自有原始碼的授權由擁有者另行決定；不得以專案授權取代下列元件原始條款。
 
 ## 主要元件及來源
 
@@ -15,6 +15,8 @@
 | Clang、LLD、LLVM、libc++、compiler-rt | LLVM 專案以 Apache-2.0 with LLVM Exceptions 為主要授權，具體檔案及內含第三方內容須逐項核對 | [LLVM](https://github.com/llvm/llvm-project) |
 | WASI SDK 33、wasi-libc、Sysroot | 核對 SDK 及實際發布 sysroot 的各項授權與來源，不能視為單一授權 | [WASI SDK 33](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-33)、[wasi-libc](https://github.com/WebAssembly/wasi-libc) |
 | MemFS、stb_sprintf | 依固定上游版本原始碼檔頭及附帶聲明核對 | [Runtime 原始碼](https://github.com/cppstudio-io/wasm-clang-runtime/tree/v0.1.0/src) |
+
+| Go 1.27.4（候選） | Go 上游 BSD-style LICENSE 與 PATENTS；實際標準庫、工具鏈內含第三方內容須逐項核對 | [Go 原始碼](https://github.com/golang/go/tree/go1.27.4)、[官方授權](https://go.dev/LICENSE) |
 
 其他直接及間接 npm 依賴以 `package.json`、`pnpm-lock.yaml` 與各套件實際授權文件為準。
 
@@ -33,3 +35,9 @@
 - 由專案擁有者確認自有原始碼授權及著作權標示。
 
 目前準備腳本只涵蓋部分授權資料，公開部署已存在不代表稽核完成。應優先補足上述事項。
+
+## Go WASM 資源
+
+候選準備腳本 `scripts/prepare-go-runtime.mjs` 使用固定 Go 1.27.4 完整工具鏈建置 `cmd/compile`、`cmd/link` 及標準函式庫封存檔；原版 `wasm_exec.js` 由同版本 GOROOT 複製。`public/runtimes/go-1.27.4/assets/LICENSE`、`PATENTS` 隨站點產物發布。舊 1.23.2 Lab 的授權檔仍保留於 `tools/go-runtime/go1.23.2/`。
+
+新候選版尚未實際產生目標二進位、完成內含第三方元件稽核或驗證正式發布產物；不能將此索引視為完整散布合規證明。
