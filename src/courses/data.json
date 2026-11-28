@@ -1,0 +1,646 @@
+{
+  "lessons": [
+    {
+      "id": "intro",
+      "group": "01　從零開始",
+      "title": "什麼是程式？",
+      "sub": "從第一行程式碼開始",
+      "body": "<p>程式是一組讓電腦執行的指令。原始碼是人類可以閱讀的文字，編譯器或直譯器負責讓電腦理解它。</p><div class=\"notice\">先按右側「執行」，再修改文字，觀察結果是否改變。</div><h3>三個基本概念</h3><p>輸入 → 處理 → 輸出。像計算機接收數字、進行加法、顯示答案一樣。</p><h3>你的第一個程式</h3><p>右側的編輯器是輸入原始碼的地方。執行後，文字會出現在 Terminal。先把 Hello World 改成「你好」，再按執行。若不小心刪掉引號，編譯器可能提示語法錯誤。錯誤訊息是用來找問題的線索。</p>"
+    },
+    {
+      "id": "bits",
+      "group": "01　從零開始",
+      "title": "二進位與十六進位",
+      "sub": "電腦以位元表示資料；二進位每位權重為 2 的次方，十六進位每位權重為 16 的次方。",
+      "body": "<h3>核心觀念</h3><p>電腦以位元表示資料；二進位每位權重為 2 的次方，十六進位每位權重為 16 的次方。</p><h3>逐步理解</h3><p>例如 1010₂ = 8 + 2 = 10，十六進位 A 也代表 10。每 4 個 bit 對應一個十六進位數字。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "var",
+      "group": "02　基礎語法",
+      "title": "變數與資料型別",
+      "sub": "讓程式保存資料",
+      "body": "<p>變數是具有名稱的資料儲存位置。不同語言有不同的型別規則，例如整數、浮點數、字串、布林值。</p><p>修改右側的數字，再執行一次。</p><div class=\"notice\">宣告變數不一定會配置固定的實體記憶體位置；這裡先建立名稱與值的概念。</div><h3>拆解一個宣告</h3><p>名稱 age 代表年齡；值 20 是整數；等號在多數程式語言中表示賦值，並不是數學上的恆等式。不同語言的宣告語法和可否重新賦值不同。</p>"
+    },
+    {
+      "id": "if",
+      "group": "02　基礎語法",
+      "title": "條件判斷",
+      "sub": "讓電腦根據條件做決定",
+      "body": "<p>if 會判斷條件是否成立，成立時執行對應區塊，否則執行 else。</p><div class=\"notice\">試著把 score 改成 50，觀察及格與不及格的差異。</div><h3>判斷步驟</h3><ol><li>取得 score 的值。</li><li>計算 score 是否大於等於 60。</li><li>條件成立執行第一個區塊，否則執行第二個。</li></ol><p>注意 60 本身也算及格。測試 59、60、61，確認邊界。</p>"
+    },
+    {
+      "id": "loop",
+      "group": "02　基礎語法",
+      "title": "迴圈",
+      "sub": "重複執行指令",
+      "body": "<p>迴圈讓我們不用重複撰寫相同的程式碼。計數式迴圈通常包含初始值、結束條件和更新動作。</p><div class=\"notice\">從 0 開始，到小於 5 為止，會執行 5 次。</div><h3>追蹤變數</h3><p>第一次 i=0，判斷 0 小於 5 成立，印出 0，再更新 i=1。當 i=5 時條件不成立，離開迴圈。若忘記更新 i，可能造成無限迴圈。</p>"
+    },
+    {
+      "id": "func",
+      "group": "02　基礎語法",
+      "title": "函式",
+      "sub": "將重複使用的邏輯封裝",
+      "body": "<p>函式可以接收參數，處理資料，再回傳結果。透過函式可以讓程式更容易閱讀、重用及測試。</p><h3>呼叫與回傳</h3><p>add(3,5) 呼叫函式，將 3、5 傳入參數 a、b。函式計算後回傳 8。return 與印出文字是不同概念：回傳值可以交給其他函式，印出只是在終端顯示。</p>",
+      "ex": "撰寫 add(a, b)，回傳兩個數字的總和。"
+    },
+    {
+      "id": "operators",
+      "group": "02　基礎語法",
+      "title": "運算子與優先順序",
+      "sub": "算術、比較與邏輯運算子分別處理數值、條件與布林值。",
+      "body": "<h3>核心觀念</h3><p>算術、比較與邏輯運算子分別處理數值、條件與布林值。</p><h3>逐步理解</h3><p>先算括號，再算乘除，最後加減。比較結果為布林值；&& 表示且，|| 表示或。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "strings",
+      "group": "02　基礎語法",
+      "title": "字串與索引",
+      "sub": "字串表示文字，可進行串接、搜尋與切片。",
+      "body": "<h3>核心觀念</h3><p>字串表示文字，可進行串接、搜尋與切片。</p><h3>逐步理解</h3><p>索引從 0 開始；slice 的結束位置不包含在結果中。Unicode 字元與 UTF-16 code unit 不一定一對一。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "while",
+      "group": "02　基礎語法",
+      "title": "While 迴圈",
+      "sub": "當條件為真時重複執行；每輪都需要讓條件有機會變成假。",
+      "body": "<h3>核心觀念</h3><p>當條件為真時重複執行；每輪都需要讓條件有機會變成假。</p><h3>逐步理解</h3><p>從 n=3 開始，印出後減一，直到 n=0。若忘記減一，可能造成無限迴圈。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "scope",
+      "group": "02　基礎語法",
+      "title": "作用域與常數",
+      "sub": "作用域決定名稱在哪些區域可被存取；常數通常限制重新賦值。",
+      "body": "<h3>核心觀念</h3><p>作用域決定名稱在哪些區域可被存取；常數通常限制重新賦值。</p><h3>逐步理解</h3><p>區塊內宣告的 let 不會覆蓋區塊外的同名變數。不同語言的作用域規則不同。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "debug",
+      "group": "02　基礎語法",
+      "title": "錯誤與除錯",
+      "sub": "語法錯誤、執行期錯誤與邏輯錯誤是三種不同問題。",
+      "body": "<h3>核心觀念</h3><p>語法錯誤、執行期錯誤與邏輯錯誤是三種不同問題。</p><h3>逐步理解</h3><p>先看錯誤訊息及行號，再縮小問題範圍。語法正確不代表答案正確。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "input",
+      "group": "02　基礎語法",
+      "title": "標準輸入 stdin",
+      "sub": "從外部接收文字，而不是把資料寫死在程式裡。",
+      "body": "<h3>核心觀念</h3><p>輸入通常以文字形式進入程式。轉成數字前先確認格式；試著輸入 7 和 8。</p>"
+    },
+    {
+      "id": "array",
+      "group": "03　資料結構",
+      "title": "Array 陣列",
+      "sub": "透過索引存取資料",
+      "body": "<p>陣列將一系列元素按照順序存放。多數語言的索引從 0 開始。讀取已知索引通常為 O(1)，搜尋未排序的陣列通常為 O(n)。</p><div class=\"notice\">JavaScript 的 Array 與 C 的固定長度陣列並不完全相同。</div>",
+      "viz": "array"
+    },
+    {
+      "id": "stack",
+      "group": "03　資料結構",
+      "title": "Stack 堆疊",
+      "sub": "LIFO — 後進先出",
+      "body": "<p>像疊盤子一樣，最後放進去的元素最先取出。push 加入頂端，pop 移除頂端。</p><p>在常見實作中，push、pop 的時間複雜度通常為 O(1)（動態陣列 push 為攤銷 O(1)）。</p>",
+      "viz": "stack"
+    },
+    {
+      "id": "queue",
+      "group": "03　資料結構",
+      "title": "Queue 佇列",
+      "sub": "FIFO — 先進先出",
+      "body": "<p>像排隊買東西一樣，最先加入的元素最先被移除。enqueue 加入尾端，dequeue 移除前端。</p><p>注意 JavaScript Array.shift() 可能需要移動其他元素；環形陣列或鏈結串列可實現 O(1) 操作。</p>",
+      "viz": "queue"
+    },
+    {
+      "id": "linked",
+      "group": "03　資料結構",
+      "title": "Linked List 鏈結串列",
+      "sub": "節點透過參考相連",
+      "body": "<p>每個節點保存資料和下一個節點的參考。從 head 逐一走訪，直到 null。已知前一個節點時，插入可以是 O(1)，但找出指定位置通常是 O(n)。</p>",
+      "viz": "linked"
+    },
+    {
+      "id": "hashmap",
+      "group": "03　資料結構",
+      "title": "HashMap 雜湊映射",
+      "sub": "以 key 對應 value，透過雜湊快速定位。",
+      "body": "<h3>核心觀念</h3><p>以 key 對應 value，透過雜湊快速定位。</p><h3>逐步理解</h3><p>新增 apple→2，再更新為 3。查找平均 O(1)，但碰撞與實作會影響最壞情況。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "set",
+      "group": "03　資料結構",
+      "title": "HashSet 集合",
+      "sub": "集合保存不重複的元素。",
+      "body": "<h3>核心觀念</h3><p>集合保存不重複的元素。</p><h3>逐步理解</h3><p>將 2 重複加入，集合大小不會增加；常用於去重與成員判斷。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "tree",
+      "group": "03　資料結構",
+      "title": "Tree 與 BST",
+      "sub": "樹由根節點與子節點組成；二元搜尋樹左側較小、右側較大。",
+      "body": "<h3>核心觀念</h3><p>樹由根節點與子節點組成；二元搜尋樹左側較小、右側較大。</p><h3>逐步理解</h3><p>由根 8 搜尋 6，先往左到 4，再往右到 6。平衡時搜尋 O(log n)，退化時 O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "heap",
+      "group": "03　資料結構",
+      "title": "Heap 最小堆積",
+      "sub": "最小堆積的父節點不大於子節點，根節點是最小值。",
+      "body": "<h3>核心觀念</h3><p>最小堆積的父節點不大於子節點，根節點是最小值。</p><h3>逐步理解</h3><p>陣列索引 i 的子節點是 2i+1、2i+2。插入時向上交換，直到滿足堆積性質。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "graph",
+      "group": "03　資料結構",
+      "title": "Graph 圖",
+      "sub": "圖包含頂點與邊，可用鄰接串列描述相鄰關係。",
+      "body": "<h3>核心觀念</h3><p>圖包含頂點與邊，可用鄰接串列描述相鄰關係。</p><h3>逐步理解</h3><p>例如 A 連向 B、C，B 連向 D。無向圖須在兩端都記錄邊。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "binary",
+      "group": "04　演算法",
+      "title": "Binary Search 二分搜尋",
+      "sub": "每次縮小一半的搜尋區間",
+      "body": "<p>二分搜尋要求資料已排序。比較中間元素，依照目標值排除不可能的半邊。</p><div class=\"notice\">時間 O(log n)，迭代版額外空間 O(1)。</div><h3>用 5 個元素逐步思考</h3><p>陣列 [3,8,12,17,23]，找 17。先比中間 12，因為 17 較大，排除索引 0 至 2。新的區間為 3 至 4；中間索引是 3，找到 17。若目標不存在，直到 left 大於 right 才結束。</p>",
+      "viz": "binary",
+      "ex": "撰寫 search(arr, target)，找到時回傳索引，找不到回傳 -1。陣列已遞增排序且無重複。"
+    },
+    {
+      "id": "sort",
+      "group": "04　演算法",
+      "title": "Bubble Sort 氣泡排序",
+      "sub": "比較相鄰元素並交換",
+      "body": "<p>每次比較兩個相鄰元素，若順序不正確就交換。一輪結束後，最大的未排序元素會移到尾端。</p><p>基本版本時間 O(n²)，額外空間 O(1)。</p>",
+      "viz": "sort"
+    },
+    {
+      "id": "bigO",
+      "group": "04　演算法",
+      "title": "Big-O 時間與空間複雜度",
+      "sub": "Big-O 描述輸入規模增大時成本的上界成長趨勢。",
+      "body": "<h3>核心觀念</h3><p>Big-O 描述輸入規模增大時成本的上界成長趨勢。</p><h3>逐步理解</h3><p>單層走訪 n 次為 O(n)；兩層各 n 次為 O(n²)。不是實際秒數。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "linear",
+      "group": "04　演算法",
+      "title": "Linear Search 線性搜尋",
+      "sub": "依序比較每個元素，直到找到目標或走完整個陣列。",
+      "body": "<h3>核心觀念</h3><p>依序比較每個元素，直到找到目標或走完整個陣列。</p><h3>逐步理解</h3><p>不需要排序；最壞比較 n 次，額外空間 O(1)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "insertion",
+      "group": "04　演算法",
+      "title": "Insertion Sort 插入排序",
+      "sub": "維持左側已排序區域，將下一個元素插入正確位置。",
+      "body": "<h3>核心觀念</h3><p>維持左側已排序區域，將下一個元素插入正確位置。</p><h3>逐步理解</h3><p>取出 key，將比 key 大的元素右移，最後填回空位。最壞 O(n²)，最好 O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "twoptr",
+      "group": "04　演算法",
+      "title": "Two Pointers 雙指標",
+      "sub": "使用兩個索引維護搜尋範圍，避免不必要的重複比較。",
+      "body": "<h3>核心觀念</h3><p>使用兩個索引維護搜尋範圍，避免不必要的重複比較。</p><h3>逐步理解</h3><p>已排序陣列找兩數之和：和太小就移左指標，太大就移右指標。時間 O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "window",
+      "group": "04　演算法",
+      "title": "Sliding Window 滑動視窗",
+      "sub": "維護連續區間的資訊，移動時只更新離開與加入的元素。",
+      "body": "<h3>核心觀念</h3><p>維護連續區間的資訊，移動時只更新離開與加入的元素。</p><h3>逐步理解</h3><p>找長度 3 的最大總和：先計算前三項，再減去左端、加上右端。O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "bfs",
+      "group": "04　演算法",
+      "title": "BFS 廣度優先搜尋",
+      "sub": "以 Queue 逐層走訪圖，並記錄已訪問頂點。",
+      "body": "<h3>核心觀念</h3><p>以 Queue 逐層走訪圖，並記錄已訪問頂點。</p><h3>逐步理解</h3><p>先將 A 入列，取出 A 後加入 B、C，再依序處理。無權重圖可用 BFS 找最短邊數。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "dfs",
+      "group": "04　演算法",
+      "title": "DFS 深度優先搜尋",
+      "sub": "沿一條路徑深入，再回到上層探索其他分支。",
+      "body": "<h3>核心觀念</h3><p>沿一條路徑深入，再回到上層探索其他分支。</p><h3>逐步理解</h3><p>可使用遞迴或 Stack。圖中可能有環，因此必須記錄已訪問節點。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "dp",
+      "group": "04　演算法",
+      "title": "Dynamic Programming 動態規劃",
+      "sub": "將重疊子問題的答案保存下來，避免重複計算。",
+      "body": "<h3>核心觀念</h3><p>將重疊子問題的答案保存下來，避免重複計算。</p><h3>逐步理解</h3><p>爬樓梯每次走 1 或 2 階，dp[i]=dp[i-1]+dp[i-2]，從 dp[0]=1、dp[1]=1 開始。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>從暴力遞迴到表格</h3><p>第 i 階只能從 i-1 或 i-2 階到達，因此把兩個子問題的解相加。以 4 階為例，dp=[1,1,2,3,5]。依序填表而非反覆遞迴，時間 O(n)，只保留前兩項可將額外空間降到 O(1)。</p>"
+    },
+    {
+      "id": "merge",
+      "group": "04　演算法",
+      "title": "Merge Sort 合併排序",
+      "sub": "分治法：拆成兩半，再合併排序結果。",
+      "body": "<h3>核心觀念</h3><p>先遞迴拆分，直到只有一個元素，再依序合併兩個已排序陣列。時間 O(n log n)，典型陣列版本額外空間 O(n)。</p>"
+    },
+    {
+      "id": "recursion",
+      "group": "05　進階程式設計",
+      "title": "Recursion 遞迴",
+      "sub": "函式呼叫自己，將問題縮小到可以直接回答的情況。",
+      "body": "<h3>核心觀念</h3><p>函式呼叫自己，將問題縮小到可以直接回答的情況。</p><h3>逐步理解</h3><p>factorial(3) = 3 × factorial(2)，直到 factorial(0)=1，再逐層回傳。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "oop",
+      "group": "05　進階程式設計",
+      "title": "物件與封裝",
+      "sub": "物件將狀態及操作組合；class 描述可建立的物件結構。",
+      "body": "<h3>核心觀念</h3><p>物件將狀態及操作組合；class 描述可建立的物件結構。</p><h3>逐步理解</h3><p>建立 Counter，透過 increment 修改內部狀態。不同實例有獨立狀態。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "exceptions",
+      "group": "05　進階程式設計",
+      "title": "例外處理",
+      "sub": "例外代表執行過程中發生無法正常處理的情況。",
+      "body": "<h3>核心觀念</h3><p>例外代表執行過程中發生無法正常處理的情況。</p><h3>逐步理解</h3><p>try 執行可能失敗的操作；catch 捕捉例外；finally 在結束時執行。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "generics",
+      "group": "05　進階程式設計",
+      "title": "Generics 泛型",
+      "sub": "泛型讓資料型別成為參數，保留型別安全又能重用邏輯。",
+      "body": "<h3>核心觀念</h3><p>泛型讓資料型別成為參數，保留型別安全又能重用邏輯。</p><h3>逐步理解</h3><p>identity&lt;T&gt; 接收 T 並回傳 T。呼叫時編譯器可以從參數推論型別。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "pointer",
+      "group": "05　進階程式設計",
+      "title": "Pointer 指標與參考",
+      "sub": "C 指標保存記憶體位址；取址與解參考是不同操作。",
+      "body": "<h3>核心觀念</h3><p>C 指標保存記憶體位址；取址與解參考是不同操作。</p><h3>逐步理解</h3><p>&x 取得 x 的位址；*p 存取 p 指向的物件。JavaScript 的物件參考不是可直接操作的 C 指標。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+    },
+    {
+      "id": "ownership",
+      "group": "05　進階程式設計",
+      "title": "Rust Ownership 所有權",
+      "sub": "Rust 透過所有權及借用控制資源生命週期。",
+      "body": "<h3>核心觀念</h3><p>String 移動後，原變數通常不能繼續使用。借用 &s 可以在不轉移所有權的情況下讀取。</p>"
+    },
+    {
+      "id": "sqlselect",
+      "group": "06　資料庫",
+      "title": "SELECT 與 WHERE",
+      "sub": "SELECT 指定欄位，WHERE 篩選資料列。",
+      "body": "<h3>核心觀念</h3><p>SELECT 指定欄位，WHERE 篩選資料列。</p><h3>逐步理解</h3><p>先從 employee 取資料，再留下薪資至少 60000 的員工。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+    },
+    {
+      "id": "sqljoin",
+      "group": "06　資料庫",
+      "title": "JOIN 與關聯",
+      "sub": "JOIN 根據關聯條件結合不同表格。",
+      "body": "<h3>核心觀念</h3><p>JOIN 根據關聯條件結合不同表格。</p><h3>逐步理解</h3><p>employee.dept_id 對應 department.id。INNER JOIN 僅保留符合條件的列。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+    },
+    {
+      "id": "sqlgroup",
+      "group": "06　資料庫",
+      "title": "GROUP BY 與 HAVING",
+      "sub": "GROUP BY 將資料分組，HAVING 篩選聚合後的群組。",
+      "body": "<h3>核心觀念</h3><p>GROUP BY 將資料分組，HAVING 篩選聚合後的群組。</p><h3>逐步理解</h3><p>先依部門分組並計算平均薪資，再保留平均薪資大於 55000 的部門。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+    },
+    {
+      "id": "sqlindex",
+      "group": "06　資料庫",
+      "title": "Index 與執行計畫",
+      "sub": "索引以額外儲存空間及寫入成本換取部分查詢速度。",
+      "body": "<h3>核心觀念</h3><p>索引以額外儲存空間及寫入成本換取部分查詢速度。</p><h3>逐步理解</h3><p>建立 salary 索引後，使用 EXPLAIN 查看執行計畫；小表不一定採用索引。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+    },
+    {
+      "id": "sqltx",
+      "group": "06　資料庫",
+      "title": "Transaction 與 ACID",
+      "sub": "交易將多個操作視為一個邏輯單位，ACID 涵蓋原子性、一致性、隔離性、持久性。",
+      "body": "<h3>核心觀念</h3><p>交易將多個操作視為一個邏輯單位，ACID 涵蓋原子性、一致性、隔離性、持久性。</p><h3>逐步理解</h3><p>BEGIN 開始交易，UPDATE 修改資料，ROLLBACK 撤銷未提交的修改。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+    },
+    {
+      "id": "sqlkeys",
+      "group": "06　資料庫",
+      "title": "主鍵、外鍵與正規化",
+      "sub": "主鍵辨識唯一資料列；外鍵維護表格間參照完整性。",
+      "body": "<h3>核心觀念</h3><p>主鍵辨識唯一資料列；外鍵維護表格間參照完整性。</p><h3>逐步理解</h3><p>將部門名稱獨立成 department，員工只保存 dept_id，避免部門名稱在多列重複。</p><div class=\"notice\">動手做：閱讀 SQL 範例並預測結果；PostgreSQL 可在本機執行；MySQL 仍為教學模式。</div>"
+    },
+    {
+      "id": "sqlcrud",
+      "group": "06　資料庫",
+      "title": "INSERT、UPDATE、DELETE",
+      "sub": "新增、修改、刪除資料列。",
+      "body": "<h3>核心觀念</h3><p>UPDATE 或 DELETE 不加 WHERE 可能影響整張表。先用 SELECT 確認範圍。</p>"
+    },
+    {
+      "id": "sqlcte",
+      "group": "06　資料庫",
+      "title": "CTE 與視窗函式",
+      "sub": "以 WITH 拆解查詢；視窗函式保留原始列。",
+      "body": "<h3>核心觀念</h3><p>ROW_NUMBER() OVER (ORDER BY salary DESC) 為每列給予排名序號；同薪資時用 id 作為第二排序鍵。</p>"
+    },
+    {
+      "id": "htmlform",
+      "group": "07　網頁開發",
+      "title": "HTML 表單",
+      "sub": "HTML 描述頁面的語意結構。",
+      "body": "<h3>核心觀念</h3><p>HTML 描述頁面的語意結構。</p><h3>逐步理解</h3><p>label 與 input 配對，button 提供操作入口。此版本預覽禁止送出表單。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "html": "<label for=\"name\">姓名</label>\n<input id=\"name\" placeholder=\"輸入姓名\">\n<button>確認</button>",
+      "css": null
+    },
+    {
+      "id": "cssbox",
+      "group": "07　網頁開發",
+      "title": "CSS 盒模型",
+      "sub": "元素由 content、padding、border、margin 組成。",
+      "body": "<h3>核心觀念</h3><p>元素由 content、padding、border、margin 組成。</p><h3>逐步理解</h3><p>padding 是內容和框線間距，margin 是框線外間距。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "html": "<div style=\"padding:20px;border:2px solid blue;margin:15px\">盒模型</div>",
+      "css": "h1 { padding:20px; border:2px solid blue; margin:15px; }"
+    },
+    {
+      "id": "flex",
+      "group": "07　網頁開發",
+      "title": "Flexbox 排版",
+      "sub": "Flexbox 在一個主要方向分配元素。",
+      "body": "<h3>核心觀念</h3><p>Flexbox 在一個主要方向分配元素。</p><h3>逐步理解</h3><p>display:flex 建立容器，gap 控制間距，justify-content 控制主軸對齊。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "html": "<div style=\"display:flex;gap:12px\"><button>A</button><button>B</button><button>C</button></div>",
+      "css": "body { display:flex; gap:12px; align-items:center; }"
+    }
+  ],
+  "samples": {
+    "TypeScript": {
+      "intro": "const message: string = \"Hello World!\";\nconsole.log(message);",
+      "var": "let age: number = 20;\nconsole.log(age);",
+      "func": "function add(a: number, b: number): number {\n    return a + b;\n}\nconsole.log(add(3, 5));",
+      "array": "const arr: number[] = [10, 20, 30];\nconsole.log(arr[1]);",
+      "if": "const score = 80;\nif (score >= 60) {\n    console.log(\"及格\");\n} else {\n    console.log(\"不及格\");\n}",
+      "loop": "for (let i = 0; i < 5; i++) {\n    console.log(i);\n}",
+      "stack": "const stack: number[] = [];\nstack.push(10, 20);\nconsole.log(stack.pop());",
+      "queue": "const queue = [10, 20, 30];\nconsole.log(queue.shift());\nconsole.log(queue);",
+      "linked": "class ListNode {\n    constructor(public value: number, public next: ListNode | null = null) {}\n}\nlet n: ListNode | null = new ListNode(10, new ListNode(20));\nwhile (n) { console.log(n.value); n = n.next; }",
+      "binary": "function search(arr: number[], target: number): number {\n    let left = 0, right = arr.length - 1;\n    while (left <= right) {\n        const mid = Math.floor((left + right) / 2);\n        if (arr[mid] === target) return mid;\n        if (arr[mid] < target) left = mid + 1;\n        else right = mid - 1;\n    }\n    return -1;\n}\nconsole.log(search([3, 8, 12, 17, 23], 17));",
+      "sort": "const a = [5, 2, 8, 1];\nfor (let i = 0; i < a.length - 1; i++) {\n    for (let j = 0; j < a.length - i - 1; j++) {\n        if (a[j] > a[j+1]) {\n            [a[j], a[j+1]] = [a[j+1], a[j]];\n        }\n    }\n}\nconsole.log(a);",
+      "bits": "const n = 26;\nconsole.log(n.toString(2), n.toString(16));",
+      "operators": "console.log(2 + 3 * 4);\nconsole.log((2 + 3) * 4);\nconsole.log(5 > 3 && 2 < 4);",
+      "strings": "const s = \"Hello\";\nconsole.log(s[0], s.slice(1, 4), s.length);",
+      "while": "let n = 3;\nwhile (n > 0) {\n    console.log(n);\n    n--;\n}",
+      "scope": "let x = 1;\nif (true) {\n    let x = 2;\n    console.log(x);\n}\nconsole.log(x);",
+      "debug": "const values = [2, 4, 6];\nconsole.log(values[1]);\n// 修改索引觀察結果",
+      "hashmap": "const m = new Map();\nm.set(\"apple\", 2);\nm.set(\"apple\", 3);\nconsole.log(m.get(\"apple\"), m.has(\"pear\"));",
+      "set": "const s = new Set([1, 2, 2, 3]);\nconsole.log([...s], s.has(2));",
+      "tree": "type Tree = { v: number; l?: Tree; r?: Tree };\nconst root: Tree = { v: 8, l: { v: 4, r: { v: 6 } } };\nlet n: Tree | undefined = root;\nwhile (n && n.v !== 6) n = 6 < n.v ? n.l : n.r;\nconsole.log(n?.v);",
+      "heap": "const h = [2, 5, 8, 9];\nh.push(1);\nlet i = h.length - 1;\nwhile(i > 0) {\n    const p = Math.floor((i-1)/2);\n    if(h[p] <= h[i]) break;\n    [h[p],h[i]] = [h[i],h[p]];\n    i = p;\n}\nconsole.log(h);",
+      "graph": "const g = {A:[\"B\",\"C\"], B:[\"D\"], C:[], D:[]};\nconsole.log(g.A);",
+      "bigO": "for (const n of [10,100,1000]) console.log(n, n*n, Math.ceil(Math.log2(n)));",
+      "linear": "const a = [8,3,5,9];\nlet index = -1;\nfor(let i=0;i<a.length;i++){\n    if(a[i]===5){index=i;break;}\n}\nconsole.log(index);",
+      "insertion": "const a=[5,2,8,1];\nfor(let i=1;i<a.length;i++){\n    const key=a[i];let j=i-1;\n    while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}\n    a[j+1]=key;\n}\nconsole.log(a);",
+      "twoptr": "const a=[1,3,5,8,10];\nlet l=0,r=a.length-1;\nwhile(l<r){\n    const sum=a[l]+a[r];\n    if(sum===11){console.log(l,r);break;}\n    if(sum<11)l++;else r--;\n}",
+      "window": "const a=[2,1,5,1,3,2], k=3;\nlet sum=a.slice(0,k).reduce((x,y)=>x+y,0),best=sum;\nfor(let i=k;i<a.length;i++){sum+=a[i]-a[i-k];best=Math.max(best,sum);}\nconsole.log(best);",
+      "bfs": "const graph: Record<string, string[]> = { A: [\"B\", \"C\"], B: [\"D\"], C: [], D: [] };\nconst queue = [\"A\"], seen = new Set(queue);\nfor (let i = 0; i < queue.length; i++) {\n    console.log(queue[i]);\n    for (const n of graph[queue[i]]) if (!seen.has(n)) { seen.add(n); queue.push(n); }\n}",
+      "dfs": "const graph: Record<string, string[]> = { A: [\"B\", \"C\"], B: [\"D\"], C: [], D: [] };\nconst seen = new Set<string>();\nfunction dfs(v: string) {\n    if (seen.has(v)) return;\n    seen.add(v); console.log(v);\n    for (const n of graph[v]) dfs(n);\n}\ndfs(\"A\");",
+      "dp": "const dp=[1,1];\nfor(let i=2;i<=6;i++)dp[i]=dp[i-1]+dp[i-2];\nconsole.log(dp);",
+      "recursion": "function factorial(n: number): number {\n    return n === 0 ? 1 : n * factorial(n - 1);\n}\nconsole.log(factorial(5));",
+      "oop": "class Counter {\n    #value=0;\n    increment(){this.#value++;}\n    get value(){return this.#value;}\n}\nconst c=new Counter();c.increment();console.log(c.value);",
+      "exceptions": "try { throw new Error(\"輸入無效\"); }\ncatch (e) { console.log(e instanceof Error ? e.message : String(e)); }",
+      "generics": "function identity<T>(x: T): T {\n    return x;\n}\nconsole.log(identity(42), identity(\"hello\"));",
+      "pointer": "const x = { value: 100 };\nconst ref = x;\nref.value = 200;\nconsole.log(x.value);",
+      "sqlselect": "// SQL 課程：請切換到 SQL 語言。",
+      "sqljoin": "// SQL 課程：請切換到 SQL 語言。",
+      "sqlgroup": "// SQL 課程：請切換到 SQL 語言。",
+      "sqlindex": "// SQL 課程：請切換到 SQL 語言。",
+      "sqltx": "// SQL 課程：請切換到 SQL 語言。",
+      "sqlkeys": "// SQL 課程：請切換到 SQL 語言。",
+      "htmlform": "// 請切換 HTML 或 CSS 進行預覽。",
+      "cssbox": "// 請切換 HTML 或 CSS 進行預覽。",
+      "flex": "// 請切換 HTML 或 CSS 進行預覽。",
+      "input": "const a: number = Number(readline());\nconst b: number = Number(readline());\nconsole.log(a+b);",
+      "merge": "function sort(a: number[]): number[] {\n if(a.length<2) return a;\n const m=Math.floor(a.length/2), l=sort(a.slice(0,m)), r=sort(a.slice(m));\n const out:number[]=[]; let i=0,j=0;\n while(i<l.length && j<r.length) out.push(l[i]<=r[j]?l[i++]:r[j++]);\n return out.concat(l.slice(i),r.slice(j));\n}\nconsole.log(sort([5,1,4,2]));"
+    },
+    "Python": {
+      "intro": "print(\"Hello World!\")",
+      "var": "age = 20\nprint(age)",
+      "if": "score = 80\nif score >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")",
+      "loop": "for i in range(5):\n    print(i)",
+      "func": "def add(a, b):\n    return a + b\n\nprint(add(3, 5))",
+      "array": "arr = [10, 20, 30, 40, 50]\nprint(arr[2])",
+      "stack": "stack = [10, 20, 30]\nprint(stack.pop())",
+      "queue": "from collections import deque\nqueue = deque([10, 20, 30])\nprint(queue.popleft())",
+      "linked": "class Node:\n    def __init__(self, value, next=None):\n        self.value = value\n        self.next = next\nhead = Node(10, Node(20))\nn = head\nwhile n is not None:\n    print(n.value)\n    n = n.next",
+      "binary": "def search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nprint(search([3,8,12,17,23], 17))",
+      "sort": "a = [5, 2, 8, 1]\nfor i in range(len(a)-1):\n    for j in range(len(a)-i-1):\n        if a[j] > a[j+1]:\n            a[j], a[j+1] = a[j+1], a[j]\nprint(a)",
+      "bits": "n = 26\nprint(bin(n), hex(n))",
+      "operators": "print(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(5 > 3 and 2 < 4)",
+      "strings": "s = \"Hello\"\nprint(s[0], s[1:4], len(s))",
+      "while": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+      "scope": "x = 1\ndef f():\n    x = 2\n    print(x)\nf()\nprint(x)",
+      "debug": "values = [2, 4, 6]\nprint(values[1])",
+      "hashmap": "m = {\"apple\": 2}\nm[\"apple\"] = 3\nprint(m.get(\"apple\"), \"pear\" in m)",
+      "set": "s = {1, 2, 2, 3}\nprint(sorted(s), 2 in s)",
+      "tree": "root = {\"v\": 8, \"l\": {\"v\": 4, \"r\": {\"v\": 6}}}\nprint(root[\"l\"][\"r\"][\"v\"])",
+      "heap": "import heapq\nh = [2,5,8,9]\nheapq.heappush(h,1)\nprint(h)",
+      "graph": "g = {\"A\":[\"B\",\"C\"], \"B\":[\"D\"], \"C\":[], \"D\":[]}\nprint(g[\"A\"])",
+      "bigO": "import math\nfor n in [10,100,1000]:\n    print(n, n*n, math.ceil(math.log2(n)))",
+      "linear": "a = [8, 3, 5, 9]\ntarget = 5\nindex = -1\nfor i, value in enumerate(a):\n    if value == target:\n        index = i\n        break\nprint(index)",
+      "insertion": "a=[5,2,8,1]\nfor i in range(1,len(a)):\n    key=a[i];j=i-1\n    while j>=0 and a[j]>key:\n        a[j+1]=a[j];j-=1\n    a[j+1]=key\nprint(a)",
+      "twoptr": "a=[1,3,5,8,10]\nl,r=0,len(a)-1\nwhile l<r:\n    s=a[l]+a[r]\n    if s==11:\n        print(l,r);break\n    if s<11:l+=1\n    else:r-=1",
+      "window": "a=[2,1,5,1,3,2];k=3\ns=sum(a[:k]);best=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k];best=max(best,s)\nprint(best)",
+      "bfs": "from collections import deque\ng={\"A\":[\"B\",\"C\"],\"B\":[\"D\"],\"C\":[\"D\"],\"D\":[]}\nq=deque([\"A\"]);seen={\"A\"}\nwhile q:\n    v=q.popleft();print(v)\n    for n in g[v]:\n        if n not in seen:seen.add(n);q.append(n)",
+      "dfs": "g={\"A\":[\"B\",\"C\"],\"B\":[\"D\"],\"C\":[\"D\"],\"D\":[]}\nseen=set()\ndef dfs(v):\n    if v in seen:return\n    seen.add(v);print(v)\n    for n in g[v]:dfs(n)\ndfs(\"A\")",
+      "dp": "dp=[1,1]\nfor i in range(2,7):dp.append(dp[i-1]+dp[i-2])\nprint(dp)",
+      "recursion": "def factorial(n):\n    if n==0:return 1\n    return n*factorial(n-1)\nprint(factorial(5))",
+      "oop": "class Counter:\n    def __init__(self):self._value=0\n    def increment(self):self._value+=1\nc=Counter();c.increment();print(c._value)",
+      "exceptions": "try:\n    raise ValueError(\"輸入無效\")\nexcept ValueError as e:\n    print(e)\nfinally:\n    print(\"完成\")",
+      "input": "a = int(input())\nb = int(input())\nprint(a+b)",
+      "merge": "def sort(a):\n    if len(a)<2: return a\n    m=len(a)//2\n    l,r=sort(a[:m]),sort(a[m:])\n    out=[]; i=j=0\n    while i<len(l) and j<len(r):\n        if l[i]<=r[j]: out.append(l[i]); i+=1\n        else: out.append(r[j]); j+=1\n    return out+l[i:]+r[j:]\nprint(sort([5,1,4,2]))"
+    },
+    "C": {
+      "intro": "#include <stdio.h>\nint main(void) {\n    puts(\"Hello World!\");\n    return 0;\n}",
+      "array": "#include <stdio.h>\nint main(void) {\n    int arr[] = {10, 20, 30};\n    printf(\"%d\\n\", arr[1]);\n    return 0;\n}",
+      "var": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    double price = 15.5;\n    printf(\"%d %.1f\\n\", age, price);\n    return 0;\n}",
+      "if": "#include <stdio.h>\n\nint main(void) {\n    int score = 80;\n    if (score >= 60) puts(\"及格\");\n    else puts(\"不及格\");\n    return 0;\n}",
+      "loop": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 5; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+      "while": "#include <stdio.h>\n\nint main(void) {\n    int n = 3;\n    while (n > 0) printf(\"%d\\n\", n--);\n    return 0;\n}",
+      "func": "#include <stdio.h>\nint add(int a, int b) { return a+b; }\nint main(void) { printf(\"%d\\n\", add(3,5)); return 0; }",
+      "pointer": "#include <stdio.h>\n\nint main(void) {\n    int x = 100;\n    int *p = &x;\n    *p = 200;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "input": "#include <stdio.h>\n\nint main(void) {\n    int a,b;\n    if (scanf(\"%d%d\", &a,&b) == 2) printf(\"%d\\n\",a+b);\n    return 0;\n}",
+      "linked": "#include <stdio.h>\n\nint main(void) {\n    struct Node { int value; struct Node *next; };\n    struct Node tail={20,NULL}, head={10,&tail};\n    for (struct Node *p=&head;p;p=p->next) printf(\"%d\\n\",p->value);\n    return 0;\n}"
+    },
+    "C++": {
+      "intro": "#include <iostream>\nint main() {\n    std::cout << \"Hello World!\" << std::endl;\n}",
+      "array": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> arr = {10, 20, 30};\n    std::cout << arr[1];\n}",
+      "stack": "#include <stack>\n#include <iostream>\nint main() {\n    std::stack<int> s;\n    s.push(10); s.push(20);\n    std::cout << s.top();\n    s.pop();\n}",
+      "linked": "struct Node {\n    int value;\n    Node* next;\n};\nint main() {\n    Node tail{20, nullptr};\n    Node head{10, &tail};\n}",
+      "var": "#include <iostream>\n\nint main() {\n    int age = 20;\n    std::cout << age << \"\\n\";\n}",
+      "if": "#include <iostream>\n\nint main() {\n    int score=80;\n    if(score>=60) std::cout << \"及格\";\n    else std::cout << \"不及格\";\n}",
+      "loop": "#include <iostream>\n\nint main() {\n    for(int i=0;i<5;i++) std::cout << i << \"\\n\";\n}",
+      "while": "#include <iostream>\n\nint main() {\n    int n=3;\n    while(n>0) std::cout << n-- << \"\\n\";\n}",
+      "func": "#include <iostream>\nint add(int a,int b) { return a+b; }\nint main() { std::cout << add(3,5); }",
+      "input": "#include <iostream>\n\nint main() {\n    int a,b;\n    if(std::cin >> a >> b) std::cout << a+b;\n}",
+      "pointer": "#include <iostream>\n\nint main() {\n    int x=100;\n    int* p=&x;\n    int** pp=&p;\n    **pp=200;\n    std::cout << x;\n}",
+      "queue": "#include <iostream>\n#include <queue>\nint main() {\n    std::queue<int> q;\n    q.push(10); q.push(20);\n    std::cout << q.front(); q.pop();\n}",
+      "hashmap": "#include <iostream>\n#include <unordered_map>\n#include <string>\nint main() {\n    std::unordered_map<std::string,int> m;\n    m[\"apple\"]=2;\n    std::cout << m.at(\"apple\");\n}",
+      "generics": "#include <iostream>\ntemplate<class T> T identity(T v){return v;}\nint main(){std::cout<<identity(42);}"
+    },
+    "Rust": {
+      "intro": "fn main() {\n    println!(\"Hello World!\");\n}",
+      "array": "fn main() {\n    let arr = [10, 20, 30];\n    println!(\"{}\", arr[1]);\n}",
+      "stack": "fn main() {\n    let mut stack = vec![10, 20, 30];\n    println!(\"{:?}\", stack.pop());\n}",
+      "ownership": "fn main() {\n    let s = String::from(\"hello\");\n    let borrowed = &s;\n    println!(\"{}\", borrowed);\n    let moved = s;\n    println!(\"{}\", moved);\n}",
+      "var": "fn main() {\n    let mut age: i32 = 20;\n    age += 1;\n    println!(\"{}\", age);\n}",
+      "if": "fn main() {\n    let score=80;\n    if score>=60 { println!(\"及格\"); }\n    else { println!(\"不及格\"); }\n}",
+      "loop": "fn main() {\n    for i in 0..5 { println!(\"{}\", i); }\n}",
+      "while": "fn main() {\n    let mut n=3;\n    while n>0 { println!(\"{}\",n); n-=1; }\n}",
+      "func": "fn add(a: i32,b: i32)->i32 { a+b }\nfn main(){println!(\"{}\",add(3,5));}",
+      "queue": "use std::collections::VecDeque;\nfn main(){\n    let mut q=VecDeque::from([10,20,30]);\n    println!(\"{:?}\",q.pop_front());\n}",
+      "hashmap": "use std::collections::HashMap;\nfn main(){\n    let mut m=HashMap::new();\n    m.insert(\"apple\",2);\n    println!(\"{:?}\",m.get(\"apple\"));\n}",
+      "generics": "fn identity<T>(x:T)->T{x}\nfn main(){println!(\"{}\",identity(42));}"
+    },
+    "Go": {
+      "intro": "package main\nimport \"fmt\"\nfunc main() {\n    fmt.Println(\"Hello World!\")\n}",
+      "array": "package main\nimport \"fmt\"\nfunc main() {\n    arr := []int{10, 20, 30}\n    fmt.Println(arr[1])\n}",
+      "var": "package main\nimport \"fmt\"\nfunc main() {\n    age := 20\n    fmt.Println(age)\n}",
+      "if": "package main\nimport \"fmt\"\nfunc main() {\n    score := 80\n    if score >= 60 { fmt.Println(\"及格\") } else { fmt.Println(\"不及格\") }\n}",
+      "loop": "package main\nimport \"fmt\"\nfunc main() {\n    for i:=0; i<5; i++ { fmt.Println(i) }\n}",
+      "while": "package main\nimport \"fmt\"\nfunc main() {\n    n:=3\n    for n>0 {fmt.Println(n); n--}\n}",
+      "func": "package main\nimport \"fmt\"\nfunc add(a,b int) int{return a+b}\nfunc main(){fmt.Println(add(3,5))}",
+      "stack": "package main\nimport \"fmt\"\nfunc main() {\n    stack:=[]int{10,20,30}\n    fmt.Println(stack[len(stack)-1])\n    stack=stack[:len(stack)-1]\n    fmt.Println(stack)\n}",
+      "queue": "package main\nimport \"fmt\"\nfunc main() {\n    q:=[]int{10,20,30}\n    fmt.Println(q[0])\n    q=q[1:]\n    fmt.Println(q)\n}",
+      "hashmap": "package main\nimport \"fmt\"\nfunc main() {\n    m:=map[string]int{\"apple\":2}\n    fmt.Println(m[\"apple\"])\n}",
+      "pointer": "package main\nimport \"fmt\"\nfunc main() {\n    x:=100\n    p:=&x\n    *p=200\n    fmt.Println(x)\n}"
+    },
+    "Java": {
+      "intro": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello World!\");\n    }\n}",
+      "var": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        System.out.println(age);\n    }\n}",
+      "if": "public class Main {\n    public static void main(String[] args) {\n        int score = 80;\n        if (score >= 60) System.out.println(\"及格\");\n        else System.out.println(\"不及格\");\n    }\n}",
+      "loop": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 5; i++) {\n            System.out.println(i);\n        }\n    }\n}",
+      "func": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n    public static void main(String[] args) {\n        System.out.println(add(3, 5));\n    }\n}",
+      "array": "public class Main {\n    public static void main(String[] args) {\n        int[] arr = {10, 20, 30};\n        System.out.println(arr[1]);\n    }\n}",
+      "stack": "import java.util.ArrayDeque;\npublic class Main {\n    public static void main(String[] args) {\n        var stack = new ArrayDeque<Integer>();\n        stack.push(10); stack.push(20);\n        System.out.println(stack.pop());\n    }\n}",
+      "queue": "import java.util.ArrayDeque;\npublic class Main {\n    public static void main(String[] args) {\n        var q = new ArrayDeque<Integer>();\n        q.offer(10); q.offer(20);\n        System.out.println(q.poll());\n    }\n}",
+      "linked": "class Node {\n    int value;\n    Node next;\n    Node(int value) { this.value = value; }\n}",
+      "binary": "class Main {\n    static int search(int[] arr, int target) {\n        int left = 0, right = arr.length - 1;\n        while (left <= right) {\n            int mid = left + (right-left)/2;\n            if (arr[mid] == target) return mid;\n            if (arr[mid] < target) left = mid + 1;\n            else right = mid - 1;\n        }\n        return -1;\n    }\n}",
+      "sort": "import java.util.Arrays;\nclass Main {\n    public static void main(String[] args) {\n        int[] a = {5, 2, 8, 1};\n        for (int i=0; i<a.length-1; i++) {\n            for (int j=0; j<a.length-i-1; j++) {\n                if (a[j]>a[j+1]) {\n                    int t=a[j]; a[j]=a[j+1]; a[j+1]=t;\n                }\n            }\n        }\n        System.out.println(Arrays.toString(a));\n    }\n}",
+      "while": "\npublic class Main {\n    public static void main(String[] args) {\n        int n=3;\n        while(n>0) System.out.println(n--);\n    }\n}",
+      "input": "\npublic class Main {\n    public static void main(String[] args) {\n        var sc=new java.util.Scanner(System.in);\n        int a=sc.nextInt(), b=sc.nextInt();\n        System.out.println(a+b);\n    }\n}",
+      "hashmap": "\npublic class Main {\n    public static void main(String[] args) {\n        var map=new java.util.HashMap<String,Integer>();\n        map.put(\"apple\",2);\n        System.out.println(map.get(\"apple\"));\n    }\n}",
+      "set": "\npublic class Main {\n    public static void main(String[] args) {\n        var s=new java.util.HashSet<Integer>();\n        s.add(1); s.add(1);\n        System.out.println(s.size());\n    }\n}",
+      "generics": "public class Main {\n    static <T> T identity(T x){return x;}\n    public static void main(String[] args){System.out.println(identity(42));}\n}"
+    },
+    "Kotlin": {
+      "intro": "fun main() {\n    println(\"Hello World!\")\n}",
+      "array": "fun main() {\n    val arr = intArrayOf(10, 20, 30)\n    println(arr[1])\n}",
+      "linked": "class Node(var value: Int, var next: Node? = null)",
+      "var": "fun main() {\n    var age: Int = 20\n    val name = \"Amy\"\n    println(\"$name $age\")\n}",
+      "if": "fun main() {\n    val score = 80\n    if (score >= 60) println(\"及格\") else println(\"不及格\")\n}",
+      "loop": "fun main() {\n    for (i in 0 until 5) println(i)\n}",
+      "while": "fun main() {\n    var n = 3\n    while (n > 0) { println(n); n-- }\n}",
+      "func": "fun add(a: Int,b: Int): Int = a+b\nfun main(){println(add(3,5))}",
+      "stack": "fun main() {\n    val s = mutableListOf(10,20,30)\n    println(s.removeAt(s.lastIndex))\n}",
+      "queue": "fun main() {\n    val q = ArrayDeque(listOf(10,20,30))\n    println(q.removeFirst())\n}",
+      "hashmap": "fun main() {\n    val m = mutableMapOf(\"apple\" to 2)\n    println(m[\"apple\"])\n}",
+      "generics": "fun <T> identity(x:T):T=x\nfun main(){println(identity(42))}"
+    },
+    "SQL (PostgreSQL)": {
+      "intro": "CREATE TABLE employee (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    name VARCHAR(100),\n    salary NUMERIC(10,2)\n);\nINSERT INTO employee (name, salary)\nVALUES ('Amy', 50000), ('Bob', 65000);\nSELECT * FROM employee WHERE salary >= 60000;",
+      "sqlselect": "SELECT name, salary FROM employee WHERE salary >= 60000;",
+      "sqljoin": "SELECT e.name, d.name AS dept FROM employee e JOIN department d ON e.dept_id = d.id;",
+      "sqlgroup": "SELECT dept_id, AVG(salary) FROM employee GROUP BY dept_id HAVING AVG(salary) > 55000;",
+      "sqlindex": "CREATE INDEX idx_salary ON employee(salary);\nEXPLAIN SELECT * FROM employee WHERE salary > 60000;",
+      "sqltx": "BEGIN;\nUPDATE employee SET salary = salary + 1000 WHERE id = 1;\nROLLBACK;\nSELECT * FROM employee;",
+      "sqlkeys": "CREATE TABLE department (id INT PRIMARY KEY, name VARCHAR(100) NOT NULL);\nCREATE TABLE employee (id INT PRIMARY KEY, name VARCHAR(100), salary DECIMAL(10,2), dept_id INT REFERENCES department(id));",
+      "sqlcrud": "INSERT INTO employee (id,name,salary,dept_id) VALUES (4,'Carol',45000,1);\nUPDATE employee SET salary=48000 WHERE id=4;\nDELETE FROM employee WHERE id=4;\nSELECT * FROM employee ORDER BY id;",
+      "sqlcte": "WITH ranked AS (SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC,id) AS rn FROM employee)\nSELECT * FROM ranked ORDER BY rn;"
+    },
+    "SQL (MySQL)": {
+      "intro": "CREATE TABLE employee (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    name VARCHAR(100),\n    salary DECIMAL(10,2)\n);\nINSERT INTO employee (name, salary)\nVALUES ('Amy', 50000), ('Bob', 65000);\nSELECT * FROM employee WHERE salary >= 60000;",
+      "sqlselect": "SELECT name, salary FROM employee WHERE salary >= 60000;",
+      "sqljoin": "SELECT e.name, d.name AS dept FROM employee e JOIN department d ON e.dept_id = d.id;",
+      "sqlgroup": "SELECT dept_id, AVG(salary) FROM employee GROUP BY dept_id HAVING AVG(salary) > 55000;",
+      "sqlindex": "CREATE INDEX idx_salary ON employee(salary);\nEXPLAIN SELECT * FROM employee WHERE salary > 60000;",
+      "sqltx": "BEGIN;\nUPDATE employee SET salary = salary + 1000 WHERE id = 1;\nROLLBACK;\nSELECT * FROM employee;",
+      "sqlkeys": "CREATE TABLE department (id INT PRIMARY KEY, name VARCHAR(100) NOT NULL);\nCREATE TABLE employee (id INT PRIMARY KEY, name VARCHAR(100), salary DECIMAL(10,2), dept_id INT REFERENCES department(id));",
+      "sqlcrud": "INSERT INTO employee (id,name,salary,dept_id) VALUES (4,'Carol',45000,1);\nUPDATE employee SET salary=48000 WHERE id=4;\nDELETE FROM employee WHERE id=4;\nSELECT * FROM employee ORDER BY id;",
+      "sqlcte": "WITH ranked AS (SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC,id) AS rn FROM employee)\nSELECT * FROM ranked ORDER BY rn;"
+    },
+    "HTML": {
+      "intro": "<h1>Hello World!</h1>\n<p>我的第一個網頁。</p>\n<button>按鈕</button>",
+      "htmlform": "<label for=\"name\">姓名</label>\n<input id=\"name\" placeholder=\"輸入姓名\">\n<button>確認</button>",
+      "cssbox": "<div style=\"padding:20px;border:2px solid blue;margin:15px\">盒模型</div>",
+      "flex": "<div style=\"display:flex;gap:12px\"><button>A</button><button>B</button><button>C</button></div>"
+    },
+    "CSS": {
+      "intro": "body {\n    background: #edf4ff;\n    font-family: sans-serif;\n    padding: 24px;\n}\nh1 { color: #2457a5; }\nbutton {\n    background: #2457a5;\n    color: white;\n    padding: 12px;\n    border: 0;\n    border-radius: 8px;\n}",
+      "cssbox": "h1 { padding:20px; border:2px solid blue; margin:15px; }",
+      "flex": "body { display:flex; gap:12px; align-items:center; }"
+    },
+    "JavaScript": {
+      "intro": "console.log(\"Hello World!\");",
+      "var": "let age = 20;\nconst name = \"Andy\";\nconsole.log(name, age);",
+      "if": "const score = 80;\nif (score >= 60) {\n    console.log(\"及格\");\n} else {\n    console.log(\"不及格\");\n}",
+      "loop": "for (let i = 0; i < 5; i++) {\n    console.log(i);\n}",
+      "func": "function add(a, b) {\n    return a + b;\n}\nconsole.log(add(3, 5));",
+      "array": "const arr = [10, 20, 30, 40, 50];\nconsole.log(arr[2]);",
+      "stack": "const stack = [];\nstack.push(10);\nstack.push(20);\nconsole.log(stack.pop());\nconsole.log(stack);",
+      "queue": "const queue = [10, 20, 30];\nconsole.log(queue.shift());\nconsole.log(queue);",
+      "linked": "class Node {\n    constructor(value, next = null) {\n        this.value = value;\n        this.next = next;\n    }\n}\nconst head = new Node(10, new Node(20));\nfor (let n = head; n; n = n.next) {\n    console.log(n.value);\n}",
+      "binary": "function search(arr, target) {\n    let left = 0, right = arr.length - 1;\n    while (left <= right) {\n        const mid = Math.floor((left + right) / 2);\n        if (arr[mid] === target) return mid;\n        if (arr[mid] < target) left = mid + 1;\n        else right = mid - 1;\n    }\n    return -1;\n}\nconsole.log(search([3, 8, 12, 17, 23], 17));",
+      "sort": "const a = [5, 2, 8, 1];\nfor (let i = 0; i < a.length - 1; i++) {\n    for (let j = 0; j < a.length - i - 1; j++) {\n        if (a[j] > a[j+1]) {\n            [a[j], a[j+1]] = [a[j+1], a[j]];\n        }\n    }\n}\nconsole.log(a);",
+      "bits": "const n = 26;\nconsole.log(n.toString(2), n.toString(16));",
+      "operators": "console.log(2 + 3 * 4);\nconsole.log((2 + 3) * 4);\nconsole.log(5 > 3 && 2 < 4);",
+      "strings": "const s = \"Hello\";\nconsole.log(s[0], s.slice(1, 4), s.length);",
+      "while": "let n = 3;\nwhile (n > 0) {\n    console.log(n);\n    n--;\n}",
+      "scope": "let x = 1;\nif (true) {\n    let x = 2;\n    console.log(x);\n}\nconsole.log(x);",
+      "debug": "const values = [2, 4, 6];\nconsole.log(values[1]);\n// 修改索引觀察結果",
+      "hashmap": "const m = new Map();\nm.set(\"apple\", 2);\nm.set(\"apple\", 3);\nconsole.log(m.get(\"apple\"), m.has(\"pear\"));",
+      "set": "const s = new Set([1, 2, 2, 3]);\nconsole.log([...s], s.has(2));",
+      "tree": "const root = {v:8,l:{v:4,l:null,r:{v:6}},r:{v:12}};\nlet n = root;\nwhile(n && n.v !== 6) n = 6 < n.v ? n.l : n.r;\nconsole.log(n?.v);",
+      "heap": "const h = [2, 5, 8, 9];\nh.push(1);\nlet i = h.length - 1;\nwhile(i > 0) {\n    const p = Math.floor((i-1)/2);\n    if(h[p] <= h[i]) break;\n    [h[p],h[i]] = [h[i],h[p]];\n    i = p;\n}\nconsole.log(h);",
+      "graph": "const g = {A:[\"B\",\"C\"], B:[\"D\"], C:[], D:[]};\nconsole.log(g.A);",
+      "bigO": "for (const n of [10,100,1000]) console.log(n, n*n, Math.ceil(Math.log2(n)));",
+      "linear": "const a = [8,3,5,9];\nlet index = -1;\nfor(let i=0;i<a.length;i++){\n    if(a[i]===5){index=i;break;}\n}\nconsole.log(index);",
+      "insertion": "const a=[5,2,8,1];\nfor(let i=1;i<a.length;i++){\n    const key=a[i];let j=i-1;\n    while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}\n    a[j+1]=key;\n}\nconsole.log(a);",
+      "twoptr": "const a=[1,3,5,8,10];\nlet l=0,r=a.length-1;\nwhile(l<r){\n    const sum=a[l]+a[r];\n    if(sum===11){console.log(l,r);break;}\n    if(sum<11)l++;else r--;\n}",
+      "window": "const a=[2,1,5,1,3,2], k=3;\nlet sum=a.slice(0,k).reduce((x,y)=>x+y,0),best=sum;\nfor(let i=k;i<a.length;i++){sum+=a[i]-a[i-k];best=Math.max(best,sum);}\nconsole.log(best);",
+      "bfs": "const g={A:[\"B\",\"C\"],B:[\"D\"],C:[\"D\"],D:[]};\nconst q=[\"A\"],seen=new Set(q);\nfor(let i=0;i<q.length;i++){\n    const v=q[i];console.log(v);\n    for(const n of g[v])if(!seen.has(n)){seen.add(n);q.push(n);}\n}",
+      "dfs": "const g={A:[\"B\",\"C\"],B:[\"D\"],C:[\"D\"],D:[]};\nconst seen=new Set();\nfunction dfs(v){\n    if(seen.has(v))return;\n    seen.add(v);console.log(v);\n    for(const n of g[v])dfs(n);\n}\ndfs(\"A\");",
+      "dp": "const dp=[1,1];\nfor(let i=2;i<=6;i++)dp[i]=dp[i-1]+dp[i-2];\nconsole.log(dp);",
+      "recursion": "function factorial(n){\n    if(n===0)return 1;\n    return n*factorial(n-1);\n}\nconsole.log(factorial(5));",
+      "oop": "class Counter {\n    #value=0;\n    increment(){this.#value++;}\n    get value(){return this.#value;}\n}\nconst c=new Counter();c.increment();console.log(c.value);",
+      "exceptions": "try {\n    throw new Error(\"輸入無效\");\n} catch(e) {\n    console.log(e.message);\n} finally {\n    console.log(\"完成\");\n}",
+      "generics": "function identity(x){return x;}\nconsole.log(identity(42),identity(\"hello\"));",
+      "pointer": "const x={value:100};\nconst ref=x;\nref.value=200;\nconsole.log(x.value);",
+      "sqlselect": "// SQL 課程：請切換到 SQL 語言。",
+      "sqljoin": "// SQL 課程：請切換到 SQL 語言。",
+      "sqlgroup": "// SQL 課程：請切換到 SQL 語言。",
+      "sqlindex": "// SQL 課程：請切換到 SQL 語言。",
+      "sqltx": "// SQL 課程：請切換到 SQL 語言。",
+      "sqlkeys": "// SQL 課程：請切換到 SQL 語言。",
+      "htmlform": "// 請切換 HTML 或 CSS 進行預覽。",
+      "cssbox": "// 請切換 HTML 或 CSS 進行預覽。",
+      "flex": "// 請切換 HTML 或 CSS 進行預覽。",
+      "input": "const a = Number(readline());\nconst b = Number(readline());\nconsole.log(a+b);",
+      "merge": "function sort(a) {\n    if(a.length<2) return a;\n    const m=Math.floor(a.length/2), l=sort(a.slice(0,m)), r=sort(a.slice(m));\n    const out=[]; let i=0,j=0;\n    while(i<l.length && j<r.length) out.push(l[i]<=r[j]?l[i++]:r[j++]);\n    return out.concat(l.slice(i),r.slice(j));\n}\nconsole.log(sort([5,1,4,2]));"
+    }
+  },
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "TypeScript",
+    "Python",
+    "C",
+    "C++",
+    "Rust",
+    "Go",
+    "Java",
+    "Kotlin",
+    "SQL (PostgreSQL)",
+    "SQL (MySQL)"
+  ],
+  "ext": [
+    "js",
+    "html",
+    "css",
+    "ts",
+    "py",
+    "c",
+    "cpp",
+    "rs",
+    "go",
+    "java",
+    "kt",
+    "sql",
+    "sql"
+  ]
+}

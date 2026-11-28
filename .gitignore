@@ -1,0 +1,118 @@
+
+# ==============================
+# Node.js / Package Manager
+# ==============================
+node_modules/
+.pnpm-store/
+.npm/
+.pnpm-debug.log*
+
+# ==============================
+# Build Output
+# ==============================
+dist/
+dist-ssr/
+build/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# ==============================
+# Generated WASM Runtime Assets
+# 由 prepare-runtimes.mjs 自動產生
+# ==============================
+/public/runtimes/
+
+# ==============================
+# Environment Variables
+# ==============================
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+
+# ==============================
+# Vitest / Unit Test
+# ==============================
+coverage/
+.vitest/
+
+# ==============================
+# Playwright / E2E Test
+# ==============================
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+blob-report/
+
+# ==============================
+# Logs
+# ==============================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==============================
+# IntelliJ IDEA / JetBrains IDE
+# ==============================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ==============================
+# Visual Studio Code
+# ==============================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==============================
+# Vim / Neovim
+# ==============================
+*.swp
+*.swo
+*.swn
+*~
+.nvim/
+.vim/
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.temp
+*.bak
+*.orig
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+
+# ==============================
+# Local Backup / Release Archives
+# ==============================
+/backups/
+/releases/
+/offline-coding-academy-*.zip
