@@ -1,450 +1,158 @@
-## Live Demo
-
-🌐 [Offline Coding Academy](https://needmorecrack.github.io/offline-coding-academy/)
-
-無須安裝、無須註冊、無須後端伺服器，開啟瀏覽器即可開始學習。
-
-支援瀏覽器端程式碼執行，完成資源快取後可離線使用。
-
 # Offline Coding Academy
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.2-blue)
 ![Vue](https://img.shields.io/badge/Vue-3-42b883)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178c6)
 ![WebAssembly](https://img.shields.io/badge/WebAssembly-WASM-654ff0)
 ![Status](https://img.shields.io/badge/status-Development_Preview-orange)
 ![Backend](https://img.shields.io/badge/Backend-Not_Required-green)
 
+## 線上體驗（Live Demo）
+
+**[Offline Coding Academy](https://needmorecrack.github.io/offline-coding-academy/)**
+
+開啟瀏覽器即可學習，不需要安裝語言工具鏈、註冊帳號、API Key 或遠端編譯服務。完成必要資源快取後，可使用已準備好的離線執行環境。
+
 ## 專案介紹
 
-Offline Coding Academy 是一個以繁體中文為主的開源程式設計學習平台，
-主要針對完全沒有程式設計基礎的學習者設計。
+Offline Coding Academy 是以繁體中文為主、面向零基礎學習者的純前端程式設計學習平台。結合課程、Monaco Editor、真實瀏覽器端執行環境及互動式資料結構圖解，讓學習者在同一個工作區理解概念、修改程式、觀察結果。
 
-透過互動式教學、程式碼編輯器、瀏覽器端執行環境、
-資料結構圖解及演算法動畫，降低程式設計的學習門檻。
+目前為 **v0.4.2 開發預覽版**，原始碼公開；專案自身的正式開源授權尚待擁有者決定。第三方元件仍適用其各自授權。
 
-本專案採用純前端架構，透過 WebAssembly 在瀏覽器內執行程式碼，
-不需要遠端編譯服務，也不需要使用者安裝對應的程式語言或資料庫。
+## 功能特色
 
-> 目前為 v0.3.0 開發預覽版本，部分功能仍在開發中。
+- 全站 62 堂課程、241 個語言範例（依語言篩選，並非每種語言皆有 62 堂）。
+- 八種可執行或預覽的語言模式，包含真正的 C17 / C++23 瀏覽器端編譯、連結與執行。
+- IDE 風格介面、可調整工作區比例與編輯器字體、高度、專注編輯模式。
+- 標準輸入、輸出、編譯診斷及程式結束代碼（依執行環境而異）。
+- 資料結構互動圖解、演算法步驟、部分課程練習及測資。
+- 本機學習進度、草稿與介面偏好保存。
+- PWA 離線支援、Clang 資源按需載入及快取明細檢查。
 
-## 專案特色
+## 語言支援
 
-- 繁體中文教學內容
-- 針對零基礎學習者設計
-- 純前端架構
-- 不需要後端伺服器
-- 不需要註冊帳號
-- 不需要 API Key
-- 不需要遠端編譯服務
-- 支援瀏覽器端程式碼執行
-- 支援 PWA 離線使用
-- Monaco Editor 程式碼編輯器
-- 資料結構互動式圖解
-- 演算法步驟與動畫展示
-- 本機學習進度及程式碼草稿保存
-- 支援標準輸入與輸出
-- 支援程式碼練習及測試案例
-- 支援 PostgreSQL 查詢與結果表格
-
-## 程式語言支援
-
-| 語言 | 執行環境 | 支援狀態 |
+| 語言 | 執行環境 | 狀態 |
 |---|---|---|
-| HTML | Browser | ✅ 可執行 |
-| CSS | Browser | ✅ 可預覽 |
-| JavaScript | QuickJS WASM | ✅ 可執行 |
-| TypeScript | TypeScript Compiler + QuickJS | ✅ 可編譯與執行 |
-| Python | Pyodide | ✅ 可執行 |
-| PostgreSQL | PGlite | ✅ 可執行 |
-| C | 尚未整合 | 🚧 教學模式 |
-| C++ | 尚未整合 | 🚧 教學模式 |
-| Rust | 尚未整合 | 🚧 教學模式 |
-| Go | 尚未整合 | 🚧 教學模式 |
-| Java | 尚未整合 | 🚧 教學模式 |
-| Kotlin | 尚未整合 | 🚧 教學模式 |
-| MySQL | 尚未整合 | 🚧 教學模式 |
+| HTML | Browser | 可預覽 |
+| CSS | Browser | 可預覽 |
+| JavaScript | QuickJS WASM | 可執行 |
+| TypeScript | TypeScript Compiler + QuickJS | 可編譯及執行 |
+| Python | Pyodide | 可執行 |
+| PostgreSQL | PGlite | 可執行 |
+| C | Clang 22 / WASI | C17 可編譯及執行 |
+| C++ | Clang 22 / WASI | C++23 可編譯及執行 |
+| Rust | — | 教學模式 |
+| Go | — | 教學模式 |
+| Java | — | 教學模式 |
+| Kotlin | — | 教學模式 |
+| MySQL | — | 教學模式 |
 
-教學模式僅提供課程內容及程式碼範例，
-不會模擬編譯成功或偽造程式執行結果。
+教學模式不會偽造編譯或執行結果。HTML/CSS 是瀏覽器預覽，不等同一般程式執行器。詳細限制見 [語言支援](docs/LANGUAGE-SUPPORT.md)。
+
+## 課程內容
+
+| 類別 | 主題示例 |
+|---|---|
+| 程式基礎 | 二進位、十六進位、變數、型別、運算子、條件、迴圈、函式、字串、除錯、stdin |
+| 資料結構 | Array、Linked List、Stack、Queue、HashMap、HashSet、BST、Heap、Graph |
+| 演算法 | Big-O、線性搜尋、二分搜尋、排序、雙指標、滑動視窗、BFS、DFS、遞迴、DP |
+| C 專題 | main、printf、scanf、sizeof、多層指標、malloc/free、struct |
+| C++ 專題 | iostream、vector、reference、RAII、unique_ptr、map、class |
+| 資料庫 | SQL、CRUD、JOIN、GROUP BY、Index、Transaction、ACID、鍵與正規化 |
 
 ## 技術架構
 
 | 分類 | 技術 |
 |---|---|
-| 前端框架 | Vue 3 |
-| 開發語言 | TypeScript |
-| 建置工具 | Vite |
-| 套件管理 | pnpm |
-| 程式碼編輯器 | Monaco Editor |
-| JavaScript Runtime | QuickJS WASM |
-| TypeScript Compiler | TypeScript 6 |
-| Python Runtime | Pyodide |
-| PostgreSQL Runtime | PGlite |
-| 資料結構視覺化 | SVG |
-| 背景執行 | Web Worker |
-| 本機資料儲存 | LocalStorage |
-| 離線功能 | PWA / Service Worker / Workbox |
-| 單元測試 | Vitest |
-| 瀏覽器測試 | Playwright |
-| 部署平台 | GitHub Pages |
-
-## 課程內容
-
-目前包含 49 堂共通概念課程。
-
-### 電腦與程式設計基礎
-
-- 什麼是程式
-- 二進位與十六進位
-- 變數與資料型別
-- 運算子與運算順序
-- 條件判斷
-- 迴圈
-- 函式
-- 字串與索引
-- 作用域與常數
-- 錯誤與除錯
-- 標準輸入與輸出
-
-### 資料結構
-
-- Array
-- Linked List
-- Stack
-- Queue
-- HashMap
-- HashSet
-- Tree
-- Binary Search Tree
-- Heap
-- Graph
-
-### 演算法
-
-- Big-O 時間與空間複雜度
-- Linear Search
-- Binary Search
-- Bubble Sort
-- Insertion Sort
-- Two Pointers
-- Sliding Window
-- BFS
-- DFS
-- Dynamic Programming
-- Recursion
-
-### 資料庫
-
-- SQL 基礎語法
-- CRUD
-- JOIN
-- GROUP BY
-- HAVING
-- Index
-- Transaction
-- ACID
-- Primary Key
-- Foreign Key
-- 資料庫正規化
-
-## 開發環境
-
-目前已使用以下環境進行開發及測試：
-
-| 工具 | 版本 |
-|---|---|
-| Node.js | 26.13.1 |
-| pnpm | 12.23.0 |
-| TypeScript | 6.0.3 |
-| Monaco Editor | 0.58.0 |
-| QuickJS Emscripten | 0.32.0 |
-| Pyodide | 314.0.8 |
-| PGlite | 0.6.1 |
-
-上述版本為目前已使用的開發環境，
-並非經過完整驗證的最低版本需求。
-
-建議使用 Chrome、Edge 或 Firefox 等現代瀏覽器。
+| 前端 | Vue 3、TypeScript 6、Vite、pnpm |
+| 編輯器 | Monaco Editor |
+| 執行環境 | QuickJS、TypeScript Compiler、Pyodide、PGlite、Clang 22、LLD、WASI、MemFS |
+| 背景執行 | Web Worker / WebAssembly |
+| 視覺化與本機狀態 | SVG、LocalStorage |
+| 離線 | PWA、Service Worker、Workbox、Cache Storage |
+| 測試 | Vitest、Playwright |
+| 部署 | GitHub Actions、GitHub Pages |
 
 ## 本機開發
 
-安裝 Node.js、Git 及 pnpm。
-
-若尚未安裝 pnpm：
+已使用 Node.js 26.13.1、pnpm 12.23.0 進行開發；這不是最低版本保證。全新建置需要網路、Git、tar。Clang 自動 bootstrap 目前支援 Windows/Linux x64。
 
 ```bash
-npm install -g pnpm@12.23.0
-```
-
-Clone 專案後，進入專案根目錄：
-
-```bash
+git clone https://github.com/NeedMoreCrack/offline-coding-academy.git
 cd offline-coding-academy
 pnpm install --frozen-lockfile
+node scripts/prepare-clang-runtime.mjs --bootstrap
 pnpm dev
 ```
 
-開啟瀏覽器：
-
-http://localhost:5173
-
-首次安裝相依套件需要網路連線。
-
-啟動及建置時，專案會自動準備必要的
-WebAssembly、Python 標準函式庫及其他執行資源。
-
-不需要手動安裝 Python、PostgreSQL 或其他語言執行環境。
-
-## 正式建置
+開啟 http://localhost:5173 。已具備 `.clang-lab` 資源的開發者可重用它，不必重下載。一般網站訪客無須安裝上述工具。
 
 ```bash
 pnpm build
-```
-
-建置完成後，靜態網站將產生於：
-
-```text
-dist/
-```
-
-啟動正式建置預覽：
-
-```bash
 pnpm preview
 ```
 
-開啟：
-
-http://localhost:4173
-
-注意：不支援直接使用 file:// 開啟 dist/index.html。
+正式預覽：http://localhost:4173 。輸出位於 `dist/`，不支援 `file://` 直接開啟。完整說明見 [開發指南](docs/DEVELOPMENT.md)。
 
 ## 離線使用
 
-本專案透過 Service Worker 與 Cache Storage
-保存網站及程式語言執行環境。
+1. 線上開啟正式網站或 production preview，等待 Service Worker 啟用，必要時重新整理。
+2. 首次執行 C 或 C++，取得 Clang 大型資源。
+3. 點擊「檢查離線狀態」，確認 MemFS、Sysroot 及任一完整 Clang/LLD 組合已快取。非同步寫入可能晚於執行結束，必要時再次檢查。
+4. 中斷網路，普通重新整理網頁，再以新程式碼測試。
 
-1. 開啟正式建置版本。
-2. 等待 Service Worker 完成安裝及快取。
-3. 必要時重新整理網頁。
-4. 中斷網際網路連線。
-5. 重新開啟或重新整理網站。
-6. 使用已快取的課程及執行環境。
-
-首次使用需要取得網站及執行資源。
-
-瀏覽器可能因儲存空間不足或使用者清除網站資料，
-而移除已下載的離線資源。
-
-目前 Chromium 的離線重新載入及 Python 執行
-已通過自動化測試。
-
-其他執行環境的完整離線驗證仍在進行中。
-
-## 自動化測試
-
-### 單元測試
-
-```bash
-pnpm exec vitest run
-```
-
-### End-to-End 測試
-
-首次使用 Playwright 時，需安裝測試用瀏覽器：
-
-```bash
-pnpm exec playwright install chromium firefox
-```
-
-執行測試：
-
-```bash
-pnpm exec playwright test
-```
-
-顯示瀏覽器操作過程：
-
-```bash
-pnpm exec playwright test --headed
-```
-
-查看測試報告：
-
-```bash
-pnpm exec playwright show-report
-```
-
-Playwright 會自動建置專案及啟動預覽伺服器。
-
-執行測試前，請確認 Port 4173 未被其他程序占用。
+檢查按鈕只讀取快取，不會下載或清除資源。4/6 若為完整組合即可，不要求兩種編譯器變體都存在。瀏覽器可能清除網站資料，離線可用性不保證永久保留。詳見 [離線使用指南](docs/OFFLINE.md)。
 
 ## 測試狀態
 
-v0.3 開發環境驗證結果：
-
-| 測試項目 | 結果 |
-|---|---|
-| TypeScript 型別檢查 | ✅ Passed |
-| Vite Production Build | ✅ Passed |
-| Vitest | ✅ 2 Passed |
-| Chromium 語言入門範例與預覽 | ✅ Passed |
-| Chromium 離線 Python | ✅ Passed |
-| Firefox 語言入門範例與預覽 | ✅ Passed |
-| Firefox 離線測試 | ⏭ Skipped |
-| pnpm audit | ✅ No known vulnerabilities |
-
-測試結果僅代表目前已執行的測試案例，
-不代表所有功能、瀏覽器及安全性皆已完整驗證。
-
-## 相依套件安全檢查
+v0.4.2 本機驗收（2026-11-29）：Vitest 5 通過；Playwright 26 通過、2 略過、0 失敗。Chromium 14/14，Firefox 12 通過、2 略過。已驗證 C/C++ 編譯、標準輸入、錯誤診斷、逾時及離線按鈕；Chromium 離線編譯與 Python 離線執行通過。Firefox C/C++ 正式網站斷網實測成功（v0.4.1），兩項 Firefox 離線自動化案例仍略過。v0.4.2 正式網站已確認 C/C++ 執行與快取明細。
 
 ```bash
+pnpm exec playwright install chromium firefox
+pnpm exec vitest run
+pnpm exec playwright test
 pnpm audit
 ```
 
-目前透過 pnpm-workspace.yaml 的 overrides 設定，
-修補 glob 與 minimatch 的已知安全漏洞。
+既有 PGlite 建置警告尚待處理；先前的 audit 結果不能代替本次或未來的安全檢查。詳見 [測試指南](docs/TESTING.md)。
 
-該設定屬於暫時性的相依套件修補方案，
-未來將依照上游套件更新情況調整。
-
-## 專案結構
+## 專案結構（主要檔案）
 
 ```text
 offline-coding-academy/
-├── .github/
-│   └── workflows/
-├── e2e/
-├── public/
-│   └── runtimes/       # 自動產生，不納入 Git
-├── scripts/
-│   └── prepare-runtimes.mjs
+├── .github/workflows/        # GitHub Pages 部署
+├── docs/                    # 開發與技術文件
+├── e2e/                     # Playwright 測試
+├── public/runtimes/         # 建置生成資源，不納入 Git
+├── scripts/                 # Runtime 準備腳本
 ├── src/
-│   ├── components/
-│   ├── courses/
-│   ├── runtimes/
-│   ├── router/
-│   ├── stores/
+│   ├── components/          # 編輯器與視覺化
+│   ├── courses/data.json     # 課程與範例
+│   ├── runtimes/            # 執行器與診斷
 │   ├── __tests__/
-│   ├── App.vue
-│   ├── main.ts
-│   └── style.css
-├── package.json
-├── pnpm-lock.yaml
-├── pnpm-workspace.yaml
+│   └── App.vue
+├── tools/clang-runtime/     # 上游修補與 Worker
+├── tools/clang-lab/         # 歷史實驗環境
 ├── vite.config.ts
-├── vitest.config.ts
-├── playwright.config.ts
+├── pnpm-lock.yaml
+├── CHANGELOG.md
 ├── THIRD_PARTY_NOTICES.md
 └── README.md
 ```
 
-## 開發路線圖
+## 文件與開發規劃
 
-### Phase 1：基礎平台
+- [版本紀錄](CHANGELOG.md)
+- [架構說明](docs/ARCHITECTURE.md)
+- [開發指南](docs/DEVELOPMENT.md)
+- [Clang Runtime](docs/CLANG-RUNTIME.md)
+- [開發路線](docs/ROADMAP.md)
+- [貢獻指南](CONTRIBUTING.md)
+- [安全性說明](SECURITY.md)
+- [第三方授權聲明](THIRD_PARTY_NOTICES.md)
 
-- [x] Vue 3 專案架構
-- [x] Monaco Editor
-- [x] 繁體中文基礎課程
-- [x] HTML / CSS 預覽
-- [x] JavaScript Runtime
-- [x] TypeScript Compiler
-- [x] Python Runtime
-- [x] PostgreSQL Runtime
-- [x] 資料結構互動圖解
-- [x] 演算法動畫
-- [x] 本機學習進度
-- [x] PWA 基礎架構
-- [x] Chromium 離線 Python 測試
+下一階段優先研究 Rust、Go 真實離線編譯能力及語言專屬教材；Java、Kotlin、MySQL 尚未整合。現有執行器不支援完整原生 OS API，也不構成完整安全沙箱，請僅執行可信程式碼。
 
-### Phase 2：多語言執行環境
+## 授權
 
-- [ ] C Compiler
-- [ ] C++ Compiler
-- [ ] Rust Compiler
-- [ ] Go Compiler
-- [ ] Java Compiler
-- [ ] Kotlin Compiler
-- [ ] MySQL Runtime
-- [ ] 各語言獨立離線資源管理
-
-### Phase 3：完整教學系統
-
-- [ ] 各語言獨立學習路線
-- [ ] 更多資料結構互動動畫
-- [ ] Pointer 與記憶體視覺化
-- [ ] HashMap Collision 視覺化
-- [ ] Tree / Heap / Graph 動畫
-- [ ] Quick Sort / Merge Sort
-- [ ] Dijkstra / KMP
-- [ ] 進階 Dynamic Programming
-- [ ] 完整多語言練習題
-- [ ] 編譯器錯誤繁體中文解析
-- [ ] SQL ER Diagram
-- [ ] SQL Execution Plan
-
-### Phase 4：平台改善
-
-- [ ] 多檔案程式碼編輯
-- [ ] 可拖曳 IDE 面板
-- [ ] 字體大小與主題設定
-- [ ] 快捷鍵設定
-- [ ] IndexedDB 資料管理
-- [ ] 學習進度匯入與匯出
-- [ ] 完整離線測試
-- [ ] 執行環境安全性強化
-- [ ] 第三方授權完整稽核
-- [ ] GitHub Pages 正式部署
-
-## 安全性與已知限制
-
-本專案目前仍處於開發階段。
-
-- Web Worker 不等同於完整的安全沙箱。
-- Python JS Bridge 可能存取 Worker 環境。
-- 請勿執行來源不明或不理解的程式碼。
-- Python 與 SQL 查詢可能消耗大量記憶體。
-- 執行逾時不代表具有精確的記憶體隔離。
-- QuickJS 具有額外的 VM 記憶體及執行時間限制。
-- HTML / CSS 使用不允許腳本的 sandbox iframe。
-- PostgreSQL 資料庫目前每次執行皆重新建立。
-- TypeScript 執行器目前以單檔 script 為主。
-- 尚未支援完整的非同步 JavaScript Event Loop。
-- 尚未支援完整的多檔案專案與 LSP。
-- 演算法動畫不會追蹤任意使用者程式碼的執行過程。
-- 部分已安裝套件尚未實際使用。
-- 第三方套件的授權稽核尚未全部完成。
-
-## 貢獻
-
-歡迎透過 GitHub Issues 或 Pull Requests 提供：
-
-- Bug 回報
-- 教學內容修正
-- 程式碼範例
-- 新增程式語言支援
-- 資料結構與演算法動畫
-- 效能改善
-- 離線功能改善
-- 安全性改善
-- 使用者介面改善
-
-## License
-
-專案自身的授權以 Repository 根目錄的 LICENSE 為準。
-
-第三方套件、編譯器、執行環境及 WebAssembly
-資源仍遵循各自的授權協議。
-
-詳細資訊請參閱：
-
-- [Third Party Notices](./THIRD_PARTY_NOTICES.md)
-
-## Project Vision
-
-Free Education.
-Open Source.
-Offline First.
-Learn by Doing.
+本專案自身授權尚未正式指定，不因 GitHub Repository 公開而自動授予一般重新散布或修改權利。第三方授權及來源取得方式請參閱 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。完整第三方授權稽核仍待完成。
