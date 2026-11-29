@@ -63,7 +63,7 @@ test('Clang explicit download waits for committed cache, offline run and scoped 
       await page.getByRole('button',{name:'重新檢查網站連線'}).click()
       await expect(page.getByTestId('network-status')).toHaveText('網站無法連線',{timeout:25000})
       await page.evaluate(()=>Reflect.deleteProperty(navigator,'onLine'))
-      await page.getByLabel('程式語言').selectOption('C++')
+      await page.getByLabel('程式語言').selectOption('C++');await page.getByRole('button',{name:'開始第一堂課',exact:true}).click()
       await page.getByRole('button',{name:'▶ 執行',exact:true}).click()
       await expect(page.locator('.terminal .section-head')).toContainText('SUCCESS',{timeout:130000})
     }finally{await context.setOffline(false)}

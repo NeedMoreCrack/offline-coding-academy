@@ -16,7 +16,7 @@ async function load(page:Page, language:string, source?:string, stdin='') {
     localStorage.setItem('oca-v3-drafts',JSON.stringify(source===undefined?{}:{[language+':intro']:source}))
   },{language,source})
   await page.reload()
-  await page.getByLabel('程式語言').selectOption(language)
+  await page.getByLabel('程式語言').selectOption(language);await page.getByRole('button',{name:'開始第一堂課',exact:true}).click()
   await page.locator('#stdin').fill(stdin)
   await page.getByRole('button',{name:'▶ 執行',exact:true}).click()
 }
@@ -58,7 +58,7 @@ test('Clang cached offline compilation',async ({page,context,browserName})=>{
   try {
     await page.reload()
     for(const lang of ['C','C++']){
-      await page.getByLabel('程式語言').selectOption(lang)
+      await page.getByLabel('程式語言').selectOption(lang);await page.getByRole('button',{name:'開始第一堂課',exact:true}).click()
       await page.getByRole('button',{name:'▶ 執行',exact:true}).click()
       await expect(page.locator('.terminal .section-head')).toContainText('SUCCESS',{timeout:130000})
       await expect(page.locator('.terminal > pre')).toContainText('Hello World!')

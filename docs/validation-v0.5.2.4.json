@@ -1,0 +1,546 @@
+[
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqltypes",
+    "source": "CREATE TABLE product(id INT PRIMARY KEY, name VARCHAR(50), price DECIMAL(10,2), created DATE);\nINSERT INTO product VALUES (1,'Pen',12.50,'2026-01-01');\nSELECT name,price FROM product;",
+    "expected": "Pen | 12.50",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqltypes",
+    "source": "CREATE TABLE product(id INT PRIMARY KEY, name VARCHAR(50), price DECIMAL(10,2), created DATE);\nINSERT INTO product VALUES (1,'Pen',12.50,'2026-01-01');\nSELECT name,price FROM product;",
+    "expected": "Pen | 12.50",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlconstraints",
+    "source": "CREATE TABLE member(id INT PRIMARY KEY,email VARCHAR(100) NOT NULL UNIQUE,age INT NOT NULL CHECK(age>=0));\nINSERT INTO member VALUES (1,'a@example.test',20);\nSELECT id,age FROM member;",
+    "expected": "1 | 20",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlconstraints",
+    "source": "CREATE TABLE member(id INT PRIMARY KEY,email VARCHAR(100) NOT NULL UNIQUE,age INT NOT NULL CHECK(age>=0));\nINSERT INTO member VALUES (1,'a@example.test',20);\nSELECT id,age FROM member;",
+    "expected": "1 | 20",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqldefault",
+    "source": "CREATE TABLE task(id INT PRIMARY KEY,status VARCHAR(20) DEFAULT 'NEW');\nINSERT INTO task(id) VALUES (1);\nSELECT status FROM task;",
+    "expected": "NEW",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqldefault",
+    "source": "CREATE TABLE task(id INT PRIMARY KEY,status VARCHAR(20) DEFAULT 'NEW');\nINSERT INTO task(id) VALUES (1);\nSELECT status FROM task;",
+    "expected": "NEW",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlalter",
+    "source": "CREATE TABLE item(id INT PRIMARY KEY);\nINSERT INTO item VALUES (1);\nALTER TABLE item ADD COLUMN qty INT DEFAULT 0;\nSELECT id,qty FROM item;",
+    "expected": "1 | 0",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlalter",
+    "source": "CREATE TABLE item(id INT PRIMARY KEY);\nINSERT INTO item VALUES (1);\nALTER TABLE item ADD COLUMN qty INT DEFAULT 0;\nSELECT id,qty FROM item;",
+    "expected": "1 | 0",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlwhere",
+    "source": "SELECT name FROM employee WHERE (dept_id=1 OR dept_id=2) AND salary>=62000 ORDER BY id;",
+    "expected": "Bob\nChen",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlwhere",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT name FROM employee WHERE (dept_id=1 OR dept_id=2) AND salary>=62000 ORDER BY id;",
+    "expected": "Bob\nChen",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlrange",
+    "source": "SELECT name FROM employee WHERE salary BETWEEN 50000 AND 65000 AND dept_id IN (1,2) AND name LIKE 'B%' ORDER BY id;",
+    "expected": "Bob",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlrange",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT name FROM employee WHERE salary BETWEEN 50000 AND 65000 AND dept_id IN (1,2) AND name LIKE 'B%' ORDER BY id;",
+    "expected": "Bob",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlnull",
+    "source": "CREATE TABLE contact(id INT PRIMARY KEY,phone VARCHAR(30));\nINSERT INTO contact VALUES (1,NULL),(2,'123');\nSELECT id,COALESCE(phone,'unknown') AS phone FROM contact ORDER BY id;",
+    "expected": "1 | unknown\n2 | 123",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlnull",
+    "source": "CREATE TABLE contact(id INT PRIMARY KEY,phone VARCHAR(30));\nINSERT INTO contact VALUES (1,NULL),(2,'123');\nSELECT id,COALESCE(phone,'unknown') AS phone FROM contact ORDER BY id;",
+    "expected": "1 | unknown\n2 | 123",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlorder",
+    "source": "SELECT name,salary FROM employee ORDER BY salary DESC,id LIMIT 1 OFFSET 1;",
+    "expected": "Chen | 62000",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlorder",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT name,salary FROM employee ORDER BY salary DESC,id LIMIT 1 OFFSET 1;",
+    "expected": "Chen | 62000",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqldistinct",
+    "source": "SELECT DISTINCT dept_id FROM employee ORDER BY dept_id;",
+    "expected": "1\n2",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqldistinct",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT DISTINCT dept_id FROM employee ORDER BY dept_id;",
+    "expected": "1\n2",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlaggregate",
+    "source": "SELECT COUNT(*) AS n,SUM(salary) AS total,MIN(salary) AS low,MAX(salary) AS high FROM employee;",
+    "expected": "3 | 177000 | 50000 | 65000",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlaggregate",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT COUNT(*) AS n,SUM(salary) AS total,MIN(salary) AS low,MAX(salary) AS high FROM employee;",
+    "expected": "3 | 177000 | 50000 | 65000",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlcase",
+    "source": "SELECT name,CASE WHEN salary>=60000 THEN 'high' ELSE 'normal' END AS level FROM employee ORDER BY id;",
+    "expected": "Amy | normal\nBob | high\nChen | high",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlcase",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT name,CASE WHEN salary>=60000 THEN 'high' ELSE 'normal' END AS level FROM employee ORDER BY id;",
+    "expected": "Amy | normal\nBob | high\nChen | high",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlleft",
+    "source": "INSERT INTO department VALUES (3,'QA');\nSELECT d.name,COUNT(e.id) AS n FROM department d LEFT JOIN employee e ON e.dept_id=d.id GROUP BY d.id,d.name ORDER BY d.id;",
+    "expected": "IT | 2\nHR | 1\nQA | 0",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlleft",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nINSERT INTO department VALUES (3,'QA');\nSELECT d.name,COUNT(e.id) AS n FROM department d LEFT JOIN employee e ON e.dept_id=d.id GROUP BY d.id,d.name ORDER BY d.id;",
+    "expected": "IT | 2\nHR | 1\nQA | 0",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlcross",
+    "source": "SELECT COUNT(*) AS combinations FROM employee CROSS JOIN department;",
+    "expected": "6",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlcross",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT COUNT(*) AS combinations FROM employee CROSS JOIN department;",
+    "expected": "6",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlself",
+    "source": "CREATE TABLE staff(id INT PRIMARY KEY,name VARCHAR(30),manager_id INT);\nINSERT INTO staff VALUES (1,'Ada',NULL),(2,'Tom',1);\nSELECT a.name,b.name AS manager FROM staff a LEFT JOIN staff b ON a.manager_id=b.id ORDER BY a.id;",
+    "expected": "Ada | NULL\nTom | Ada",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlself",
+    "source": "CREATE TABLE staff(id INT PRIMARY KEY,name VARCHAR(30),manager_id INT);\nINSERT INTO staff VALUES (1,'Ada',NULL),(2,'Tom',1);\nSELECT a.name,b.name AS manager FROM staff a LEFT JOIN staff b ON a.manager_id=b.id ORDER BY a.id;",
+    "expected": "Ada | NULL\nTom | Ada",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlsub",
+    "source": "SELECT name FROM employee WHERE salary>(SELECT AVG(salary) FROM employee) ORDER BY id;",
+    "expected": "Bob\nChen",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlsub",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT name FROM employee WHERE salary>(SELECT AVG(salary) FROM employee) ORDER BY id;",
+    "expected": "Bob\nChen",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlexists",
+    "source": "INSERT INTO department VALUES (3,'QA');\nSELECT d.name FROM department d WHERE NOT EXISTS (SELECT 1 FROM employee e WHERE e.dept_id=d.id) ORDER BY d.id;",
+    "expected": "QA",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlexists",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nINSERT INTO department VALUES (3,'QA');\nSELECT d.name FROM department d WHERE NOT EXISTS (SELECT 1 FROM employee e WHERE e.dept_id=d.id) ORDER BY d.id;",
+    "expected": "QA",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlunion",
+    "source": "SELECT dept_id FROM employee UNION SELECT id FROM department ORDER BY dept_id;",
+    "expected": "1\n2",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlunion",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT dept_id FROM employee UNION SELECT id FROM department ORDER BY dept_id;",
+    "expected": "1\n2",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlwindow",
+    "source": "SELECT name,ROW_NUMBER() OVER(PARTITION BY dept_id ORDER BY salary DESC,id) AS rn FROM employee ORDER BY dept_id,rn;",
+    "expected": "Bob | 1\nAmy | 2\nChen | 1",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlwindow",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT name,ROW_NUMBER() OVER(PARTITION BY dept_id ORDER BY salary DESC,id) AS rn FROM employee ORDER BY dept_id,rn;",
+    "expected": "Bob | 1\nAmy | 2\nChen | 1",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlrank",
+    "source": "CREATE TABLE score(id INT PRIMARY KEY,points INT);\nINSERT INTO score VALUES (1,90),(2,90),(3,80);\nSELECT id,RANK() OVER(ORDER BY points DESC) AS r,DENSE_RANK() OVER(ORDER BY points DESC) AS dr FROM score ORDER BY id;",
+    "expected": "1 | 1 | 1\n2 | 1 | 1\n3 | 3 | 2",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlrank",
+    "source": "CREATE TABLE score(id INT PRIMARY KEY,points INT);\nINSERT INTO score VALUES (1,90),(2,90),(3,80);\nSELECT id,RANK() OVER(ORDER BY points DESC) AS r,DENSE_RANK() OVER(ORDER BY points DESC) AS dr FROM score ORDER BY id;",
+    "expected": "1 | 1 | 1\n2 | 1 | 1\n3 | 3 | 2",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlrecursive",
+    "source": "WITH RECURSIVE nums(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM nums WHERE n<5) SELECT n FROM nums ORDER BY n;",
+    "expected": "1\n2\n3\n4\n5",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlrecursive",
+    "source": "WITH RECURSIVE nums(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM nums WHERE n<5) SELECT n FROM nums ORDER BY n;",
+    "expected": "1\n2\n3\n4\n5",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlview",
+    "source": "CREATE VIEW high_salary AS SELECT name,salary FROM employee WHERE salary>=60000;\nSELECT name FROM high_salary ORDER BY salary DESC;",
+    "expected": "Bob\nChen",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlview",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nCREATE VIEW high_salary AS SELECT name,salary FROM employee WHERE salary>=60000;\nSELECT name FROM high_salary ORDER BY salary DESC;",
+    "expected": "Bob\nChen",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlcomposite",
+    "source": "CREATE INDEX idx_dept_salary ON employee(dept_id,salary);\nSELECT name FROM employee WHERE dept_id=1 AND salary>=60000 ORDER BY id;",
+    "expected": "Bob",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlcomposite",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nCREATE INDEX idx_dept_salary ON employee(dept_id,salary);\nSELECT name FROM employee WHERE dept_id=1 AND salary>=60000 ORDER BY id;",
+    "expected": "Bob",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlsavepoint",
+    "source": "BEGIN;\nUPDATE employee SET salary=51000 WHERE id=1;\nSAVEPOINT before_raise;\nUPDATE employee SET salary=70000 WHERE id=2;\nROLLBACK TO SAVEPOINT before_raise;\nCOMMIT;\nSELECT name,salary FROM employee ORDER BY id;",
+    "expected": "Amy | 51000\nBob | 65000\nChen | 62000",
+    "fixture": true,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlsavepoint",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nBEGIN;\nUPDATE employee SET salary=51000 WHERE id=1;\nSAVEPOINT before_raise;\nUPDATE employee SET salary=70000 WHERE id=2;\nROLLBACK TO SAVEPOINT before_raise;\nCOMMIT;\nSELECT name,salary FROM employee ORDER BY id;",
+    "expected": "Amy | 51000\nBob | 65000\nChen | 62000",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlacid",
+    "source": "CREATE TABLE account(id INT PRIMARY KEY,balance INT CHECK(balance>=0));\nINSERT INTO account VALUES (1,100),(2,50);\nBEGIN;\nUPDATE account SET balance=balance-30 WHERE id=1;\nUPDATE account SET balance=balance+30 WHERE id=2;\nROLLBACK;\nSELECT id,balance FROM account ORDER BY id;",
+    "expected": "1 | 100\n2 | 50",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlacid",
+    "source": "CREATE TABLE account(id INT PRIMARY KEY,balance INT CHECK(balance>=0));\nINSERT INTO account VALUES (1,100),(2,50);\nBEGIN;\nUPDATE account SET balance=balance-30 WHERE id=1;\nUPDATE account SET balance=balance+30 WHERE id=2;\nROLLBACK;\nSELECT id,balance FROM account ORDER BY id;",
+    "expected": "1 | 100\n2 | 50",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlisolation",
+    "source": "BEGIN;\nSELECT name,salary FROM employee WHERE id=1;\nCOMMIT;",
+    "expected": "Amy | 50000",
+    "fixture": true,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlisolation",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nBEGIN;\nSELECT name,salary FROM employee WHERE id=1;\nCOMMIT;",
+    "expected": "Amy | 50000",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqllock",
+    "source": "BEGIN;\nSELECT id,salary FROM employee WHERE id=1 FOR UPDATE;\nROLLBACK;",
+    "expected": "1 | 50000",
+    "fixture": true,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqllock",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nBEGIN;\nSELECT id,salary FROM employee WHERE id=1 FOR UPDATE;\nROLLBACK;",
+    "expected": "1 | 50000",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlnormal",
+    "source": "SELECT e.name,d.name AS dept FROM employee e JOIN department d ON e.dept_id=d.id ORDER BY e.id;",
+    "expected": "Amy | IT\nBob | IT\nChen | HR",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlnormal",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nSELECT e.name,d.name AS dept FROM employee e JOIN department d ON e.dept_id=d.id ORDER BY e.id;",
+    "expected": "Amy | IT\nBob | IT\nChen | HR",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlmany",
+    "source": "CREATE TABLE student(id INT PRIMARY KEY,name VARCHAR(30));\nCREATE TABLE course(id INT PRIMARY KEY,name VARCHAR(30));\nCREATE TABLE enrollment(sid INT,cid INT,PRIMARY KEY(sid,cid),FOREIGN KEY(sid) REFERENCES student(id),FOREIGN KEY(cid) REFERENCES course(id));\nINSERT INTO student VALUES (1,'Ada');\nINSERT INTO course VALUES (1,'SQL'),(2,'Java');\nINSERT INTO enrollment VALUES (1,1),(1,2);\nSELECT s.name,c.name AS course FROM enrollment e JOIN student s ON s.id=e.sid JOIN course c ON c.id=e.cid ORDER BY c.id;",
+    "expected": "Ada | SQL\nAda | Java",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlmany",
+    "source": "CREATE TABLE student(id INT PRIMARY KEY,name VARCHAR(30));\nCREATE TABLE course(id INT PRIMARY KEY,name VARCHAR(30));\nCREATE TABLE enrollment(sid INT,cid INT,PRIMARY KEY(sid,cid),FOREIGN KEY(sid) REFERENCES student(id),FOREIGN KEY(cid) REFERENCES course(id));\nINSERT INTO student VALUES (1,'Ada');\nINSERT INTO course VALUES (1,'SQL'),(2,'Java');\nINSERT INTO enrollment VALUES (1,1),(1,2);\nSELECT s.name,c.name AS course FROM enrollment e JOIN student s ON s.id=e.sid JOIN course c ON c.id=e.cid ORDER BY c.id;",
+    "expected": "Ada | SQL\nAda | Java",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "sqlproject",
+    "source": "INSERT INTO department VALUES (3,'QA');\nSELECT d.name,COUNT(e.id) AS headcount,COALESCE(SUM(e.salary),0) AS total FROM department d LEFT JOIN employee e ON e.dept_id=d.id GROUP BY d.id,d.name ORDER BY d.id;",
+    "expected": "IT | 2 | 115000\nHR | 1 | 62000\nQA | 0 | 0",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "sqlproject",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nINSERT INTO department VALUES (3,'QA');\nSELECT d.name,COUNT(e.id) AS headcount,COALESCE(SUM(e.salary),0) AS total FROM department d LEFT JOIN employee e ON e.dept_id=d.id GROUP BY d.id,d.name ORDER BY d.id;",
+    "expected": "IT | 2 | 115000\nHR | 1 | 62000\nQA | 0 | 0",
+    "fixture": false,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "pgidentity",
+    "source": "CREATE TABLE ticket(id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,title TEXT);\nINSERT INTO ticket(title) VALUES ('first') RETURNING id,title;",
+    "expected": "1 | first",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "pgupsert",
+    "source": "CREATE TABLE inventory(id INT PRIMARY KEY,qty INT);\nINSERT INTO inventory VALUES (1,10);\nINSERT INTO inventory VALUES (1,5) ON CONFLICT(id) DO UPDATE SET qty=inventory.qty+EXCLUDED.qty;\nSELECT qty FROM inventory;",
+    "expected": "15",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "pgjson",
+    "source": "CREATE TABLE config(id INT PRIMARY KEY,doc JSONB);\nINSERT INTO config VALUES (1,'{\"theme\":\"dark\",\"size\":12}');\nSELECT doc->>'theme' AS theme FROM config;",
+    "expected": "dark",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "pgexplain",
+    "source": "EXPLAIN (ANALYZE, BUFFERS) SELECT name FROM employee WHERE salary>60000;",
+    "expected": "執行計畫依資料與環境變化，不指定固定輸出。",
+    "fixture": true,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (PostgreSQL)",
+    "id": "pgfilter",
+    "source": "SELECT COUNT(*) AS total,COUNT(*) FILTER(WHERE salary>=60000) AS high FROM employee;",
+    "expected": "3 | 2",
+    "fixture": true,
+    "sqliteCheck": true
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "myauto",
+    "source": "CREATE TABLE ticket(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(100));\nINSERT INTO ticket(title) VALUES ('first');\nSELECT LAST_INSERT_ID() AS id;",
+    "expected": "1（新表、預設自增設定）",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "myupsert",
+    "source": "CREATE TABLE inventory(id INT PRIMARY KEY,qty INT);\nINSERT INTO inventory VALUES (1,10);\nINSERT INTO inventory VALUES (1,5) ON DUPLICATE KEY UPDATE qty=qty+5;\nSELECT qty FROM inventory;",
+    "expected": "15",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "myjson",
+    "source": "CREATE TABLE config(id INT PRIMARY KEY,doc JSON);\nINSERT INTO config VALUES (1,'{\"theme\":\"dark\",\"size\":12}');\nSELECT JSON_UNQUOTE(JSON_EXTRACT(doc,'$.theme')) AS theme FROM config;",
+    "expected": "dark",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "myexplain",
+    "source": "CREATE TABLE department(id INT PRIMARY KEY, name VARCHAR(100));\nINSERT INTO department VALUES (1,'IT'),(2,'HR');\nCREATE TABLE employee(id INT PRIMARY KEY,name VARCHAR(100),salary DECIMAL(10,2),dept_id INT,FOREIGN KEY(dept_id) REFERENCES department(id));\nINSERT INTO employee VALUES (1,'Amy',50000,1),(2,'Bob',65000,1),(3,'Chen',62000,2);\n\nCREATE INDEX idx_salary_demo ON employee(salary);\nEXPLAIN SELECT name FROM employee WHERE salary>60000;",
+    "expected": "計畫依版本、統計及資料量變化。",
+    "fixture": false,
+    "sqliteCheck": false
+  },
+  {
+    "language": "SQL (MySQL)",
+    "id": "myengine",
+    "source": "CREATE TABLE wallet(id INT PRIMARY KEY,balance INT) ENGINE=InnoDB;\nINSERT INTO wallet VALUES (1,100);\nSTART TRANSACTION;\nUPDATE wallet SET balance=80 WHERE id=1;\nROLLBACK;\nSELECT balance FROM wallet;",
+    "expected": "100",
+    "fixture": false,
+    "sqliteCheck": false
+  }
+]

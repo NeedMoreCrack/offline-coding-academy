@@ -51,3 +51,37 @@ pnpm exec playwright test
 Node WASM 測試 9 項；新增 Go E2E 每個引擎 10 項（9 種功能與 1 種按需下載、離線重載、清除範圍）。預計 Vitest 9 項，完整 E2E 54 項，其中原有 Firefox 2 項略過仍保留，新增 Go 離線案例不預先略過。若 Firefox 模擬離線失敗，保留錯誤報告並手動停伺服器實測；不可把略過算通過。
 
 交付時：使用 Go 1.23.2 暫存副本的新介接層 Node WASM 9/9，模擬 Cache API 驗證及 JS/TS 基本語法檢查通過。Go 1.27.4 本機下載受環境 DNS 限制，無法執行目標工具鏈、完整 Vue 型別檢查與瀏覽器 E2E。正式合併前須完成這些測試。
+
+## v0.5.1 維護者驗收
+
+Go 1.27.4 Node 9/9、Vitest 9/9、完整 Playwright 52 通過、2 略過、0 失敗。Go 專屬 E2E 20/20（已包含於完整回歸，勿重複計數）。維護者回報正式發布、測試正常。
+
+## v0.5.2 候選驗收
+
+```powershell
+npm pkg set version=0.5.2
+pnpm exec vue-tsc --build
+pnpm exec vitest run
+pnpm exec playwright test e2e/learning-paths.spec.ts
+pnpm exec playwright test
+```
+
+預期 Vitest 13 項；Playwright 62 項（原有 54 + 新增 8，原本 Firefox 2 項略過）。不是實際通過數。既有 Runtime 測試僅調整為進入導覽後按「開始第一堂課」，不降低斷言。
+
+手動檢查：13 語言首頁、語言獨立選單、跨語言草稿／進度、資料結構與演算法分開、現有動畫、Linux/Git 清楚標示規劃中、離線資源入口、Go/C/C++ 斷網編譯。交付環境無相依套件及外部網路，僅完成路線模組 TypeScript 5.8.3 嚴格編譯與 Node 資料檢查、JS/TS/Python 新範例原生執行；未完成 Vue/瀏覽器 E2E。
+
+## v0.5.2.1 候選驗收
+
+網站版本標示 v0.5.2.1；npm 使用合法 SemVer `npm pkg set version=0.5.2-1`。執行 `pnpm build`、`pnpm exec vitest run`、`pnpm exec playwright test`。新增教材檢查與寬度／CSS fixture E2E；預計 Vitest 14 項、Playwright 64 項（含既有兩項略過）。完整 Vue 與瀏覽器驗收待執行。
+
+## v0.5.2.2 候選驗收
+
+執行 `npm pkg set version=0.5.2-2`、`pnpm build`、`pnpm exec vitest run`、`pnpm exec playwright test e2e/learning-paths.spec.ts`，最後執行 `pnpm exec playwright test`。新增 111 個範例在 CPython 3.13.5、GCC/G++ 14.2.0、Go 1.23.2 原生工具鏈完成輸出比對，並非 Clang WASI、Pyodide 或 Go 1.27.4 WASM 測試。重點驗證 Python 檔案、C realloc、C++ variant/智慧指標、Go sync/JSON、新增四種動畫及其他語言無範例提示。完整 Vue 建置與 E2E 尚未執行。
+
+## v0.5.2.3
+
+執行 `npm pkg set version=0.5.2-3`、`pnpm build`、`pnpm exec vitest run`、`pnpm exec playwright test e2e/learning-paths.spec.ts`、`pnpm exec playwright test`。Java 33/33、Kotlin 27/27 原生範例編譯及輸出比對通過（JDK 21、Kotlin 1.9.0）。Rust 26 個範例待 rustc 驗證。完整 Vue 及 Chromium/Firefox E2E 待本機測試。
+
+## v0.5.2.4
+
+執行 npm pkg set version=0.5.2-4、pnpm build、pnpm exec vitest run、pnpm exec playwright test。SQLite 共通語法煙霧測試 26 項通過；非 PostgreSQL/MySQL 引擎測試。瀏覽器 E2E 待驗證。

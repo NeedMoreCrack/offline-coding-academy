@@ -1,6 +1,6 @@
 # Offline Coding Academy
 
-![Version](https://img.shields.io/badge/version-0.5.1-blue)
+![Version](https://img.shields.io/badge/version-0.5.2.3-blue)
 ![Vue](https://img.shields.io/badge/Vue-3-42b883)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178c6)
 ![WebAssembly](https://img.shields.io/badge/WebAssembly-WASM-654ff0)
@@ -17,12 +17,14 @@
 
 Offline Coding Academy 是以繁體中文為主、面向零基礎學習者的純前端程式設計學習平台。結合課程、Monaco Editor、真實瀏覽器端執行環境及互動式資料結構圖解，讓學習者在同一個工作區理解概念、修改程式、觀察結果。
 
-目前為 **v0.5.1 Go 整合候選版（待 Go 1.27.4、雙瀏覽器與部署驗收；正式站以 v0.5.0 為基準）**，原始碼公開；專案自身的正式開源授權尚待擁有者決定。第三方元件仍適用其各自授權。
+目前開發版為 **v0.5.2.4 SQL 教材深化（待本機與正式站驗收）**；v0.5.1 Go 1.27.4 已由維護者測試並發布，原始碼公開；專案自身的正式開源授權尚待擁有者決定。第三方元件仍適用其各自授權。
 
 ## 功能特色
 
-- 全站 65 堂課程、247 個語言範例（依語言篩選，並非每種語言皆有 65 堂）。
-- 八種已驗收的可執行或預覽模式，以及第九種 Go 整合候選模式；C/C++ 使用真實編譯器。
+- 全站 335 堂課程、552 個語言範例（全站唯一課程 ID，非各語言課程數加總）。
+- 九種已整合的可執行或預覽模式；C/C++ 與 Go 使用真實編譯器。v0.5.2.4 尚待回歸驗收。
+- 13 種語言／技術導覽、用途、職涯方向與各自課程順序；資料結構與演算法獨立入口。
+- Linux Server 與 Git 為規劃入口，目前不提供執行環境。
 - IDE 風格介面、可調整工作區比例與編輯器字體、高度、專注編輯模式。
 - 標準輸入、輸出、編譯診斷及程式結束代碼（依執行環境而異）。
 - 資料結構互動圖解、演算法步驟、部分課程練習及測資。
@@ -169,3 +171,9 @@ Go 候選版驗收後，下一階段優先研究 Rust 真實離線編譯能力�
 ## 授權
 
 本專案自身授權尚未正式指定，不因 GitHub Repository 公開而自動授予一般重新散布或修改權利。第三方授權及來源取得方式請參閱 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。完整第三方授權稽核仍待完成。
+
+### v0.5.2.3 教材
+Java 43、Rust 36、Kotlin 36 堂。三者仍為教學模式，需本機工具鏈執行。新增 Java/Kotlin 範例原生測試 60/60；Rust 26 個新增範例尚未編譯驗證。
+
+### v0.5.2.4 SQL
+PostgreSQL、MySQL 各 43 堂。PostgreSQL 使用 PGlite，每次重建；MySQL 8.0+ 為本機教學模式。並行隔離、鎖需兩個連線實測。SQLite 共通語法煙霧測試 26 項通過，非 PostgreSQL/MySQL 實測。

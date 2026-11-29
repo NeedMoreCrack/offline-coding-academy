@@ -12,7 +12,7 @@ const cases=[
 ]
 async function run(page:Page,code:string,stdin=''){
  await page.evaluate(code=>localStorage.setItem('oca-v3-drafts',JSON.stringify({'Go:intro':code})),code)
- await page.reload();await page.getByLabel('程式語言').selectOption('Go');await page.locator('#stdin').fill(stdin);await page.getByRole('button',{name:'▶ 執行',exact:true}).click()
+ await page.reload();await page.getByLabel('程式語言').selectOption('Go');await page.getByRole('button',{name:'開始第一堂課',exact:true}).click();await page.locator('#stdin').fill(stdin);await page.getByRole('button',{name:'▶ 執行',exact:true}).click()
 }
 for(const c of cases)test(c.name,async({page})=>{test.setTimeout(360000);await page.goto('/');await run(page,c.code,c.stdin);await expect(page.locator('.terminal .section-head')).toContainText(c.status??'SUCCESS',{timeout:310000});if(c.want)await expect(page.locator('.terminal > pre')).toContainText(c.want);if(c.exit!==undefined)await expect(page.locator('.terminal > small')).toContainText('結束代碼：'+c.exit);else if(!c.status)await expect(page.locator('.terminal > small')).toContainText('結束代碼：0')})
 test('Go on demand, cache download, offline compile and scoped removal',async({page,context})=>{

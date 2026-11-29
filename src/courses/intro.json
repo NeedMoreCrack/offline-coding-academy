@@ -1,0 +1,67 @@
+{
+  "HTML": {
+    "title": "HTML 是什麼？",
+    "sub": "瀏覽器如何將標記轉為網頁",
+    "body": "<h3>這項技術是什麼？</h3><p>HTML 是標記語言，不是一般程式語言。它以元素表達標題、段落、圖片及表單。</p><h3>第一個範例</h3><pre><code>&lt;h1&gt;Hello World!&lt;/h1&gt;\n&lt;p&gt;我的第一個網頁。&lt;/p&gt;\n&lt;button&gt;按鈕&lt;/button&gt;</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>&lt;h1&gt;</code></dt><dd>主標題，開始與結束標籤包住文字。</dd><dt><code>&lt;p&gt;</code></dt><dd>段落元素。</dd><dt><code>&lt;button&gt;</code></dt><dd>原生按鈕，沒有 JavaScript 時不會自動執行自訂動作。</dd></dl><h3>動手練習</h3><div class=\"notice\">修改標題文字，再按預覽。</div>"
+  },
+  "CSS": {
+    "title": "CSS 是什麼？",
+    "sub": "讓 HTML 具有樣式與排版",
+    "body": "<h3>這項技術是什麼？</h3><p>CSS 是樣式表語言；HTML 提供結構，CSS 定義外觀。</p><h3>第一個範例</h3><pre><code>body {\n    background: #edf4ff;\n    font-family: sans-serif;\n    padding: 24px;\n}\nh1 { color: #2457a5; }\nbutton {\n    background: #2457a5;\n    color: white;\n    padding: 12px;\n    border: 0;\n    border-radius: 8px;\n}</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>body</code></dt><dd>選擇文件的 body。</dd><dt><code>color / background</code></dt><dd>前景文字色與背景色。</dd><dt><code>padding</code></dt><dd>內距，使內容離邊界更遠。</dd></dl><h3>動手練習</h3><div class=\"notice\">將背景與按鈕顏色改成自己喜歡的色彩。</div>"
+  },
+  "JavaScript": {
+    "title": "JavaScript 入門",
+    "sub": "從第一個 JavaScript 程式開始",
+    "body": "<h3>這項技術是什麼？</h3><p>JavaScript 可用於瀏覽器與伺服器。本網站使用 QuickJS 執行一般語法，沒有 DOM。</p><h3>第一個範例</h3><pre><code>console.log(&quot;Hello World!&quot;);</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>console</code></dt><dd>本站提供的輸出介面。</dd><dt><code>log(...)</code></dt><dd>呼叫輸出方法，括號內放參數。</dd><dt><code>&quot;Hello World!&quot;</code></dt><dd>字串常值，引號不屬於輸出文字。</dd></dl><h3>動手練習</h3><div class=\"notice\">修改字串，再輸出第二行。</div>"
+  },
+  "TypeScript": {
+    "title": "TypeScript 入門",
+    "sub": "先檢查型別，再執行 JavaScript",
+    "body": "<h3>這項技術是什麼？</h3><p>TypeScript 在 JavaScript 上加入靜態型別檢查，型別註記在產生 JavaScript 時移除。</p><h3>第一個範例</h3><pre><code>const message: string = &quot;Hello World!&quot;;\nconsole.log(message);</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>const message</code></dt><dd>宣告不可重新賦值的名稱。</dd><dt><code>: string</code></dt><dd>型別註記，限制值為字串。</dd><dt><code>console.log</code></dt><dd>輸出值，型別不會出現在執行結果中。</dd></dl><h3>動手練習</h3><div class=\"notice\">把字串改為數字，觀察型別錯誤，再修正。</div>"
+  },
+  "Python": {
+    "title": "Python 入門",
+    "sub": "從 print 與縮排開始",
+    "body": "<h3>這項技術是什麼？</h3><p>Python 是動態型別語言，常用於自動化與資料處理；本站以 CPython WASM 執行。</p><h3>第一個範例</h3><pre><code>print(&quot;Hello World!&quot;)</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>print</code></dt><dd>內建輸出函式。</dd><dt><code>(...)</code></dt><dd>呼叫函式，括號內放參數。</dd><dt><code>&quot;Hello World!&quot;</code></dt><dd>字串常值；引號界定文字。</dd></dl><h3>動手練習</h3><div class=\"notice\">新增第二次 print，觀察兩行輸出。</div>"
+  },
+  "C": {
+    "title": "C 語言入門",
+    "sub": "從標頭檔、main 與編譯開始",
+    "body": "<h3>這項技術是什麼？</h3><p>C 將原始碼編譯、連結成程式。本網站目標為 WASM，不是原生 Windows 執行檔。</p><h3>第一個範例</h3><pre><code>#include &lt;stdio.h&gt;\nint main(void) {\n    puts(&quot;Hello World!&quot;);\n    return 0;\n}</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>#include &lt;stdio.h&gt;</code></dt><dd>前置處理器引入標準輸入輸出宣告。</dd><dt><code>int main(void)</code></dt><dd>程式入口，回傳整數，無參數。</dd><dt><code>puts / return 0</code></dt><dd>輸出字串並換行；0 表示正常結束。</dd></dl><h3>動手練習</h3><div class=\"notice\">修改 puts 的字串並再加入一次輸出。</div>"
+  },
+  "C++": {
+    "title": "C++ 入門",
+    "sub": "從 iostream 與 main 開始",
+    "body": "<h3>這項技術是什麼？</h3><p>C++ 支援多種程式設計方式，原始碼需要編譯與連結。</p><h3>第一個範例</h3><pre><code>#include &lt;iostream&gt;\nint main() {\n    std::cout &lt;&lt; &quot;Hello World!&quot; &lt;&lt; std::endl;\n}</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>#include &lt;iostream&gt;</code></dt><dd>提供標準串流宣告。</dd><dt><code>int main()</code></dt><dd>程式入口。</dd><dt><code>std::cout &lt;&lt; ... &lt;&lt; std::endl</code></dt><dd>將文字送至輸出串流；endl 換行並刷新。</dd></dl><h3>動手練習</h3><div class=\"notice\">改成輸出兩段文字，再觀察結果。</div>"
+  },
+  "Rust": {
+    "title": "Rust 入門",
+    "sub": "認識 rustc、Cargo 與第一個程式",
+    "body": "<h3>這項技術是什麼？</h3><p>Rust 透過所有權等規則檢查記憶體使用；本站目前只有教材，不能編譯 Rust。</p><h3>第一個範例</h3><pre><code>fn main() {\n    println!(&quot;Hello World!&quot;);\n}</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>fn main()</code></dt><dd>宣告程式入口函式。</dd><dt><code>println!</code></dt><dd>巨集，輸出並換行。</dd><dt><code>{ }</code></dt><dd>函式區塊。</dd></dl><h3>動手練習</h3><div class=\"notice\">在本機 Rust 工具鏈修改文字並執行；本站僅供閱讀。</div>"
+  },
+  "Go": {
+    "title": "Go 語言入門",
+    "sub": "從 package、import 與 main 開始",
+    "body": "<h3>這項技術是什麼？</h3><p>Go 原始碼需經編譯及連結；本站使用真正的 GC Compiler WASM。</p><h3>第一個範例</h3><pre><code>package main\nimport &quot;fmt&quot;\nfunc main() {\n    fmt.Println(&quot;Hello World!&quot;)\n}</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>package main</code></dt><dd>可執行程式的套件名稱。</dd><dt><code>import &quot;fmt&quot;</code></dt><dd>引入格式化輸出標準套件。</dd><dt><code>func main() / fmt.Println</code></dt><dd>入口函式與輸出方法。</dd></dl><h3>動手練習</h3><div class=\"notice\">修改輸出文字，再加一行 fmt.Println。</div>"
+  },
+  "Java": {
+    "title": "Java 入門",
+    "sub": "認識 JDK、JVM 與 main",
+    "body": "<h3>這項技術是什麼？</h3><p>Java 通常編譯成 bytecode，再由 JVM 執行。本站目前僅教學。</p><h3>第一個範例</h3><pre><code>public class Main {\n    public static void main(String[] args) {\n        System.out.println(&quot;Hello World!&quot;);\n    }\n}</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>public class Main</code></dt><dd>宣告公開類別，通常檔名 Main.java。</dd><dt><code>public static void main(String[] args)</code></dt><dd>傳統入口：公開、靜態、無回傳值，接收字串陣列。</dd><dt><code>System.out.println</code></dt><dd>標準輸出串流的方法。</dd></dl><h3>動手練習</h3><div class=\"notice\">在本機 JDK 編譯執行，修改輸出文字。</div>"
+  },
+  "Kotlin": {
+    "title": "Kotlin 入門",
+    "sub": "從 fun main 與 println 開始",
+    "body": "<h3>這項技術是什麼？</h3><p>Kotlin 可編譯至 JVM 等目標；本站目前僅教學。</p><h3>第一個範例</h3><pre><code>fun main() {\n    println(&quot;Hello World!&quot;)\n}</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>fun main()</code></dt><dd>宣告入口函式。</dd><dt><code>println(...)</code></dt><dd>輸出文字並換行。</dd><dt><code>{ }</code></dt><dd>函式主體。</dd></dl><h3>動手練習</h3><div class=\"notice\">在本機 Kotlin 工具鏈試著輸出第二行。</div>"
+  },
+  "SQL (PostgreSQL)": {
+    "title": "PostgreSQL 與 SQL 入門",
+    "sub": "建立資料表、插入與查詢",
+    "body": "<h3>這項技術是什麼？</h3><p>PostgreSQL 是資料庫管理系統，SQL 是操作資料的語言。本站 PGlite 每次重建資料庫。</p><h3>第一個範例</h3><pre><code>CREATE TABLE employee (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    name VARCHAR(100),\n    salary NUMERIC(10,2)\n);\nINSERT INTO employee (name, salary)\nVALUES (&#x27;Amy&#x27;, 50000), (&#x27;Bob&#x27;, 65000);\nSELECT * FROM employee WHERE salary &gt;= 60000;</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>CREATE TABLE</code></dt><dd>宣告資料表與欄位型別。</dd><dt><code>INSERT INTO</code></dt><dd>新增資料列。</dd><dt><code>SELECT ... WHERE</code></dt><dd>查詢並篩選符合條件的列。</dd></dl><h3>動手練習</h3><div class=\"notice\">將薪資條件改為 50000，觀察資料列數量。</div>"
+  },
+  "SQL (MySQL)": {
+    "title": "MySQL 與 SQL 入門",
+    "sub": "理解資料表與 MySQL 方言",
+    "body": "<h3>這項技術是什麼？</h3><p>MySQL 是關聯式資料庫；本站目前僅教學，不會用 PostgreSQL 冒充 MySQL。</p><h3>第一個範例</h3><pre><code>CREATE TABLE employee (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    name VARCHAR(100),\n    salary DECIMAL(10,2)\n);\nINSERT INTO employee (name, salary)\nVALUES (&#x27;Amy&#x27;, 50000), (&#x27;Bob&#x27;, 65000);\nSELECT * FROM employee WHERE salary &gt;= 60000;</code></pre><h3>語法解析</h3><dl class=\"syntax-notes\"><dt><code>CREATE TABLE / AUTO_INCREMENT</code></dt><dd>建立資料表及自動遞增欄位。</dd><dt><code>INSERT INTO</code></dt><dd>新增資料列。</dd><dt><code>SELECT ... WHERE</code></dt><dd>查詢符合條件的資料。</dd></dl><h3>動手練習</h3><div class=\"notice\">在本機 MySQL 改變薪資篩選條件。</div>"
+  }
+}

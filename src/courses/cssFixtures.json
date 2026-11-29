@@ -1,0 +1,18 @@
+{
+  "cssselectors": "<h1>標題</h1><p class=\"note\">有 class</p><p>無 class</p><button id=\"action\">按鈕</button>",
+  "csscombine": "<div class=\"card\"><h2>卡片</h2><p>直接子元素</p><div><p data-level=\"high\">巢狀段落</p></div></div><p>外部段落</p>",
+  "csspseudo": "<button>操作</button><ul><li>A</li><li>B</li><li>C</li></ul><p>閱讀說明</p>",
+  "csscascade": "<h1>繼承示範</h1><p>一般段落</p><p class=\"note\">有 class 的段落</p>",
+  "cssunits": "<div class=\"card\"><h2>尺寸</h2><p>相對單位示範</p></div>",
+  "csstext": "<h1>閱讀筆記</h1><p>這是一段用來觀察文字間距與行高的內容。<br>第二行文字。</p>",
+  "cssbox": "<div class=\"box\">內容 160px</div><div style=\"width:160px;background:#ddd\">160px 參考線</div>",
+  "cssdisplay": "<div class=\"block\">區塊</div><span class=\"inline\">行內</span><span class=\"inlinebox\">行內區塊</span><p class=\"hidden\">隱藏內容</p>",
+  "cssposition": "<div class=\"card\">商品<span class=\"badge\">新品</span></div>",
+  "flex": "<div class=\"row\"><div>A</div><div>B<br>兩行</div><div>C</div></div>",
+  "cssgrid": "<div class=\"grid\"><div class=\"wide\">標題</div><div>A</div><div>B</div><div>C</div></div>",
+  "cssresponsive": "<div class=\"cards\"><div>卡片 A</div><div>卡片 B</div><div>卡片 C</div></div>",
+  "csstransition": "<button>滑鼠移到這裡</button>",
+  "cssanimation": "<div class=\"dot\"></div><p>三次動畫後停止。</p>",
+  "cssvariables": "<div class=\"card\">可重用設計參數</div>",
+  "cssproject": "<div class=\"cards\"><article class=\"card\"><h2>鍵盤</h2><p>1000 元</p><button>查看</button></article><article class=\"card\"><h2>滑鼠</h2><p>500 元</p><button>查看</button></article></div>"
+}
