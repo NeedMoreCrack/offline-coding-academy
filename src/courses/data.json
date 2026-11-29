@@ -90,7 +90,7 @@
       "group": "03　資料結構",
       "title": "Array 陣列",
       "sub": "透過索引存取資料",
-      "body": "<p>陣列將一系列元素按照順序存放。多數語言的索引從 0 開始。讀取已知索引通常為 O(1)，搜尋未排序的陣列通常為 O(n)。</p><div class=\"notice\">JavaScript 的 Array 與 C 的固定長度陣列並不完全相同。</div>",
+      "body": "<p>陣列將一系列元素按照順序存放。多數語言的索引從 0 開始。讀取已知索引通常為 O(1)，搜尋未排序的陣列通常為 O(n)。</p><div class=\"notice\">JavaScript 的 Array 與 C 的固定長度陣列並不完全相同。</div><h3>操作成本與實務觀念</h3><p>固定長度陣列通常連續配置；已知索引存取 O(1)，中間插入或刪除需要搬移 O(n)。</p><h3>互動實驗</h3><p>以索引 1 插入 40，再移除索引 2。</p>",
       "viz": "array"
     },
     {
@@ -98,7 +98,7 @@
       "group": "03　資料結構",
       "title": "Stack 堆疊",
       "sub": "LIFO — 後進先出",
-      "body": "<p>像疊盤子一樣，最後放進去的元素最先取出。push 加入頂端，pop 移除頂端。</p><p>在常見實作中，push、pop 的時間複雜度通常為 O(1)（動態陣列 push 為攤銷 O(1)）。</p>",
+      "body": "<p>像疊盤子一樣，最後放進去的元素最先取出。push 加入頂端，pop 移除頂端。</p><p>在常見實作中，push、pop 的時間複雜度通常為 O(1)（動態陣列 push 為攤銷 O(1)）。</p><h3>操作成本與實務觀念</h3><p>LIFO：後進先出。適合呼叫堆疊、括號配對、復原；常見實作 push/pop 攤銷 O(1)。</p><h3>互動實驗</h3><p>Push 40 再 Pop，確認先移除 40。</p>",
       "viz": "stack"
     },
     {
@@ -106,7 +106,7 @@
       "group": "03　資料結構",
       "title": "Queue 佇列",
       "sub": "FIFO — 先進先出",
-      "body": "<p>像排隊買東西一樣，最先加入的元素最先被移除。enqueue 加入尾端，dequeue 移除前端。</p><p>注意 JavaScript Array.shift() 可能需要移動其他元素；環形陣列或鏈結串列可實現 O(1) 操作。</p>",
+      "body": "<p>像排隊買東西一樣，最先加入的元素最先被移除。enqueue 加入尾端，dequeue 移除前端。</p><p>注意 JavaScript Array.shift() 可能需要移動其他元素；環形陣列或鏈結串列可實現 O(1) 操作。</p><h3>操作成本與實務觀念</h3><p>FIFO：先進先出。環形陣列或鏈結佇列可 O(1) 加入與取出；直接陣列頭刪除通常 O(n)。</p><h3>互動實驗</h3><p>Enqueue 40，Dequeue 應取出 10。</p>",
       "viz": "queue"
     },
     {
@@ -114,7 +114,7 @@
       "group": "03　資料結構",
       "title": "Linked List 鏈結串列",
       "sub": "節點透過參考相連",
-      "body": "<p>每個節點保存資料和下一個節點的參考。從 head 逐一走訪，直到 null。已知前一個節點時，插入可以是 O(1)，但找出指定位置通常是 O(n)。</p>",
+      "body": "<p>每個節點保存資料和下一個節點的參考。從 head 逐一走訪，直到 null。已知前一個節點時，插入可以是 O(1)，但找出指定位置通常是 O(n)。</p><h3>操作成本與實務觀念</h3><p>每個節點保存值及 next。已知前驅時插入刪除 O(1)，但找前驅與索引通常 O(n)。</p><h3>互動實驗</h3><p>在索引 1 加入 40，觀察箭頭。</p>",
       "viz": "linked"
     },
     {
@@ -122,7 +122,7 @@
       "group": "03　資料結構",
       "title": "HashMap 雜湊映射",
       "sub": "以 key 對應 value，透過雜湊快速定位。",
-      "body": "<h3>核心觀念</h3><p>以 key 對應 value，透過雜湊快速定位。</p><h3>逐步理解</h3><p>新增 apple→2，再更新為 3。查找平均 O(1)，但碰撞與實作會影響最壞情況。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "body": "<h3>核心觀念</h3><p>以 key 對應 value，透過雜湊快速定位。</p><h3>逐步理解</h3><p>新增 apple→2，再更新為 3。查找平均 O(1)，但碰撞與實作會影響最壞情況。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>操作成本與實務觀念</h3><p>映射保存 key-value；教學動畫只顯示整數鍵的桶分布，不展示 value 更新。平均 O(1)，最壞可能 O(n)。</p><h3>互動實驗</h3><p>加入 21，與 7、14 碰撞。</p>",
       "viz": "hashmap"
     },
     {
@@ -130,14 +130,15 @@
       "group": "03　資料結構",
       "title": "HashSet 集合",
       "sub": "集合保存不重複的元素。",
-      "body": "<h3>核心觀念</h3><p>集合保存不重複的元素。</p><h3>逐步理解</h3><p>將 2 重複加入，集合大小不會增加；常用於去重與成員判斷。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>"
+      "body": "<h3>核心觀念</h3><p>集合保存不重複的元素。</p><h3>逐步理解</h3><p>將 2 重複加入，集合大小不會增加；常用於去重與成員判斷。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>操作成本與實務觀念</h3><p>HashSet 只保存唯一鍵；成員判斷平均 O(1)，不保證排序。</p><h3>互動實驗</h3><p>重複加入 7，元素不應增加。</p>",
+      "viz": "hashset"
     },
     {
       "id": "tree",
       "group": "03　資料結構",
       "title": "Tree 與 BST",
       "sub": "樹由根節點與子節點組成；二元搜尋樹左側較小、右側較大。",
-      "body": "<h3>核心觀念</h3><p>樹由根節點與子節點組成；二元搜尋樹左子樹所有鍵小於節點，右子樹所有鍵大於節點（此處不允許重複鍵）。</p><h3>逐步理解</h3><p>由根 8 搜尋 6，先往左到 4，再往右到 6。平衡時搜尋 O(log n)，退化時 O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "body": "<h3>核心觀念</h3><p>樹由根節點與子節點組成；二元搜尋樹左子樹所有鍵小於節點，右子樹所有鍵大於節點（此處不允許重複鍵）。</p><h3>逐步理解</h3><p>由根 8 搜尋 6，先往左到 4，再往右到 6。平衡時搜尋 O(log n)，退化時 O(n)。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>操作成本與實務觀念</h3><p>BST 搜尋依鍵比較走左右子樹；刪除雙子節點可用中序後繼替換。平衡 O(log n)，退化 O(n)。</p><h3>互動實驗</h3><p>刪除根 8，觀察後繼替換。</p>",
       "viz": "tree"
     },
     {
@@ -145,7 +146,7 @@
       "group": "03　資料結構",
       "title": "Heap 最小堆積",
       "sub": "最小堆積的父節點不大於子節點，根節點是最小值。",
-      "body": "<h3>核心觀念</h3><p>最小堆積的父節點不大於子節點，根節點是最小值。</p><h3>逐步理解</h3><p>陣列索引 i 的子節點是 2i+1、2i+2。插入時向上交換，直到滿足堆積性質。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "body": "<h3>核心觀念</h3><p>最小堆積的父節點不大於子節點，根節點是最小值。</p><h3>逐步理解</h3><p>陣列索引 i 的子節點是 2i+1、2i+2。插入時向上交換，直到滿足堆積性質。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>操作成本與實務觀念</h3><p>最小堆積的父節點不大於子節點；插入上浮、取出根後下沉，各 O(log n)。</p><h3>互動實驗</h3><p>加入 1 後取出根。</p>",
       "viz": "heap"
     },
     {
@@ -153,7 +154,7 @@
       "group": "03　資料結構",
       "title": "Graph 圖",
       "sub": "圖包含頂點與邊，可用鄰接串列描述相鄰關係。",
-      "body": "<h3>核心觀念</h3><p>圖包含頂點與邊，可用鄰接串列描述相鄰關係。</p><h3>逐步理解</h3><p>例如 A 連向 B、C，B 連向 D。無向圖須在兩端都記錄邊。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div>",
+      "body": "<h3>核心觀念</h3><p>圖包含頂點與邊，可用鄰接串列描述相鄰關係。</p><h3>逐步理解</h3><p>例如 A 連向 B、C，B 連向 D。無向圖須在兩端都記錄邊。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>操作成本與實務觀念</h3><p>圖包含頂點與邊，可有向或無向；此模型的四頂點使用 0–3 編號。</p><h3>互動實驗</h3><p>新增 A-D（0,3），確認矩陣對稱。</p>",
       "viz": "graph"
     },
     {
@@ -1984,7 +1985,7 @@
       "group": "專屬教材",
       "title": "Dynamic Array 動態陣列",
       "sub": "動態陣列在容量不足時配置較大區塊並複製元素；尾端加入攤銷 O(1)，單次擴容 O(n)。",
-      "body": "<h3>為什麼需要它？</h3><p>動態陣列在容量不足時配置較大區塊並複製元素；尾端加入攤銷 O(1)，單次擴容 O(n)。</p><h3>語法與執行步驟</h3><ol><li>cap 是容量，n 是元素數</li><li>滿時容量加倍</li><li>複製舊元素後加入新元素</li></ol><h3>完整範例</h3><pre><code>a=[None]*2\nn=0\nfor x in [10,20,30]:\n    if n==len(a):\n        a=a+[None]*len(a)\n    a[n]=x\n    n+=1\nprint(a,n)</code></pre><h3>預期結果</h3><pre><code>[10, 20, 30, None] 3</code></pre><h3>常見錯誤</h3><p>容量不等於元素數；此模型不是 Python list 的實際內部擴容規則。</p><h3>動手練習</h3><div class=\"notice\">增加兩個元素並記錄容量變化。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>動態陣列在容量不足時配置較大區塊並複製元素；尾端加入攤銷 O(1)，單次擴容 O(n)。</p><h3>語法與執行步驟</h3><ol><li>cap 是容量，n 是元素數</li><li>滿時容量加倍</li><li>複製舊元素後加入新元素</li></ol><h3>完整範例</h3><pre><code>a=[None]*2\nn=0\nfor x in [10,20,30]:\n    if n==len(a):\n        a=a+[None]*len(a)\n    a[n]=x\n    n+=1\nprint(a,n)</code></pre><h3>預期結果</h3><pre><code>[10, 20, 30, None] 3</code></pre><h3>常見錯誤</h3><p>容量不等於元素數；此模型不是 Python list 的實際內部擴容規則。</p><h3>動手練習</h3><div class=\"notice\">增加兩個元素並記錄容量變化。</div><h3>操作成本與實務觀念</h3><p>長度是有效元素個數，容量是已配置空間。容量倍增的 append 攤銷 O(1)，單次擴容 O(n)，實際容器成長策略各異。</p><h3>互動實驗</h3><p>套用 10,20 後新增 30，回放配置與複製。</p>",
       "ex": "增加兩個元素並記錄容量變化。",
       "viz": "dynamic"
     },
@@ -1993,58 +1994,63 @@
       "group": "專屬教材",
       "title": "Deque 雙端佇列",
       "sub": "兩端皆能加入或移除，適合維護滑動視窗與工作佇列。",
-      "body": "<h3>為什麼需要它？</h3><p>兩端皆能加入或移除，適合維護滑動視窗與工作佇列。</p><h3>語法與執行步驟</h3><ol><li>deque 建立容器</li><li>appendleft 加入前端</li><li>pop 移除尾端</li><li>兩端操作通常 O(1)</li></ol><h3>完整範例</h3><pre><code>from collections import deque\na=deque([20,30])\na.appendleft(10)\nprint(a.pop(),list(a))</code></pre><h3>預期結果</h3><pre><code>30 [10, 20]</code></pre><h3>常見錯誤</h3><p>不要從空 deque 移除。</p><h3>動手練習</h3><div class=\"notice\">改成 popleft 比較順序。</div>",
-      "ex": "改成 popleft 比較順序。"
+      "body": "<h3>為什麼需要它？</h3><p>兩端皆能加入或移除，適合維護滑動視窗與工作佇列。</p><h3>語法與執行步驟</h3><ol><li>deque 建立容器</li><li>appendleft 加入前端</li><li>pop 移除尾端</li><li>兩端操作通常 O(1)</li></ol><h3>完整範例</h3><pre><code>from collections import deque\na=deque([20,30])\na.appendleft(10)\nprint(a.pop(),list(a))</code></pre><h3>預期結果</h3><pre><code>30 [10, 20]</code></pre><h3>常見錯誤</h3><p>不要從空 deque 移除。</p><h3>動手練習</h3><div class=\"notice\">改成 popleft 比較順序。</div><h3>操作成本與實務觀念</h3><p>兩端都可加入或移除；常見 deque 兩端 O(1)。此版示範前後加入與前端取出。</p><h3>互動實驗</h3><p>前端加入 40，再移除前端。</p>",
+      "ex": "改成 popleft 比較順序。",
+      "viz": "deque"
     },
     {
       "id": "dscircular",
       "group": "專屬教材",
       "title": "Circular Queue 環形佇列",
       "sub": "固定容量陣列透過取餘數重用已經移除的空間。",
-      "body": "<h3>為什麼需要它？</h3><p>固定容量陣列透過取餘數重用已經移除的空間。</p><h3>語法與執行步驟</h3><ol><li>head 指向前端</li><li>tail=(head+size)%capacity 指向下一空位</li><li>size 區分空與滿</li></ol><h3>完整範例</h3><pre><code>a=[None]*3\nhead=2\nsize=0\nfor x in [10,20,30]:\n    a[(head+size)%len(a)]=x\n    size+=1\nprint(a)</code></pre><h3>預期結果</h3><pre><code>[20, 30, 10]</code></pre><h3>常見錯誤</h3><p>必須檢查滿佇列，不能覆寫未取出的元素。</p><h3>動手練習</h3><div class=\"notice\">把 head 改成 1，畫出索引順序。</div>",
-      "ex": "把 head 改成 1，畫出索引順序。"
+      "body": "<h3>為什麼需要它？</h3><p>固定容量陣列透過取餘數重用已經移除的空間。</p><h3>語法與執行步驟</h3><ol><li>head 指向前端</li><li>tail=(head+size)%capacity 指向下一空位</li><li>size 區分空與滿</li></ol><h3>完整範例</h3><pre><code>a=[None]*3\nhead=2\nsize=0\nfor x in [10,20,30]:\n    a[(head+size)%len(a)]=x\n    size+=1\nprint(a)</code></pre><h3>預期結果</h3><pre><code>[20, 30, 10]</code></pre><h3>常見錯誤</h3><p>必須檢查滿佇列，不能覆寫未取出的元素。</p><h3>動手練習</h3><div class=\"notice\">把 head 改成 1，畫出索引順序。</div><h3>操作成本與實務觀念</h3><p>環形索引用模數回到起點；以 size 區分滿與空。此動畫可手動設定起點。</p><h3>互動實驗</h3><p>索引設 6 後加入值，查看跨越尾端。</p>",
+      "ex": "把 head 改成 1，畫出索引順序。",
+      "viz": "circularqueue"
     },
     {
       "id": "dsdoubly",
       "group": "專屬教材",
       "title": "Doubly Linked List 雙向鏈結",
       "sub": "每個節點保存前後參考，已知節點時可 O(1) 移除。",
-      "body": "<h3>為什麼需要它？</h3><p>每個節點保存前後參考，已知節點時可 O(1) 移除。</p><h3>語法與執行步驟</h3><ol><li>prev 指向前一節點</li><li>next 指向下一節點</li><li>插入或刪除需同步更新兩側</li></ol><h3>完整範例</h3><pre><code>class Node:\n    def __init__(self,v):\n        self.v=v\n        self.prev=self.next=None\na,b=Node(10),Node(20)\na.next=b\nb.prev=a\nprint(a.next.v,b.prev.v)</code></pre><h3>預期結果</h3><pre><code>20 10</code></pre><h3>常見錯誤</h3><p>漏掉一側更新會使反向走訪失敗。</p><h3>動手練習</h3><div class=\"notice\">加入第三個節點，從尾端反向走訪。</div>",
-      "ex": "加入第三個節點，從尾端反向走訪。"
+      "body": "<h3>為什麼需要它？</h3><p>每個節點保存前後參考，已知節點時可 O(1) 移除。</p><h3>語法與執行步驟</h3><ol><li>prev 指向前一節點</li><li>next 指向下一節點</li><li>插入或刪除需同步更新兩側</li></ol><h3>完整範例</h3><pre><code>class Node:\n    def __init__(self,v):\n        self.v=v\n        self.prev=self.next=None\na,b=Node(10),Node(20)\na.next=b\nb.prev=a\nprint(a.next.v,b.prev.v)</code></pre><h3>預期結果</h3><pre><code>20 10</code></pre><h3>常見錯誤</h3><p>漏掉一側更新會使反向走訪失敗。</p><h3>動手練習</h3><div class=\"notice\">加入第三個節點，從尾端反向走訪。</div><h3>操作成本與實務觀念</h3><p>prev 與 next 同時更新，已知節點可 O(1) 移除，額外指標增加空間。</p><h3>互動實驗</h3><p>刪除中間節點，確認前後兩方向都連接。</p>",
+      "ex": "加入第三個節點，從尾端反向走訪。",
+      "viz": "doubly"
     },
     {
       "id": "dshash",
       "group": "專屬教材",
       "title": "Hash Collision 雜湊碰撞",
       "sub": "不同鍵可能映射到同一桶，碰撞處理維持查詢正確性。",
-      "body": "<h3>為什麼需要它？</h3><p>不同鍵可能映射到同一桶，碰撞處理維持查詢正確性。</p><h3>語法與執行步驟</h3><ol><li>以 key%5 計算桶</li><li>桶內保存多個鍵</li><li>查詢需確認鍵本身，不只比較桶號</li></ol><h3>完整範例</h3><pre><code>b=[[] for _ in range(5)]\nfor k in [10,15,7]:\n    b[k%5].append(k)\nprint(b[0])</code></pre><h3>預期結果</h3><pre><code>[10, 15]</code></pre><h3>常見錯誤</h3><p>不能用同一個桶號判定兩個鍵相等。</p><h3>動手練習</h3><div class=\"notice\">加入 20 觀察碰撞。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>不同鍵可能映射到同一桶，碰撞處理維持查詢正確性。</p><h3>語法與執行步驟</h3><ol><li>以 key%5 計算桶</li><li>桶內保存多個鍵</li><li>查詢需確認鍵本身，不只比較桶號</li></ol><h3>完整範例</h3><pre><code>b=[[] for _ in range(5)]\nfor k in [10,15,7]:\n    b[k%5].append(k)\nprint(b[0])</code></pre><h3>預期結果</h3><pre><code>[10, 15]</code></pre><h3>常見錯誤</h3><p>不能用同一個桶號判定兩個鍵相等。</p><h3>動手練習</h3><div class=\"notice\">加入 20 觀察碰撞。</div><h3>操作成本與實務觀念</h3><p>鏈結法在桶內保存多個鍵；查找必須逐一比對鍵。負載因子增加時平均桶長增加。</p><h3>互動實驗</h3><p>搜尋 14 與 21，比較相同桶內的結果。</p>",
       "ex": "加入 20 觀察碰撞。",
-      "viz": "hashmap"
+      "viz": "collision"
     },
     {
       "id": "dsunion",
       "group": "專屬教材",
       "title": "Union Find 並查集",
       "sub": "用父節點表示集合，適合快速判斷兩個元素是否連通。",
-      "body": "<h3>為什麼需要它？</h3><p>用父節點表示集合，適合快速判斷兩個元素是否連通。</p><h3>語法與執行步驟</h3><ol><li>find 沿 parent 找根並壓縮路徑</li><li>union 連結兩個根</li><li>同根代表同集合</li></ol><h3>完整範例</h3><pre><code>p=list(range(5))\ndef find(x):\n    if p[x]!=x:\n        p[x]=find(p[x])\n    return p[x]\np[find(1)]=find(2)\np[find(2)]=find(3)\nprint(find(1)==find(3),find(1)==find(4))</code></pre><h3>預期結果</h3><pre><code>True False</code></pre><h3>常見錯誤</h3><p>實務搭配按大小或 rank 合併，可降低樹深。</p><h3>動手練習</h3><div class=\"notice\">合併 4 與 3，重新檢查。</div>",
-      "ex": "合併 4 與 3，重新檢查。"
+      "body": "<h3>為什麼需要它？</h3><p>用父節點表示集合，適合快速判斷兩個元素是否連通。</p><h3>語法與執行步驟</h3><ol><li>find 沿 parent 找根並壓縮路徑</li><li>union 連結兩個根</li><li>同根代表同集合</li></ol><h3>完整範例</h3><pre><code>p=list(range(5))\ndef find(x):\n    if p[x]!=x:\n        p[x]=find(p[x])\n    return p[x]\np[find(1)]=find(2)\np[find(2)]=find(3)\nprint(find(1)==find(3),find(1)==find(4))</code></pre><h3>預期結果</h3><pre><code>True False</code></pre><h3>常見錯誤</h3><p>實務搭配按大小或 rank 合併，可降低樹深。</p><h3>動手練習</h3><div class=\"notice\">合併 4 與 3，重新檢查。</div><h3>操作成本與實務觀念</h3><p>父指標森林以根表示集合。路徑壓縮搭配按秩合併可達近乎常數的攤銷成本；本模型只展示路徑壓縮。</p><h3>互動實驗</h3><p>先 Union 0,1，再 Union 1,2，檢查 0 與 2。</p>",
+      "ex": "合併 4 與 3，重新檢查。",
+      "viz": "union"
     },
     {
       "id": "dstrie",
       "group": "專屬教材",
       "title": "Trie 前綴樹",
       "sub": "將字串共同前綴儲存在同一路徑，適合前綴搜尋。",
-      "body": "<h3>為什麼需要它？</h3><p>將字串共同前綴儲存在同一路徑，適合前綴搜尋。</p><h3>語法與執行步驟</h3><ol><li>每個節點保存字元對應子節點</li><li>逐字建立路徑</li><li>結尾標記區分完整字詞</li></ol><h3>完整範例</h3><pre><code>root={}\nfor word in [&quot;cat&quot;,&quot;car&quot;]:\n    node=root\n    for ch in word:\n        node=node.setdefault(ch,{})\n    node[&quot;$&quot;]=True\nprint(sorted(root[&quot;c&quot;][&quot;a&quot;]))</code></pre><h3>預期結果</h3><pre><code>[&#x27;r&#x27;, &#x27;t&#x27;]</code></pre><h3>常見錯誤</h3><p>前綴存在不代表完整字詞存在。</p><h3>動手練習</h3><div class=\"notice\">加入 can，觀察共同前綴。</div>",
-      "ex": "加入 can，觀察共同前綴。"
+      "body": "<h3>為什麼需要它？</h3><p>將字串共同前綴儲存在同一路徑，適合前綴搜尋。</p><h3>語法與執行步驟</h3><ol><li>每個節點保存字元對應子節點</li><li>逐字建立路徑</li><li>結尾標記區分完整字詞</li></ol><h3>完整範例</h3><pre><code>root={}\nfor word in [&quot;cat&quot;,&quot;car&quot;]:\n    node=root\n    for ch in word:\n        node=node.setdefault(ch,{})\n    node[&quot;$&quot;]=True\nprint(sorted(root[&quot;c&quot;][&quot;a&quot;]))</code></pre><h3>預期結果</h3><pre><code>[&#x27;r&#x27;, &#x27;t&#x27;]</code></pre><h3>常見錯誤</h3><p>前綴存在不代表完整字詞存在。</p><h3>動手練習</h3><div class=\"notice\">加入 can，觀察共同前綴。</div><h3>操作成本與實務觀念</h3><p>每條路徑對應前綴，終點標記代表完整鍵；插入與查詢 O(L)。此模型以整數字元展示。</p><h3>互動實驗</h3><p>套用 12,123,124，觀察共享前綴及終點。</p>",
+      "ex": "加入 can，觀察共同前綴。",
+      "viz": "trie"
     },
     {
       "id": "dsadj",
       "group": "專屬教材",
       "title": "Adjacency List 鄰接串列",
       "sub": "以每個頂點的鄰居清單儲存圖，空間 O(V+E)，適合稀疏圖。",
-      "body": "<h3>為什麼需要它？</h3><p>以每個頂點的鄰居清單儲存圖，空間 O(V+E)，適合稀疏圖。</p><h3>語法與執行步驟</h3><ol><li>建立頂點清單</li><li>無向邊在兩側各加入一次</li><li>走訪某頂點只需掃描鄰居</li></ol><h3>完整範例</h3><pre><code>g={v:[] for v in &quot;ABC&quot;}\nfor a,b in [(&quot;A&quot;,&quot;B&quot;),(&quot;A&quot;,&quot;C&quot;)]:\n    g[a].append(b)\n    g[b].append(a)\nprint(g[&quot;A&quot;])</code></pre><h3>預期結果</h3><pre><code>[&#x27;B&#x27;, &#x27;C&#x27;]</code></pre><h3>常見錯誤</h3><p>有向圖只應加入指定方向的邊。</p><h3>動手練習</h3><div class=\"notice\">加入 B-C 邊並列出鄰居。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>以每個頂點的鄰居清單儲存圖，空間 O(V+E)，適合稀疏圖。</p><h3>語法與執行步驟</h3><ol><li>建立頂點清單</li><li>無向邊在兩側各加入一次</li><li>走訪某頂點只需掃描鄰居</li></ol><h3>完整範例</h3><pre><code>g={v:[] for v in &quot;ABC&quot;}\nfor a,b in [(&quot;A&quot;,&quot;B&quot;),(&quot;A&quot;,&quot;C&quot;)]:\n    g[a].append(b)\n    g[b].append(a)\nprint(g[&quot;A&quot;])</code></pre><h3>預期結果</h3><pre><code>[&#x27;B&#x27;, &#x27;C&#x27;]</code></pre><h3>常見錯誤</h3><p>有向圖只應加入指定方向的邊。</p><h3>動手練習</h3><div class=\"notice\">加入 B-C 邊並列出鄰居。</div><h3>操作成本與實務觀念</h3><p>無向邊須記錄兩次；空間 O(V+E)，列出鄰居 O(degree)。</p><h3>互動實驗</h3><p>移除 A-B（0,1），查看兩側鄰居。</p>",
       "ex": "加入 B-C 邊並列出鄰居。",
-      "viz": "graph"
+      "viz": "adjlist"
     },
     {
       "id": "alselection",
@@ -3491,6 +3497,150 @@
       "languages": [
         "SQL (MySQL)"
       ]
+    },
+    {
+      "id": "dsintro",
+      "title": "資料結構入門",
+      "group": "資料結構",
+      "sub": "資料結構是資料的組織方式，不是單一程式語言的語法。",
+      "body": "<h3>核心觀念</h3><p>資料結構是資料的組織方式，不是單一程式語言的語法。</p><h3>操作方式與複雜度</h3><p>陣列用索引；集合用成員判斷；映射用鍵查值。</p><h3>Python 參考範例</h3><pre><code>a=[10,20,30]\ns=set(a)\nm={&quot;score&quot;:20}\nprint(a[1],20 in s,m[&quot;score&quot;])</code></pre><h3>預期結果</h3><pre><code>20 True 20</code></pre><h3>動手練習</h3><p>比較相同資料的不同操作需求，選擇合適容器。</p>",
+      "viz": "array",
+      "ex": "比較相同資料的不同操作需求，選擇合適容器。"
+    },
+    {
+      "id": "dscircularlinked",
+      "title": "Circular Linked List 環形鏈結串列",
+      "group": "資料結構",
+      "sub": "最後一個節點的 next 指向頭節點，形成環。",
+      "body": "<h3>核心觀念</h3><p>最後一個節點的 next 指向頭節點，形成環。</p><h3>操作方式與複雜度</h3><p>已知節點的插入可為 O(1)，搜尋 O(n)，儲存 O(n)。</p><h3>Python 參考範例</h3><pre><code>class Node:\n    def __init__(self,v): self.v=v; self.next=None\na,b,c=Node(10),Node(20),Node(30)\na.next=b; b.next=c; c.next=a\np=a\nfor _ in range(4):\n    print(p.v)\n    p=p.next</code></pre><h3>預期結果</h3><pre><code>10\n20\n30\n10</code></pre><h3>動手練習</h3><p>走訪以回到起點為終止條件，不要等待 None。</p>",
+      "viz": "circularlinked",
+      "ex": "走訪以回到起點為終止條件，不要等待 None。"
+    },
+    {
+      "id": "dshashfunc",
+      "title": "Hash Function 雜湊函式",
+      "group": "資料結構",
+      "sub": "將鍵轉成固定範圍的桶索引；相等鍵必須具有相等雜湊值。",
+      "body": "<h3>核心觀念</h3><p>將鍵轉成固定範圍的桶索引；相等鍵必須具有相等雜湊值。</p><h3>操作方式與複雜度</h3><p>取餘數是示意函式，實際雜湊需考慮分布及鍵長；碰撞不可避免。</p><h3>Python 參考範例</h3><pre><code>for k in [7,14,21,3]:\n    print(k,k%7)</code></pre><h3>預期結果</h3><pre><code>7 0\n14 0\n21 0\n3 3</code></pre><h3>動手練習</h3><p>比較 7、14、21 的桶位置；雜湊不是加密。</p>",
+      "viz": "hashfunction",
+      "ex": "比較 7、14、21 的桶位置；雜湊不是加密。"
+    },
+    {
+      "id": "dsopenhash",
+      "title": "Open Addressing 開放定址",
+      "group": "資料結構",
+      "sub": "碰撞時在同一陣列探查其他槽位；線性探查每次移動一格。",
+      "body": "<h3>核心觀念</h3><p>碰撞時在同一陣列探查其他槽位；線性探查每次移動一格。</p><h3>操作方式與複雜度</h3><p>低負載下平均 O(1)，最壞 O(n)；刪除不能直接留下使搜尋提前終止的空槽。</p><h3>Python 參考範例</h3><pre><code>a=[None]*7\nfor k in [7,14,21]:\n    i=k%len(a)\n    while a[i] is not None: i=(i+1)%len(a)\n    a[i]=k\nprint(a[:3])</code></pre><h3>預期結果</h3><pre><code>[7, 14, 21]</code></pre><h3>動手練習</h3><p>試著插入 7、14、21 並觀察探查；動畫採重建策略刪除。</p>",
+      "viz": "openhash",
+      "ex": "試著插入 7、14、21 並觀察探查；動畫採重建策略刪除。"
+    },
+    {
+      "id": "dsbinarytree",
+      "title": "Binary Tree 二元樹",
+      "group": "資料結構",
+      "sub": "每個節點最多兩個子節點；二元樹本身不要求鍵值排序。",
+      "body": "<h3>核心觀念</h3><p>每個節點最多兩個子節點；二元樹本身不要求鍵值排序。</p><h3>操作方式與複雜度</h3><p>走訪所有節點 O(n)，高度依形狀而異；二元搜尋樹另有排序條件。</p><h3>Python 參考範例</h3><pre><code>root=(10,(20,None,None),(5,None,None))\nprint(root[0],root[1][0],root[2][0])</code></pre><h3>預期結果</h3><pre><code>10 20 5</code></pre><h3>動手練習</h3><p>比較一般二元樹與 BST；動畫只展示一種搜尋樹形狀。</p>",
+      "viz": "binarytree",
+      "ex": "比較一般二元樹與 BST；動畫只展示一種搜尋樹形狀。"
+    },
+    {
+      "id": "dsavl",
+      "title": "AVL Tree 高度平衡樹",
+      "group": "資料結構",
+      "sub": "每個節點的左右子樹高度差絕對值至多為 1。",
+      "body": "<h3>核心觀念</h3><p>每個節點的左右子樹高度差絕對值至多為 1。</p><h3>操作方式與複雜度</h3><p>插入後從下往上更新高度，LL/RR 用單旋，LR/RL 用雙旋；搜尋及插入 O(log n)。</p><h3>Python 參考範例</h3><pre><code>class N:\n    def __init__(self,k): self.k=k; self.l=self.r=None\nx=N(30); x.l=N(20); x.l.l=N(10)\ny=x.l; x.l=y.r; y.r=x\nprint(y.k,y.l.k,y.r.k)</code></pre><h3>預期結果</h3><pre><code>20 10 30</code></pre><h3>動手練習</h3><p>套用 30,20 再加入 10，觀察右旋；刪除動畫以重建代替。</p>",
+      "viz": "avl",
+      "ex": "套用 30,20 再加入 10，觀察右旋；刪除動畫以重建代替。"
+    },
+    {
+      "id": "dsredblack",
+      "title": "Red-Black Tree 紅黑樹",
+      "group": "資料結構",
+      "sub": "以紅黑著色維持近似平衡：根黑、紅節點子節點黑、到空葉的黑高度一致。",
+      "body": "<h3>核心觀念</h3><p>以紅黑著色維持近似平衡：根黑、紅節點子節點黑、到空葉的黑高度一致。</p><h3>操作方式與複雜度</h3><p>插入紅節點後依叔節點顏色做重新著色或旋轉；搜尋與插入 O(log n)。</p><h3>Python 參考範例</h3><pre><code># 示意：插入第三個遞增鍵後，左旋並重新著色\nroot=(20,&quot;black&quot;,(10,&quot;red&quot;),(30,&quot;red&quot;))\nprint(root[0],root[1],root[2][0],root[3][0])</code></pre><h3>預期結果</h3><pre><code>20 black 10 30</code></pre><h3>動手練習</h3><p>用 10,20 再加入 30 觀察旋轉；刪除修復尚未實作。</p>",
+      "viz": "redblack",
+      "ex": "用 10,20 再加入 30 觀察旋轉；刪除修復尚未實作。"
+    },
+    {
+      "id": "dsmaxheap",
+      "title": "Max Heap 最大堆積",
+      "group": "資料結構",
+      "sub": "父節點不小於子節點，根為最大值。",
+      "body": "<h3>核心觀念</h3><p>父節點不小於子節點，根為最大值。</p><h3>操作方式與複雜度</h3><p>堆頂 O(1)，插入和移除堆頂 O(log n)，任意鍵搜尋 O(n)。</p><h3>Python 參考範例</h3><pre><code>import heapq\nh=[-10,-30,-20]\nheapq.heapify(h)\nheapq.heappush(h,-50)\nprint(-heapq.heappop(h))</code></pre><h3>預期結果</h3><pre><code>50</code></pre><h3>動手練習</h3><p>加入 50 再取出堆頂；堆積不是完整排序陣列。</p>",
+      "viz": "maxheap",
+      "ex": "加入 50 再取出堆頂；堆積不是完整排序陣列。"
+    },
+    {
+      "id": "dspriority",
+      "title": "Priority Queue 優先佇列",
+      "group": "資料結構",
+      "sub": "取出順序依優先權而非加入時間；常以堆積實作。",
+      "body": "<h3>核心觀念</h3><p>取出順序依優先權而非加入時間；常以堆積實作。</p><h3>操作方式與複雜度</h3><p>二元堆積插入、取出 O(log n)；相同優先權的順序需另行設計。</p><h3>Python 參考範例</h3><pre><code>import heapq\nh=[]\nfor x in [(3,&quot;normal&quot;),(1,&quot;urgent&quot;),(2,&quot;medium&quot;)]: heapq.heappush(h,x)\nprint(heapq.heappop(h)[1])</code></pre><h3>預期結果</h3><pre><code>urgent</code></pre><h3>動手練習</h3><p>這裡數字越小優先權越高；觀察 10 與 40 的取出順序。</p>",
+      "viz": "priority",
+      "ex": "這裡數字越小優先權越高；觀察 10 與 40 的取出順序。"
+    },
+    {
+      "id": "dsmatrix",
+      "title": "Adjacency Matrix 鄰接矩陣",
+      "group": "資料結構",
+      "sub": "以 V×V 矩陣記錄頂點之間的邊。",
+      "body": "<h3>核心觀念</h3><p>以 V×V 矩陣記錄頂點之間的邊。</p><h3>操作方式與複雜度</h3><p>查一條邊 O(1)，空間 O(V²)；適合稠密圖或小圖。</p><h3>Python 參考範例</h3><pre><code>m=[[0]*3 for _ in range(3)]\nm[0][2]=m[2][0]=1\nprint(m)</code></pre><h3>預期結果</h3><pre><code>[[0, 0, 1], [0, 0, 0], [1, 0, 0]]</code></pre><h3>動手練習</h3><p>加入 A-C（0,2），觀察無向圖的兩個對稱位置。</p>",
+      "viz": "adjmatrix",
+      "ex": "加入 A-C（0,2），觀察無向圖的兩個對稱位置。"
+    },
+    {
+      "id": "dsdirected",
+      "title": "Directed Graph 有向圖",
+      "group": "資料結構",
+      "sub": "有向邊 A→B 不代表 B→A。",
+      "body": "<h3>核心觀念</h3><p>有向邊 A→B 不代表 B→A。</p><h3>操作方式與複雜度</h3><p>鄰接串列 O(V+E)，可分別計算入度和出度。</p><h3>Python 參考範例</h3><pre><code>g={&quot;A&quot;:[&quot;B&quot;],&quot;B&quot;:[],&quot;C&quot;:[]}\nprint(&quot;B&quot; in g[&quot;A&quot;],&quot;A&quot; in g[&quot;B&quot;])</code></pre><h3>預期結果</h3><pre><code>True False</code></pre><h3>動手練習</h3><p>加入 A→C，確認反方向未被自動加入。</p>",
+      "viz": "directed",
+      "ex": "加入 A→C，確認反方向未被自動加入。"
+    },
+    {
+      "id": "dsweighted",
+      "title": "Weighted Graph 加權圖",
+      "group": "資料結構",
+      "sub": "邊上附帶數值表示距離、成本等。",
+      "body": "<h3>核心觀念</h3><p>邊上附帶數值表示距離、成本等。</p><h3>操作方式與複雜度</h3><p>鄰接矩陣可保存權重；無邊需要特殊標記，不能一律用 0（合法權重可能為 0）。</p><h3>Python 參考範例</h3><pre><code>g={&quot;A&quot;:{&quot;B&quot;:4,&quot;C&quot;:2},&quot;B&quot;:{},&quot;C&quot;:{}}\nprint(g[&quot;A&quot;][&quot;B&quot;])</code></pre><h3>預期結果</h3><pre><code>4</code></pre><h3>動手練習</h3><p>模型使用端點編號和加一當作正權重；不是使用者指定的實際成本。</p>",
+      "viz": "weighted",
+      "ex": "模型使用端點編號和加一當作正權重；不是使用者指定的實際成本。"
+    },
+    {
+      "id": "dsbtree",
+      "title": "B-Tree 多路平衡搜尋樹",
+      "group": "資料結構",
+      "sub": "每個節點可儲存多個排序鍵，子樹區間由分隔鍵決定；所有葉在同深度。",
+      "body": "<h3>核心觀念</h3><p>每個節點可儲存多個排序鍵，子樹區間由分隔鍵決定；所有葉在同深度。</p><h3>操作方式與複雜度</h3><p>節點滿時分裂，中央鍵向上提升。查詢需依節點內的鍵決定子樹；降低磁碟 I/O。</p><h3>Python 參考範例</h3><pre><code># 最小度數 2 的滿節點 [10,20,30] 分裂\nkeys=[10,20,30]\nmid=len(keys)//2\nprint(keys[mid],keys[:mid],keys[mid+1:])</code></pre><h3>預期結果</h3><pre><code>20 [10] [30]</code></pre><h3>動手練習</h3><p>套用 10,20,30 再加入 40，觀察溢位分裂與分隔鍵提升。刪除以重建代替，尚未實作借鍵及合併。</p>",
+      "viz": "btree",
+      "ex": "本版只有鍵值分組概念模型，不是完整分裂、合併動畫。"
+    },
+    {
+      "id": "dsbplus",
+      "title": "B+ Tree 葉節點索引",
+      "group": "資料結構",
+      "sub": "內部節點保存分隔鍵；資料鍵集中於葉節點，葉通常用鏈結串接。",
+      "body": "<h3>核心觀念</h3><p>內部節點保存分隔鍵；資料鍵集中於葉節點，葉通常用鏈結串接。</p><h3>操作方式與複雜度</h3><p>搜尋沿內部索引到葉；範圍查詢定位起點後沿葉掃描。</p><h3>Python 參考範例</h3><pre><code>leaves=[[10,20],[30,40],[50,60]]\nprint([x for leaf in leaves for x in leaf if 20&lt;=x&lt;=50])</code></pre><h3>預期結果</h3><pre><code>[20, 30, 40, 50]</code></pre><h3>動手練習</h3><p>套用 10,20,30 再加入 40，觀察葉節點分裂、分隔鍵複製及葉順序。刪除以重建代替。</p>",
+      "viz": "bplus",
+      "ex": "本版只有鍵值分組示意，尚無完整內部索引及葉分裂動畫。"
+    },
+    {
+      "id": "dssegment",
+      "title": "Segment Tree 線段樹",
+      "group": "資料結構",
+      "sub": "每個節點代表一個區間，保存該區間的聚合結果。",
+      "body": "<h3>核心觀念</h3><p>每個節點代表一個區間，保存該區間的聚合結果。</p><h3>操作方式與複雜度</h3><p>建樹 O(n)，單點更新、區間查詢 O(log n)（加總模型）。本動畫更新時重新建樹。</p><h3>Python 參考範例</h3><pre><code>a=[2,4,6,8]\nt=[0]*8\nt[4:]=a\nfor i in range(3,0,-1): t[i]=t[2*i]+t[2*i+1]\nprint(t[1],t[2])</code></pre><h3>預期結果</h3><pre><code>20 6</code></pre><h3>動手練習</h3><p>以索引更新數值，再查詢前幾項總和，觀察區間覆蓋。</p>",
+      "viz": "segment",
+      "ex": "以索引更新數值，再查詢前幾項總和，觀察區間覆蓋。"
+    },
+    {
+      "id": "dsfenwick",
+      "title": "Fenwick Tree 樹狀陣列",
+      "group": "資料結構",
+      "sub": "BIT 使用 1-based 索引，每個節點保存以 lowbit 決定的區間總和。",
+      "body": "<h3>核心觀念</h3><p>BIT 使用 1-based 索引，每個節點保存以 lowbit 決定的區間總和。</p><h3>操作方式與複雜度</h3><p>更新 i += i &amp; -i；前綴查詢 i -= i &amp; -i；兩者皆 O(log n)，空間 O(n)。</p><h3>Python 參考範例</h3><pre><code>a=[2,4,6,8]; bit=[0]*5\nfor i,v in enumerate(a,1):\n    while i&lt;len(bit):\n        bit[i]+=v; i+=i&amp;-i\ni=3; total=0\nwhile i&gt;0:\n    total+=bit[i]; i-=i&amp;-i\nprint(total)</code></pre><h3>預期結果</h3><pre><code>12</code></pre><h3>動手練習</h3><p>輸入前綴長度 3，觀察索引如何跳轉；索引 0 不用於更新。</p>",
+      "viz": "fenwick",
+      "ex": "輸入前綴長度 3，觀察索引如何跳轉；索引 0 不用於更新。"
     }
   ],
   "samples": {
@@ -3620,7 +3770,23 @@
       "algreedy": "jobs=[(1,4),(2,3),(3,5),(5,6)]\nend=0\nchosen=[]\nfor a,b in sorted(jobs,key=lambda x:x[1]):\n    if a>=end:\n        chosen.append((a,b))\n        end=b\nprint(chosen)",
       "albacktrack": "a=[1,2,3]\npath=[]\ndef dfs():\n    if len(path)==2:\n        print(path)\n        return\n    for x in a:\n        if x not in path:\n            path.append(x)\n            dfs()\n            path.pop()\ndfs()",
       "aldijkstra": "import heapq\ng={\"A\":[(\"B\",4),(\"C\",1)],\"B\":[],\"C\":[(\"B\",2)]}\nd={\"A\":0}\nq=[(0,\"A\")]\nwhile q:\n    cost,u=heapq.heappop(q)\n    if cost!=d[u]:continue\n    for v,w in g[u]:\n        if cost+w<d.get(v,float(\"inf\")):\n            d[v]=cost+w\n            heapq.heappush(q,(d[v],v))\nprint(d[\"B\"])",
-      "alkmp": "p=\"abab\"\nlps=[0]*len(p)\nj=0\nfor i in range(1,len(p)):\n    while j and p[i]!=p[j]:j=lps[j-1]\n    if p[i]==p[j]:j+=1\n    lps[i]=j\nprint(lps)\ns=\"aabab\"\nj=0\nfor i,c in enumerate(s):\n    while j and c!=p[j]:j=lps[j-1]\n    if c==p[j]:j+=1\n    if j==len(p):\n        print(i-j+1)\n        break"
+      "alkmp": "p=\"abab\"\nlps=[0]*len(p)\nj=0\nfor i in range(1,len(p)):\n    while j and p[i]!=p[j]:j=lps[j-1]\n    if p[i]==p[j]:j+=1\n    lps[i]=j\nprint(lps)\ns=\"aabab\"\nj=0\nfor i,c in enumerate(s):\n    while j and c!=p[j]:j=lps[j-1]\n    if c==p[j]:j+=1\n    if j==len(p):\n        print(i-j+1)\n        break",
+      "dsintro": "a=[10,20,30]\ns=set(a)\nm={\"score\":20}\nprint(a[1],20 in s,m[\"score\"])",
+      "dscircularlinked": "class Node:\n    def __init__(self,v): self.v=v; self.next=None\na,b,c=Node(10),Node(20),Node(30)\na.next=b; b.next=c; c.next=a\np=a\nfor _ in range(4):\n    print(p.v)\n    p=p.next",
+      "dshashfunc": "for k in [7,14,21,3]:\n    print(k,k%7)",
+      "dsopenhash": "a=[None]*7\nfor k in [7,14,21]:\n    i=k%len(a)\n    while a[i] is not None: i=(i+1)%len(a)\n    a[i]=k\nprint(a[:3])",
+      "dsbinarytree": "root=(10,(20,None,None),(5,None,None))\nprint(root[0],root[1][0],root[2][0])",
+      "dsavl": "class N:\n    def __init__(self,k): self.k=k; self.l=self.r=None\nx=N(30); x.l=N(20); x.l.l=N(10)\ny=x.l; x.l=y.r; y.r=x\nprint(y.k,y.l.k,y.r.k)",
+      "dsredblack": "# 示意：插入第三個遞增鍵後，左旋並重新著色\nroot=(20,\"black\",(10,\"red\"),(30,\"red\"))\nprint(root[0],root[1],root[2][0],root[3][0])",
+      "dsmaxheap": "import heapq\nh=[-10,-30,-20]\nheapq.heapify(h)\nheapq.heappush(h,-50)\nprint(-heapq.heappop(h))",
+      "dspriority": "import heapq\nh=[]\nfor x in [(3,\"normal\"),(1,\"urgent\"),(2,\"medium\")]: heapq.heappush(h,x)\nprint(heapq.heappop(h)[1])",
+      "dsmatrix": "m=[[0]*3 for _ in range(3)]\nm[0][2]=m[2][0]=1\nprint(m)",
+      "dsdirected": "g={\"A\":[\"B\"],\"B\":[],\"C\":[]}\nprint(\"B\" in g[\"A\"],\"A\" in g[\"B\"])",
+      "dsweighted": "g={\"A\":{\"B\":4,\"C\":2},\"B\":{},\"C\":{}}\nprint(g[\"A\"][\"B\"])",
+      "dsbtree": "# 最小度數 2 的滿節點 [10,20,30] 分裂\nkeys=[10,20,30]\nmid=len(keys)//2\nprint(keys[mid],keys[:mid],keys[mid+1:])",
+      "dsbplus": "leaves=[[10,20],[30,40],[50,60]]\nprint([x for leaf in leaves for x in leaf if 20<=x<=50])",
+      "dssegment": "a=[2,4,6,8]\nt=[0]*8\nt[4:]=a\nfor i in range(3,0,-1): t[i]=t[2*i]+t[2*i+1]\nprint(t[1],t[2])",
+      "dsfenwick": "a=[2,4,6,8]; bit=[0]*5\nfor i,v in enumerate(a,1):\n    while i<len(bit):\n        bit[i]+=v; i+=i&-i\ni=3; total=0\nwhile i>0:\n    total+=bit[i]; i-=i&-i\nprint(total)"
     },
     "C": {
       "intro": "#include <stdio.h>\nint main(void) {\n    puts(\"Hello World!\");\n    return 0;\n}",

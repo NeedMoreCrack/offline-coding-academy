@@ -24,7 +24,7 @@ describe('v0.5.2 learning paths',()=>{
  it('provides detailed HTML and CSS examples',()=>{for(const lang of ['HTML','CSS']){const path=trackLessons(lang,'language');expect(path.length).toBeGreaterThanOrEqual(17);for(const l of path){expect(samples[lang]?.[l.id]).toBeTruthy();expect(l.body).toContain('動手練習');expect(l.body).toContain('語法');}}})
  it('expands native language paths and separates new shared lessons',()=>{
   for(const [lang,n] of [['Python',37],['C',35],['C++',40],['Go',38]] as const){expect(trackLessons(lang,'language')).toHaveLength(n)}
-  expect(trackLessons('Python','structures')).toHaveLength(17);expect(trackLessons('Python','algorithms')).toHaveLength(22)
+  expect(trackLessons('Python','structures')).toHaveLength(33);expect(trackLessons('Python','algorithms')).toHaveLength(22)
   for(const id of ['dsdynamic','alselection','alprefix','alcount']){expect(samples.Python?.[id]).toBeTruthy();expect(data.lessons.find(l=>l.id===id)?.viz).toBeTruthy()}
   expect(trackLessons('Python','language').find(l=>l.id==='operators')?.body).toContain('and')
  })

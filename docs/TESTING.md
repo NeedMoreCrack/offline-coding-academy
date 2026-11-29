@@ -85,3 +85,6 @@ pnpm exec playwright test
 ## v0.5.2.4
 
 執行 npm pkg set version=0.5.2-4、pnpm build、pnpm exec vitest run、pnpm exec playwright test。SQLite 共通語法煙霧測試 26 項通過；非 PostgreSQL/MySQL 引擎測試。瀏覽器 E2E 待驗證。
+
+## v0.5.3
+`npm pkg set version=0.5.3`、`pnpm build`、`pnpm exec vitest run`、`pnpm exec playwright test e2e/learning-paths.spec.ts`、`pnpm exec playwright test`。新增 9 項 Vitest 與每個瀏覽器 1 項 E2E，待本機執行。
