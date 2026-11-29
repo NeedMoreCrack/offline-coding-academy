@@ -3,12 +3,7 @@ import { test, expect } from '@playwright/test'
 test('mobile language disclosure never mounts a native language select', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-const trigger = page.getByRole('button', {
-    name: '程式語言',
-    exact: true
-}).and(
-    page.locator('[aria-controls="mobile-language-options"]')
-)
+  const trigger = page.getByRole('button', { name: '程式語言', exact: true }).and(page.locator('[aria-controls="mobile-language-options"]'))
   const options = page.getByRole('group', { name: '可選程式語言' })
   await expect(trigger).toBeVisible()
   await expect(page.locator('select[aria-label="程式語言"]')).toHaveCount(0)
@@ -31,8 +26,9 @@ const trigger = page.getByRole('button', {
   await trigger.click()
   await page.getByRole('button', { name: '介面設定' }).click()
   await expect(options).toBeHidden()
+  await page.getByRole('button', { name: '介面設定' }).click({ timeout: 5000 })
+  await expect(page.getByRole('region', { name: '工作區設定' })).toHaveCount(0)
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.getByRole('button', { name: '介面設定' }).click()
   const native = page.locator('select[aria-label="程式語言"]')
   await expect(native).toBeVisible()
   await expect(native).toHaveValue('Python')
