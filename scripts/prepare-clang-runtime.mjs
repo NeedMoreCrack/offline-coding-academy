@@ -17,7 +17,39 @@ const exists=async p=>{try{await access(p);return true}catch{return false}};
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const normalized=s=>s.replace(/\r\n/g,'\n');
 const exec=(cmd,args)=>execFileSync(cmd,args,{stdio:'inherit'});
-const request=async url=>{const r=await fetch(url,{headers:{'User-Agent':'offline-coding-academy-build'}});if(!r.ok)throw Error(`${url}: HTTP ${r.status}`);return r};
+const request = async url => {
+    const headers = {
+        'User-Agent': 'offline-coding-academy-build'
+    };
+
+    const token = process.env.GITHUB_TOKEN;
+
+    if (
+        token &&
+        new URL(url).origin === 'https://api.github.com'
+    ) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    const r = await fetch(url, { headers });
+
+    if (!r.ok) {
+        const remaining = r.headers.get('x-ratelimit-remaining');
+        const reset = r.headers.get('x-ratelimit-reset');
+        const retryAfter = r.headers.get('retry-after');
+        const body = await r.text();
+
+        throw new Error(
+            `${url}: HTTP ${r.status}\n` +
+            `Rate limit remaining: ${remaining}\n` +
+            `Rate limit reset: ${reset}\n` +
+            `Retry after: ${retryAfter}\n` +
+            `Response: ${body}`
+        );
+    }
+
+    return r;
+};
 const release=async (repo,tag)=>(await request(`https://api.github.com/repos/${repo}/releases/tags/${tag}`)).json();
 async function download(asset,path){
   if(!asset)throw Error('找不到指定 Release 資源');
