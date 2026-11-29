@@ -1,0 +1,25 @@
+#!/bin/busybox sh
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /run /tmp
+mount -t devpts devpts /dev/pts
+chmod 1777 /tmp
+hostname oca-linux
+export TERM=xterm-256color
+export LANG=C.UTF-8
+stty rows 24 cols 80 < /dev/ttyS0
+printf '\nOffline Coding Academy | Linux WASM Lab\nRAM-only guest; reset discards changes. No host mounts or network relay.\n'
+case " $(cat /proc/cmdline) " in
+  *' oca.root=1 '*) user=root ;;
+  *) user=student ;;
+esac
+while true; do
+  if [ "$user" = root ]; then
+    setsid -c -w /bin/bash -l < /dev/ttyS0 > /dev/ttyS0 2>&1
+  else
+    setsid -c -w su -s /bin/bash - student < /dev/ttyS0 > /dev/ttyS0 2>&1
+  fi
+  sleep 1
+done

@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {selectX86Manifest} from './image-manifest.mjs';
+const digest='sha256:'+'a'.repeat(64);
+const image={mediaType:'application/vnd.oci.image.manifest.v1+json',digest,platform:{os:'linux',architecture:'386'}};
+const att={...image,digest:'sha256:'+'b'.repeat(64),platform:{os:'unknown',architecture:'unknown'},annotations:{'vnd.docker.reference.type':'attestation-manifest'}};
+test('select x86 despite attestation and amd64',()=>assert.equal(selectX86Manifest({manifests:[att,{...image,platform:{os:'linux',architecture:'amd64'}},image]}),digest));
+test('reject missing architecture',()=>assert.throws(()=>selectX86Manifest({manifests:[att]})));
+test('reject ambiguous candidates',()=>assert.throws(()=>selectX86Manifest({manifests:[image,image]})));
+test('reject falsely labeled attestation',()=>assert.throws(()=>selectX86Manifest({manifests:[{...att,platform:image.platform}]})));
+test('reject invalid digest and media type',()=>{assert.throws(()=>selectX86Manifest({manifests:[{...image,digest:'bad'}]}));assert.throws(()=>selectX86Manifest({manifests:[{...image,mediaType:'application/vnd.in-toto+json'}]}));});
