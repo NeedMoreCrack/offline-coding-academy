@@ -24,3 +24,7 @@ PostgreSQL/MySQL 各 43 堂，包含共同 SQL 與各 5 堂專屬方言。MySQL 
 
 ## v0.5.3
 資料結構 33 堂；保留原有 ID，新增 16 堂，以 Python 參考範例為主。新動畫不依賴語言或 Runtime。
+
+## v0.5.4
+
+演算法 52 堂、八大分類，新增 30 個唯一課程及 Python 參考範例；專屬 AlgorithmLab 不依賴 WASM。其他語言缺少範例可直接切換 Python 而不離開課程。詳見 ALGORITHMS.md。

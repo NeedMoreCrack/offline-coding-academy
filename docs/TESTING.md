@@ -88,3 +88,9 @@ pnpm exec playwright test
 
 ## v0.5.3
 `npm pkg set version=0.5.3`、`pnpm build`、`pnpm exec vitest run`、`pnpm exec playwright test e2e/learning-paths.spec.ts`、`pnpm exec playwright test`。新增 9 項 Vitest 與每個瀏覽器 1 項 E2E，待本機執行。
+
+## v0.5.4
+
+v0.5.3 維護者報告：Vitest 26/26、Chromium 36/36、Firefox 34/36（2 skip），完整建置成功。v0.5.4 新增 12 項 Vitest 及每瀏覽器 1 項 E2E；預計 38 Vitest、74 E2E（含原兩項略過）。
+
+執行 `npm pkg set version=0.5.4`、`pnpm build`、`pnpm exec vitest run`、`pnpm exec playwright test e2e/learning-paths.spec.ts`、`pnpm exec playwright test`。新增模型、Python 參考範例已獨立驗證；Vue 完整編譯與瀏覽器待本機。手動驗收：排序負值及重複值、KMP 重疊匹配、背包容量、Dijkstra 負權拒絕、Bellman-Ford 負環、拓樸有環、MST 不連通、播放/重置、切換課程停止計時器、離線動畫、原有執行器。

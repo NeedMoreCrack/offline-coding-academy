@@ -6,7 +6,7 @@ const emit=defineEmits<{start:[];select:[lesson:Lesson]}>()
 const profile=computed(()=>profiles[props.language])
 const other={
  structures:{title:'資料結構',summary:'先學如何組織資料，再學如何處理它。',topics:['陣列、堆疊與佇列','鏈結串列與雜湊映射','樹、堆積與圖'],note:'動畫是獨立教學模型；並非任意程式碼的即時記憶體追蹤。後續版本將擴充動畫與操作。'},
- algorithms:{title:'演算法',summary:'從搜尋與排序開始，逐步理解解題流程與效率。',topics:['時間與空間複雜度','搜尋、排序及雙指標','遞迴、圖走訪與動態規劃'],note:'建議先學基本語法及相關資料結構。現有逐步動畫會繼續保留，後續版本再深化。'},
+ algorithms:{title:'演算法',summary:'從搜尋與排序開始，逐步理解解題流程與效率。',topics:['時間與空間複雜度','搜尋、排序及雙指標','遞迴、圖走訪與動態規劃'],note:'建議先學基本語法及相關資料結構。52 堂演算法教材，提供獨立步進模型；圖論支援自訂節點及邊（有大小上限），動畫不是任意程式碼追蹤。'},
  linux:{title:'Linux Server',summary:'從純命令列操作開始，練習實際伺服器工作。',topics:['檔案、目錄與權限','文字處理、程序及 Shell Script','日誌分析、排程及備份'],note:'規劃中：真正的本機 Linux VM、無桌面、無外部網路、可重置。尚未提供 Linux 執行環境。'},
  git:{title:'Git',summary:'透過實際版本控制操作，理解歷史、分支與團隊協作。',topics:['init、add、commit、diff','branch、merge、衝突解決','rebase、cherry-pick、離線遠端練習'],note:'規劃中：預計共用 Linux Server VM 並使用真正的 Git CLI。尚未提供 Git 執行環境。'},
 }

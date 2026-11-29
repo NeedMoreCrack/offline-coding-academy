@@ -1,7 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {initial,kinds,trace} from '../structures/model'
-const last = (r: ReturnType<typeof trace>) =>
-    r.frames[r.frames.length - 1]!
+const last=(r:ReturnType<typeof trace>)=>r.frames[r.frames.length-1]!
 describe('data structure operation models',()=>{
  it('produces bounded replay frames for every supported kind',()=>{for(const k of kinds){const r=trace(k,initial(k),'find',2,0);expect(r.frames.length).toBeGreaterThan(0);for(const f of r.frames){expect(f.active.every(i=>i>=0&&i<f.cells.length)).toBe(true);expect((f.edges??[]).every(([u,v])=>u>=0&&v>=0&&u<f.cells.length&&v<f.cells.length)).toBe(true)}}})
  it('handles FIFO and LIFO with different removal order',()=>{expect(trace('stack',[10,20,30],'remove',0,0).values).toEqual([10,20]);expect(trace('queue',[10,20,30],'remove',0,0).values).toEqual([20,30])})

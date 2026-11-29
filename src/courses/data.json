@@ -162,7 +162,7 @@
       "group": "04　演算法",
       "title": "Binary Search 二分搜尋",
       "sub": "每次縮小一半的搜尋區間",
-      "body": "<p>二分搜尋要求資料已排序。比較中間元素，依照目標值排除不可能的半邊。</p><div class=\"notice\">時間 O(log n)，迭代版額外空間 O(1)。</div><h3>用 5 個元素逐步思考</h3><p>陣列 [3,8,12,17,23]，找 17。先比中間 12，因為 17 較大，排除索引 0 至 2。新的區間為 3 至 4；中間索引是 3，找到 17。若目標不存在，直到 left 大於 right 才結束。</p>",
+      "body": "<p>二分搜尋要求資料已排序。比較中間元素，依照目標值排除不可能的半邊。</p><div class=\"notice\">時間 O(log n)，迭代版額外空間 O(1)。</div><h3>用 5 個元素逐步思考</h3><p>陣列 [3,8,12,17,23]，找 17。先比中間 12，因為 17 較大，排除索引 0 至 2。新的區間為 3 至 4；中間索引是 3，找到 17。若目標不存在，直到 left 大於 right 才結束。</p><h3>動畫與參考程式的差異</h3><p>動畫以 lower bound 尋找第一個匹配索引，原有參考程式可能回傳任一匹配索引。</p>",
       "viz": "binary",
       "ex": "撰寫 search(arr, target)，找到時回傳索引，找不到回傳 -1。陣列已遞增排序且無重複。"
     },
@@ -228,7 +228,7 @@
       "group": "04　演算法",
       "title": "Dynamic Programming 動態規劃",
       "sub": "將重疊子問題的答案保存下來，避免重複計算。",
-      "body": "<h3>核心觀念</h3><p>將重疊子問題的答案保存下來，避免重複計算。</p><h3>逐步理解</h3><p>爬樓梯每次走 1 或 2 階，dp[i]=dp[i-1]+dp[i-2]，從 dp[0]=1、dp[1]=1 開始。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>從暴力遞迴到表格</h3><p>第 i 階只能從 i-1 或 i-2 階到達，因此把兩個子問題的解相加。以 4 階為例，dp=[1,1,2,3,5]。依序填表而非反覆遞迴，時間 O(n)，只保留前兩項可將額外空間降到 O(1)。</p>"
+      "body": "<h3>核心觀念</h3><p>將重疊子問題的答案保存下來，避免重複計算。</p><h3>逐步理解</h3><p>爬樓梯每次走 1 或 2 階，dp[i]=dp[i-1]+dp[i-2]，從 dp[0]=1、dp[1]=1 開始。</p><div class=\"notice\">動手做：修改範例中的資料，先預測結果，再執行比較。</div><h3>從暴力遞迴到表格</h3><p>第 i 階只能從 i-1 或 i-2 階到達，因此把兩個子問題的解相加。以 4 階為例，dp=[1,1,2,3,5]。依序填表而非反覆遞迴，時間 O(n)，只保留前兩項可將額外空間降到 O(1)。</p><h3>動畫與參考程式的差異</h3><p>動畫採 F(0)=0、F(1)=1 的標準費氏數列，原有範例採 1,1 起始。</p>"
     },
     {
       "id": "merge",
@@ -2066,7 +2066,7 @@
       "group": "專屬教材",
       "title": "Prefix Sum 前綴和",
       "sub": "預先計算累積和，可將多次區間總和查詢由 O(n) 降為 O(1)。",
-      "body": "<h3>為什麼需要它？</h3><p>預先計算累積和，可將多次區間總和查詢由 O(n) 降為 O(1)。</p><h3>語法與執行步驟</h3><ol><li>p[0]=0</li><li>p[i+1]=p[i]+a[i]</li><li>半開區間 [l,r) 總和為 p[r]-p[l]</li></ol><h3>完整範例</h3><pre><code>a=[2,4,6,8]\np=[0]\nfor x in a:p.append(p[-1]+x)\nprint(p,p[3]-p[1])</code></pre><h3>預期結果</h3><pre><code>[0, 2, 6, 12, 20] 10</code></pre><h3>常見錯誤</h3><p>注意右端是否包含，避免 off-by-one。</p><h3>動手練習</h3><div class=\"notice\">計算索引 0 到 2（包含）的總和。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>預先計算累積和，可將多次區間總和查詢由 O(n) 降為 O(1)。</p><h3>語法與執行步驟</h3><ol><li>p[0]=0</li><li>p[i+1]=p[i]+a[i]</li><li>半開區間 [l,r) 總和為 p[r]-p[l]</li></ol><h3>完整範例</h3><pre><code>a=[2,4,6,8]\np=[0]\nfor x in a:p.append(p[-1]+x)\nprint(p,p[3]-p[1])</code></pre><h3>預期結果</h3><pre><code>[0, 2, 6, 12, 20] 10</code></pre><h3>常見錯誤</h3><p>注意右端是否包含，避免 off-by-one。</p><h3>動手練習</h3><div class=\"notice\">計算索引 0 到 2（包含）的總和。</div><h3>動畫與參考程式的差異</h3><p>動畫逐項建立前綴和並顯示總和；參考程式展示區間 [1,3) 查詢。</p>",
       "ex": "計算索引 0 到 2（包含）的總和。",
       "viz": "prefix"
     },
@@ -2092,7 +2092,7 @@
       "group": "專屬教材",
       "title": "Difference Array 差分陣列",
       "sub": "多次區間加值可只更新邊界，再以累積和重建，O(1) 每次更新。",
-      "body": "<h3>為什麼需要它？</h3><p>多次區間加值可只更新邊界，再以累積和重建，O(1) 每次更新。</p><h3>語法與執行步驟</h3><ol><li>d[l]+=v</li><li>半開右界 d[r]-=v</li><li>掃描差分累加取得每個位置</li></ol><h3>完整範例</h3><pre><code>d=[0]*6\nd[1]+=3\nd[4]-=3\na=[]\ns=0\nfor x in d[:-1]:\n    s+=x\n    a.append(s)\nprint(a)</code></pre><h3>預期結果</h3><pre><code>[0, 3, 3, 3, 0]</code></pre><h3>常見錯誤</h3><p>預留尾端邊界，避免右界超出陣列。</p><h3>動手練習</h3><div class=\"notice\">新增區間 [2,5) 加 2。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>多次區間加值可只更新邊界，再以累積和重建，O(1) 每次更新。</p><h3>語法與執行步驟</h3><ol><li>d[l]+=v</li><li>半開右界 d[r]-=v</li><li>掃描差分累加取得每個位置</li></ol><h3>完整範例</h3><pre><code>d=[0]*6\nd[1]+=3\nd[4]-=3\na=[]\ns=0\nfor x in d[:-1]:\n    s+=x\n    a.append(s)\nprint(a)</code></pre><h3>預期結果</h3><pre><code>[0, 3, 3, 3, 0]</code></pre><h3>常見錯誤</h3><p>預留尾端邊界，避免右界超出陣列。</p><h3>動手練習</h3><div class=\"notice\">新增區間 [2,5) 加 2。</div><h3>動畫與參考程式的差異</h3><p>動畫將輸入視為初始陣列，對 [0,n-1) 加參數值；教材以另一組區間展示相同邊界原理。</p>",
       "ex": "新增區間 [2,5) 加 2。"
     },
     {
@@ -2108,7 +2108,7 @@
       "group": "專屬教材",
       "title": "Backtracking 回溯",
       "sub": "逐步做選擇，完成或無法繼續時撤銷選擇，探索其他分支。",
-      "body": "<h3>為什麼需要它？</h3><p>逐步做選擇，完成或無法繼續時撤銷選擇，探索其他分支。</p><h3>語法與執行步驟</h3><ol><li>path 保存目前選擇</li><li>used 標記已使用項目</li><li>遞迴後 pop 並撤銷標記</li></ol><h3>完整範例</h3><pre><code>a=[1,2,3]\npath=[]\ndef dfs():\n    if len(path)==2:\n        print(path)\n        return\n    for x in a:\n        if x not in path:\n            path.append(x)\n            dfs()\n            path.pop()\ndfs()</code></pre><h3>預期結果</h3><pre><code>[1, 2]\n[1, 3]\n[2, 1]\n[2, 3]\n[3, 1]\n[3, 2]</code></pre><h3>常見錯誤</h3><p>遞迴後忘記撤銷會污染其他分支。</p><h3>動手練習</h3><div class=\"notice\">改成長度三的排列。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>逐步做選擇，完成或無法繼續時撤銷選擇，探索其他分支。</p><h3>語法與執行步驟</h3><ol><li>path 保存目前選擇</li><li>used 標記已使用項目</li><li>遞迴後 pop 並撤銷標記</li></ol><h3>完整範例</h3><pre><code>a=[1,2,3]\npath=[]\ndef dfs():\n    if len(path)==2:\n        print(path)\n        return\n    for x in a:\n        if x not in path:\n            path.append(x)\n            dfs()\n            path.pop()\ndfs()</code></pre><h3>預期結果</h3><pre><code>[1, 2]\n[1, 3]\n[2, 1]\n[2, 3]\n[3, 1]\n[3, 2]</code></pre><h3>常見錯誤</h3><p>遞迴後忘記撤銷會污染其他分支。</p><h3>動手練習</h3><div class=\"notice\">改成長度三的排列。</div><h3>動畫與參考程式的差異</h3><p>動畫依索引區分元素；重複數值可能產生相同值序列。教材參考範例使用互異元素。</p>",
       "ex": "改成長度三的排列。"
     },
     {
@@ -2116,7 +2116,7 @@
       "group": "專屬教材",
       "title": "Dijkstra 最短路徑",
       "sub": "非負權重圖可依最小暫定距離逐步鬆弛邊，使用 heap 通常 O((V+E)log V)。",
-      "body": "<h3>為什麼需要它？</h3><p>非負權重圖可依最小暫定距離逐步鬆弛邊，使用 heap 通常 O((V+E)log V)。</p><h3>語法與執行步驟</h3><ol><li>dist 保存目前距離</li><li>heap 取最小距離</li><li>略過過時項目</li><li>較短路徑更新並入堆</li></ol><h3>完整範例</h3><pre><code>import heapq\ng={&quot;A&quot;:[(&quot;B&quot;,4),(&quot;C&quot;,1)],&quot;B&quot;:[],&quot;C&quot;:[(&quot;B&quot;,2)]}\nd={&quot;A&quot;:0}\nq=[(0,&quot;A&quot;)]\nwhile q:\n    cost,u=heapq.heappop(q)\n    if cost!=d[u]:continue\n    for v,w in g[u]:\n        if cost+w&lt;d.get(v,float(&quot;inf&quot;)):\n            d[v]=cost+w\n            heapq.heappush(q,(d[v],v))\nprint(d[&quot;B&quot;])</code></pre><h3>預期結果</h3><pre><code>3</code></pre><h3>常見錯誤</h3><p>負權重不適用 Dijkstra。</p><h3>動手練習</h3><div class=\"notice\">將 A 到 B 權重改為 2。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>非負權重圖可依最小暫定距離逐步鬆弛邊，使用 heap 通常 O((V+E)log V)。</p><h3>語法與執行步驟</h3><ol><li>dist 保存目前距離</li><li>heap 取最小距離</li><li>略過過時項目</li><li>較短路徑更新並入堆</li></ol><h3>完整範例</h3><pre><code>import heapq\ng={&quot;A&quot;:[(&quot;B&quot;,4),(&quot;C&quot;,1)],&quot;B&quot;:[],&quot;C&quot;:[(&quot;B&quot;,2)]}\nd={&quot;A&quot;:0}\nq=[(0,&quot;A&quot;)]\nwhile q:\n    cost,u=heapq.heappop(q)\n    if cost!=d[u]:continue\n    for v,w in g[u]:\n        if cost+w&lt;d.get(v,float(&quot;inf&quot;)):\n            d[v]=cost+w\n            heapq.heappush(q,(d[v],v))\nprint(d[&quot;B&quot;])</code></pre><h3>預期結果</h3><pre><code>3</code></pre><h3>常見錯誤</h3><p>負權重不適用 Dijkstra。</p><h3>動手練習</h3><div class=\"notice\">將 A 到 B 權重改為 2。</div><h3>動畫與參考程式的差異</h3><p>動畫使用線性選最小暫定距離，而非 heap 版。自訂負權邊會被拒絕。</p>",
       "ex": "將 A 到 B 權重改為 2。"
     },
     {
@@ -2124,7 +2124,7 @@
       "group": "專屬教材",
       "title": "KMP 字串匹配",
       "sub": "利用模式字串的最長相等真前後綴，失配時不必重頭比較；O(n+m)。",
-      "body": "<h3>為什麼需要它？</h3><p>利用模式字串的最長相等真前後綴，失配時不必重頭比較；O(n+m)。</p><h3>語法與執行步驟</h3><ol><li>先建立 lps 表</li><li>失配時 j=lps[j-1]</li><li>匹配時 j 增加</li><li>j 等於模式長度時找到</li></ol><h3>完整範例</h3><pre><code>p=&quot;abab&quot;\nlps=[0]*len(p)\nj=0\nfor i in range(1,len(p)):\n    while j and p[i]!=p[j]:j=lps[j-1]\n    if p[i]==p[j]:j+=1\n    lps[i]=j\nprint(lps)\ns=&quot;aabab&quot;\nj=0\nfor i,c in enumerate(s):\n    while j and c!=p[j]:j=lps[j-1]\n    if c==p[j]:j+=1\n    if j==len(p):\n        print(i-j+1)\n        break</code></pre><h3>預期結果</h3><pre><code>[0, 0, 1, 2]\n1</code></pre><h3>常見錯誤</h3><p>空模式需要另行處理；lps 是真前後綴長度，不是字元索引。</p><h3>動手練習</h3><div class=\"notice\">改用模式 aaa，觀察重疊前綴。</div>",
+      "body": "<h3>為什麼需要它？</h3><p>利用模式字串的最長相等真前後綴，失配時不必重頭比較；O(n+m)。</p><h3>語法與執行步驟</h3><ol><li>先建立 lps 表</li><li>失配時 j=lps[j-1]</li><li>匹配時 j 增加</li><li>j 等於模式長度時找到</li></ol><h3>完整範例</h3><pre><code>p=&quot;abab&quot;\nlps=[0]*len(p)\nj=0\nfor i in range(1,len(p)):\n    while j and p[i]!=p[j]:j=lps[j-1]\n    if p[i]==p[j]:j+=1\n    lps[i]=j\nprint(lps)\ns=&quot;aabab&quot;\nj=0\nfor i,c in enumerate(s):\n    while j and c!=p[j]:j=lps[j-1]\n    if c==p[j]:j+=1\n    if j==len(p):\n        print(i-j+1)\n        break</code></pre><h3>預期結果</h3><pre><code>[0, 0, 1, 2]\n1</code></pre><h3>常見錯誤</h3><p>空模式需要另行處理；lps 是真前後綴長度，不是字元索引。</p><h3>動手練習</h3><div class=\"notice\">改用模式 aaa，觀察重疊前綴。</div><h3>動畫與參考程式的差異</h3><p>動畫使用 UTF-16 code unit 索引，Python 字串範例使用 Unicode code point 索引；ASCII 結果一致。</p>",
       "ex": "改用模式 aaa，觀察重疊前綴。"
     },
     {
@@ -3641,6 +3641,246 @@
       "body": "<h3>核心觀念</h3><p>BIT 使用 1-based 索引，每個節點保存以 lowbit 決定的區間總和。</p><h3>操作方式與複雜度</h3><p>更新 i += i &amp; -i；前綴查詢 i -= i &amp; -i；兩者皆 O(log n)，空間 O(n)。</p><h3>Python 參考範例</h3><pre><code>a=[2,4,6,8]; bit=[0]*5\nfor i,v in enumerate(a,1):\n    while i&lt;len(bit):\n        bit[i]+=v; i+=i&amp;-i\ni=3; total=0\nwhile i&gt;0:\n    total+=bit[i]; i-=i&amp;-i\nprint(total)</code></pre><h3>預期結果</h3><pre><code>12</code></pre><h3>動手練習</h3><p>輸入前綴長度 3，觀察索引如何跳轉；索引 0 不用於更新。</p>",
       "viz": "fenwick",
       "ex": "輸入前綴長度 3，觀察索引如何跳轉；索引 0 不用於更新。"
+    },
+    {
+      "id": "alspace",
+      "title": "Space Complexity 空間複雜度",
+      "group": "Algorithms",
+      "sub": "額外空間衡量演算法除了輸入之外使用的儲存量。",
+      "body": "<h3>核心觀念與使用情境</h3><p>額外空間衡量演算法除了輸入之外使用的儲存量。</p><h3>解題步驟</h3><p>比較直接累加與先複製平方陣列；兩者輸出一致，但暫存空間不同。</p><h3>複雜度</h3><p>累加 O(1) 額外空間；複製 O(n)，時間皆 O(n)。</p><h3>Python 參考實作</h3><pre><code>a=[1,2,3,4]\ns=0\nfor x in a: s+=x*x\nb=[x*x for x in a]\nprint(s,sum(b))</code></pre><h3>預期輸出</h3><pre><code>30 30</code></pre><h3>常見錯誤</h3><p>不可忽略遞迴呼叫堆疊。</p><h3>動手練習</h3><p>改成一萬個元素，估算額外儲存元素數。</p><h3>動畫與參考程式的差異</h3><p>動畫展示累加額外儲存一項與複製 n 項的理論數量，不是記憶體量測。</p>",
+      "ex": "改成一萬個元素，估算額外儲存元素數。"
+    },
+    {
+      "id": "alcases",
+      "title": "Best / Average / Worst Case",
+      "group": "Algorithms",
+      "sub": "同一演算法可能因輸入分布而需要不同操作次數。",
+      "body": "<h3>核心觀念與使用情境</h3><p>同一演算法可能因輸入分布而需要不同操作次數。</p><h3>解題步驟</h3><p>線性搜尋分別搜尋首項、中間項及不存在的值，計算比較次數。</p><h3>複雜度</h3><p>最佳 O(1)，最差 O(n)，均勻成功搜尋平均 O(n)。</p><h3>Python 參考實作</h3><pre><code>a=[3,5,7,9]\nfor t in [3,7,10]:\n    count=0\n    for x in a:\n        count+=1\n        if x==t: break\n    print(count)</code></pre><h3>預期輸出</h3><pre><code>1\n3\n4</code></pre><h3>常見錯誤</h3><p>平均情況需要明確的機率假設。</p><h3>動手練習</h3><p>將目標改成最後一項。</p><h3>動畫與參考程式的差異</h3><p>動畫以自訂目標執行線性搜尋；可改目標分別比較首項、末項、未找到的成本。</p>",
+      "ex": "將目標改成最後一項。"
+    },
+    {
+      "id": "alamort",
+      "title": "Amortized Analysis 攤銷分析",
+      "group": "Algorithms",
+      "sub": "動態陣列偶爾擴容昂貴，但一系列 append 的總成本仍可線性。",
+      "body": "<h3>核心觀念與使用情境</h3><p>動態陣列偶爾擴容昂貴，但一系列 append 的總成本仍可線性。</p><h3>解題步驟</h3><p>容量滿時加倍並複製舊元素，每次寫入計一次，記錄累積成本。</p><h3>複雜度</h3><p>n 次 append 總 O(n)，攤銷 O(1)，單次最差 O(n)。</p><h3>Python 參考實作</h3><pre><code>cap=1; cost=0\nfor n in range(8):\n    if n==cap:\n        cost+=n; cap*=2\n    cost+=1\nprint(cap,cost)</code></pre><h3>預期輸出</h3><pre><code>8 15</code></pre><h3>常見錯誤</h3><p>攤銷不是機率平均。</p><h3>動手練習</h3><p>改成 16 次，觀察總成本。</p>",
+      "ex": "改成 16 次，觀察總成本。"
+    },
+    {
+      "id": "alheap",
+      "title": "Heap Sort 堆積排序",
+      "group": "Algorithms",
+      "sub": "利用最大堆積反覆將最大元素放到陣列尾端。",
+      "body": "<h3>核心觀念與使用情境</h3><p>利用最大堆積反覆將最大元素放到陣列尾端。</p><h3>解題步驟</h3><p>先由底向上建立最大堆，交換根與尾端後縮小堆區間並下沉。</p><h3>複雜度</h3><p>O(n log n) 時間、迭代版 O(1) 額外空間，不穩定。</p><h3>Python 參考實作</h3><pre><code>a=[5,1,4,2,3]\ndef down(i,n):\n    while 2*i+1&lt;n:\n        j=2*i+1\n        if j+1&lt;n and a[j+1]&gt;a[j]: j+=1\n        if a[i]&gt;=a[j]: break\n        a[i],a[j]=a[j],a[i]; i=j\nfor i in range(len(a)//2-1,-1,-1): down(i,len(a))\nfor end in range(len(a)-1,0,-1):\n    a[0],a[end]=a[end],a[0]; down(0,end)\nprint(a)</code></pre><h3>預期輸出</h3><pre><code>[1, 2, 3, 4, 5]</code></pre><h3>常見錯誤</h3><p>下沉不可進入已排序尾端。</p><h3>動手練習</h3><p>加入重複及負數。</p><h3>動畫與參考程式的差異</h3><p>動畫記錄比較與陣列寫入，交換兩個元素計兩次寫入。</p>",
+      "ex": "加入重複及負數。"
+    },
+    {
+      "id": "alshell",
+      "title": "Shell Sort 希爾排序",
+      "group": "Algorithms",
+      "sub": "先比較遠距元素，逐步縮小間隔，改善插入排序的搬移成本。",
+      "body": "<h3>核心觀念與使用情境</h3><p>先比較遠距元素，逐步縮小間隔，改善插入排序的搬移成本。</p><h3>解題步驟</h3><p>以 n//2 為 gap，執行間隔插入排序，gap 減半直到 1。</p><h3>複雜度</h3><p>此折半間隔最差 O(n²)，額外空間 O(1)。</p><h3>Python 參考實作</h3><pre><code>a=[8,3,7,1,5]\ng=len(a)//2\nwhile g:\n    for i in range(g,len(a)):\n        x=a[i]; j=i\n        while j&gt;=g and a[j-g]&gt;x:\n            a[j]=a[j-g]; j-=g\n        a[j]=x\n    g//=2\nprint(a)</code></pre><h3>預期輸出</h3><pre><code>[1, 3, 5, 7, 8]</code></pre><h3>常見錯誤</h3><p>不能省略 gap=1 的最後一輪。</p><h3>動手練習</h3><p>改用其他間隔序列。</p>",
+      "ex": "改用其他間隔序列。"
+    },
+    {
+      "id": "alradix",
+      "title": "Radix Sort 基數排序",
+      "group": "Algorithms",
+      "sub": "按照個位、十位等數字分組，適合固定範圍非負整數。",
+      "body": "<h3>核心觀念與使用情境</h3><p>按照個位、十位等數字分組，適合固定範圍非負整數。</p><h3>解題步驟</h3><p>每輪依目前數位放入 10 個桶，按照桶順序穩定收集。</p><h3>複雜度</h3><p>O(d(n+b)) 時間、O(n+b) 空間，d 是位數。</p><h3>Python 參考實作</h3><pre><code>a=[170,45,75,90,2,802]\ne=1\nwhile max(a)//e:\n    b=[[] for _ in range(10)]\n    for x in a: b[x//e%10].append(x)\n    a=[x for row in b for x in row]; e*=10\nprint(a)</code></pre><h3>預期輸出</h3><pre><code>[2, 45, 75, 90, 170, 802]</code></pre><h3>常見錯誤</h3><p>每輪必須穩定；此版本不處理負數。</p><h3>動手練習</h3><p>加入 0 與重複數值。</p>",
+      "ex": "加入 0 與重複數值。"
+    },
+    {
+      "id": "albucket",
+      "title": "Bucket Sort 桶排序",
+      "group": "Algorithms",
+      "sub": "將數值分散到區間，適合分布相對均勻的資料。",
+      "body": "<h3>核心觀念與使用情境</h3><p>將數值分散到區間，適合分布相對均勻的資料。</p><h3>解題步驟</h3><p>此例以十位數分桶，桶內排序後串接。</p><h3>複雜度</h3><p>取決於分布及桶內排序；均勻且桶數與 n 同階時可接近 O(n)，最差可達 O(n²)（插入排序桶）。</p><h3>Python 參考實作</h3><pre><code>a=[21,4,19,33,12,7]\nb=[[] for _ in range(4)]\nfor x in a: b[x//10].append(x)\nprint([x for row in b for x in sorted(row)])</code></pre><h3>預期輸出</h3><pre><code>[4, 7, 12, 19, 21, 33]</code></pre><h3>常見錯誤</h3><p>桶索引必須在合法範圍；不能假設均勻分布。</p><h3>動手練習</h3><p>加入集中於同一桶的資料。</p>",
+      "ex": "加入集中於同一桶的資料。"
+    },
+    {
+      "id": "alstable",
+      "title": "Stable Sort 穩定排序",
+      "group": "Algorithms",
+      "sub": "相同排序鍵的元素，穩定排序保留原本相對順序。",
+      "body": "<h3>核心觀念與使用情境</h3><p>相同排序鍵的元素，穩定排序保留原本相對順序。</p><h3>解題步驟</h3><p>依分數排序帶有姓名的記錄，觀察同分的 Amy 與 Bob。</p><h3>複雜度</h3><p>穩定性不是複雜度；Python sorted 最差 O(n log n)。</p><h3>Python 參考實作</h3><pre><code>a=[(&quot;Amy&quot;,80),(&quot;Bob&quot;,80),(&quot;Chen&quot;,95)]\nprint([name for name,score in sorted(a,key=lambda x:-x[1])])</code></pre><h3>預期輸出</h3><pre><code>[&#x27;Chen&#x27;, &#x27;Amy&#x27;, &#x27;Bob&#x27;]</code></pre><h3>常見錯誤</h3><p>只看整數排序結果無法判斷穩定性。</p><h3>動手練習</h3><p>交換兩位同分者的原始位置。</p>",
+      "ex": "交換兩位同分者的原始位置。"
+    },
+    {
+      "id": "alhash",
+      "title": "Hashing 雜湊解題",
+      "group": "Algorithms",
+      "sub": "利用已看過的值快速查詢互補元素。",
+      "body": "<h3>核心觀念與使用情境</h3><p>利用已看過的值快速查詢互補元素。</p><h3>解題步驟</h3><p>Two Sum 每次先查 target-x，再保存目前值的索引，避免重複使用同一元素。</p><h3>複雜度</h3><p>平均 O(n) 時間與 O(n) 空間；碰撞最差可能退化。</p><h3>Python 參考實作</h3><pre><code>a=[2,7,11,15]; t=9; seen={}\nfor i,x in enumerate(a):\n    if t-x in seen:\n        print(seen[t-x],i); break\n    seen[x]=i</code></pre><h3>預期輸出</h3><pre><code>0 1</code></pre><h3>常見錯誤</h3><p>先插入再查詢可能使用同一索引。</p><h3>動手練習</h3><p>測試 [3,3] 目標 6。</p>",
+      "ex": "測試 [3,3] 目標 6。"
+    },
+    {
+      "id": "almono",
+      "title": "Monotonic Stack 單調堆疊",
+      "group": "Algorithms",
+      "sub": "求每項右側第一個更大的值，不必逐一向右搜尋。",
+      "body": "<h3>核心觀念與使用情境</h3><p>求每項右側第一個更大的值，不必逐一向右搜尋。</p><h3>解題步驟</h3><p>堆疊保存尚未找到答案的索引；新值較大時彈出並填答案。</p><h3>複雜度</h3><p>每索引至多入出各一次，O(n) 時間與空間。</p><h3>Python 參考實作</h3><pre><code>a=[2,1,4,3]; st=[]; ans=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and a[st[-1]]&lt;x: ans[st.pop()]=x\n    st.append(i)\nprint(ans)</code></pre><h3>預期輸出</h3><pre><code>[4, 4, -1, -1]</code></pre><h3>常見錯誤</h3><p>相等元素不是嚴格更大。</p><h3>動手練習</h3><p>加入相等元素。</p>",
+      "ex": "加入相等元素。"
+    },
+    {
+      "id": "almonoq",
+      "title": "Monotonic Queue 單調佇列",
+      "group": "Algorithms",
+      "sub": "滑動視窗最大值可利用雙端佇列避免反覆掃描。",
+      "body": "<h3>核心觀念與使用情境</h3><p>滑動視窗最大值可利用雙端佇列避免反覆掃描。</p><h3>解題步驟</h3><p>移除過期索引，再從尾端移除不可能成為最大值的較小元素。</p><h3>複雜度</h3><p>O(n) 時間、O(k) 空間。</p><h3>Python 參考實作</h3><pre><code>from collections import deque\na=[1,3,2,5,4]; k=3; q=deque(); out=[]\nfor i,x in enumerate(a):\n    while q and q[0]&lt;=i-k: q.popleft()\n    while q and a[q[-1]]&lt;=x: q.pop()\n    q.append(i)\n    if i&gt;=k-1: out.append(a[q[0]])\nprint(out)</code></pre><h3>預期輸出</h3><pre><code>[3, 5, 5]</code></pre><h3>常見錯誤</h3><p>佇列應保存索引而非僅保存值。</p><h3>動手練習</h3><p>把 k 改為 2。</p>",
+      "ex": "把 k 改為 2。"
+    },
+    {
+      "id": "aldivide",
+      "title": "Divide and Conquer 分治法",
+      "group": "Algorithms",
+      "sub": "將問題拆成較小的同類問題，再合併子問題答案。",
+      "body": "<h3>核心觀念與使用情境</h3><p>將問題拆成較小的同類問題，再合併子問題答案。</p><h3>解題步驟</h3><p>遞迴求左右半部總和，單元素直接回傳。</p><h3>複雜度</h3><p>此例 O(n) 時間、O(log n) 堆疊空間（以索引實作）。</p><h3>Python 參考實作</h3><pre><code>a=[1,2,3,4]\ndef solve(l,r):\n    if r-l==1:return a[l]\n    m=(l+r)//2\n    return solve(l,m)+solve(m,r)\nprint(solve(0,len(a)))</code></pre><h3>預期輸出</h3><pre><code>10</code></pre><h3>常見錯誤</h3><p>切片會額外複製，需計入成本。</p><h3>動手練習</h3><p>加入奇數個元素。</p>",
+      "ex": "加入奇數個元素。"
+    },
+    {
+      "id": "alperm",
+      "title": "Permutation 排列",
+      "group": "Algorithms",
+      "sub": "排列考慮元素順序，常用於枚舉可能的安排。",
+      "body": "<h3>核心觀念與使用情境</h3><p>排列考慮元素順序，常用於枚舉可能的安排。</p><h3>解題步驟</h3><p>回溯時選擇未使用元素，遞迴後撤銷選擇。</p><h3>複雜度</h3><p>輸出 n! 組，O(n·n!) 時間；不含輸出 O(n) 空間。</p><h3>Python 參考實作</h3><pre><code>def visit(path,rest):\n    if not rest: print(path); return\n    for i,x in enumerate(rest): visit(path+[x],rest[:i]+rest[i+1:])\nvisit([],[1,2,3])</code></pre><h3>預期輸出</h3><pre><code>[1, 2, 3]\n[1, 3, 2]\n[2, 1, 3]\n[2, 3, 1]\n[3, 1, 2]\n[3, 2, 1]</code></pre><h3>常見錯誤</h3><p>重複元素需額外去重。</p><h3>動手練習</h3><p>改成兩個元素。</p><h3>動畫與參考程式的差異</h3><p>參考程式使用切片與清單複製，因此同時保留的遞迴清單可能達 O(n²)；原地回溯才可達 O(n) 額外空間。</p>",
+      "ex": "改成兩個元素。"
+    },
+    {
+      "id": "alcomb",
+      "title": "Combination 組合",
+      "group": "Algorithms",
+      "sub": "組合不考慮順序，適用選取 k 個元素。",
+      "body": "<h3>核心觀念與使用情境</h3><p>組合不考慮順序，適用選取 k 個元素。</p><h3>解題步驟</h3><p>遞迴只選目前索引之後的元素，避免重複排列。</p><h3>複雜度</h3><p>輸出至少 O(k·C(n,k))，遞迴深度 O(k)。</p><h3>Python 參考實作</h3><pre><code>a=[1,2,3,4]\ndef visit(start,path):\n    if len(path)==2: print(path); return\n    for i in range(start,len(a)): visit(i+1,path+[a[i]])\nvisit(0,[])</code></pre><h3>預期輸出</h3><pre><code>[1, 2]\n[1, 3]\n[1, 4]\n[2, 3]\n[2, 4]\n[3, 4]</code></pre><h3>常見錯誤</h3><p>不能每一層從索引 0 重選。</p><h3>動手練習</h3><p>選三個元素。</p><h3>動畫與參考程式的差異</h3><p>此參考程式每次建立新 path，額外空間可達 O(k²)；原地 append/pop 可降至 O(k)。</p>",
+      "ex": "選三個元素。"
+    },
+    {
+      "id": "alpre",
+      "title": "Preorder Traversal 前序走訪",
+      "group": "Algorithms",
+      "sub": "以不同順序訪問二元樹的根、左子樹及右子樹。",
+      "body": "<h3>核心觀念與使用情境</h3><p>以不同順序訪問二元樹的根、左子樹及右子樹。</p><h3>解題步驟</h3><p>空節點回傳空清單；本例組合順序為 [v]+walk(l)+walk(r)。</p><h3>複雜度</h3><p>走訪 O(n)，遞迴堆疊 O(h)；此範例清單拼接另有複製成本。</p><h3>Python 參考實作</h3><pre><code>g={1:(2,3),2:(4,5),3:(None,None),4:(None,None),5:(None,None)}\ndef walk(v):\n    if v is None:return []\n    l,r=g[v]\n    return [v]+walk(l)+walk(r)\nprint(walk(1))</code></pre><h3>預期輸出</h3><pre><code>[1, 2, 4, 5, 3]</code></pre><h3>常見錯誤</h3><p>中序只有在 BST 才保證排序。</p><h3>動手練習</h3><p>改變一個子節點，預測新順序。</p>",
+      "ex": "改變一個子節點，預測新順序。"
+    },
+    {
+      "id": "alin",
+      "title": "Inorder Traversal 中序走訪",
+      "group": "Algorithms",
+      "sub": "以不同順序訪問二元樹的根、左子樹及右子樹。",
+      "body": "<h3>核心觀念與使用情境</h3><p>以不同順序訪問二元樹的根、左子樹及右子樹。</p><h3>解題步驟</h3><p>空節點回傳空清單；本例組合順序為 walk(l)+[v]+walk(r)。</p><h3>複雜度</h3><p>走訪 O(n)，遞迴堆疊 O(h)；此範例清單拼接另有複製成本。</p><h3>Python 參考實作</h3><pre><code>g={1:(2,3),2:(4,5),3:(None,None),4:(None,None),5:(None,None)}\ndef walk(v):\n    if v is None:return []\n    l,r=g[v]\n    return walk(l)+[v]+walk(r)\nprint(walk(1))</code></pre><h3>預期輸出</h3><pre><code>[4, 2, 5, 1, 3]</code></pre><h3>常見錯誤</h3><p>中序只有在 BST 才保證排序。</p><h3>動手練習</h3><p>改變一個子節點，預測新順序。</p>",
+      "ex": "改變一個子節點，預測新順序。"
+    },
+    {
+      "id": "alpost",
+      "title": "Postorder Traversal 後序走訪",
+      "group": "Algorithms",
+      "sub": "以不同順序訪問二元樹的根、左子樹及右子樹。",
+      "body": "<h3>核心觀念與使用情境</h3><p>以不同順序訪問二元樹的根、左子樹及右子樹。</p><h3>解題步驟</h3><p>空節點回傳空清單；本例組合順序為 walk(l)+walk(r)+[v]。</p><h3>複雜度</h3><p>走訪 O(n)，遞迴堆疊 O(h)；此範例清單拼接另有複製成本。</p><h3>Python 參考實作</h3><pre><code>g={1:(2,3),2:(4,5),3:(None,None),4:(None,None),5:(None,None)}\ndef walk(v):\n    if v is None:return []\n    l,r=g[v]\n    return walk(l)+walk(r)+[v]\nprint(walk(1))</code></pre><h3>預期輸出</h3><pre><code>[4, 5, 2, 3, 1]</code></pre><h3>常見錯誤</h3><p>中序只有在 BST 才保證排序。</p><h3>動手練習</h3><p>改變一個子節點，預測新順序。</p>",
+      "ex": "改變一個子節點，預測新順序。"
+    },
+    {
+      "id": "altopo",
+      "title": "Topological Sort 拓樸排序",
+      "group": "Algorithms",
+      "sub": "安排具有先後依賴的任務，僅適用有向無環圖。",
+      "body": "<h3>核心觀念與使用情境</h3><p>安排具有先後依賴的任務，僅適用有向無環圖。</p><h3>解題步驟</h3><p>計算入度，從入度為零的節點開始，移除邊並更新入度。</p><h3>複雜度</h3><p>O(V+E) 時間與空間。</p><h3>Python 參考實作</h3><pre><code>from collections import deque\ng=[[1,2],[3],[3],[]]; deg=[0]*4\nfor row in g:\n    for v in row: deg[v]+=1\nq=deque(i for i in range(4) if deg[i]==0); out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        deg[v]-=1\n        if deg[v]==0:q.append(v)\nprint(out)</code></pre><h3>預期輸出</h3><pre><code>[0, 1, 2, 3]</code></pre><h3>常見錯誤</h3><p>輸出節點少於 V 代表存在環。</p><h3>動手練習</h3><p>加入 3→0 檢查環。</p>",
+      "ex": "加入 3→0 檢查環。"
+    },
+    {
+      "id": "albellman",
+      "title": "Bellman-Ford 最短路徑",
+      "group": "Algorithms",
+      "sub": "單源最短路徑允許負權邊，也可檢查可達負環。",
+      "body": "<h3>核心觀念與使用情境</h3><p>單源最短路徑允許負權邊，也可檢查可達負環。</p><h3>解題步驟</h3><p>重複鬆弛所有邊 V-1 輪，再檢查是否仍能縮短距離。</p><h3>複雜度</h3><p>O(VE) 時間、O(V) 額外空間。</p><h3>Python 參考實作</h3><pre><code>e=[(0,1,4),(0,2,5),(1,2,-2)]; d=[0,float(&quot;inf&quot;),float(&quot;inf&quot;)]\nfor _ in range(2):\n    for u,v,w in e:\n        if d[u]!=float(&quot;inf&quot;):d[v]=min(d[v],d[u]+w)\nprint(d)</code></pre><h3>預期輸出</h3><pre><code>[0, 4, 2]</code></pre><h3>常見錯誤</h3><p>不可從不可達節點鬆弛；負環不存在有限最短距離。</p><h3>動手練習</h3><p>加入可達負環並檢查第 V 輪。</p>",
+      "ex": "加入可達負環並檢查第 V 輪。"
+    },
+    {
+      "id": "alfloyd",
+      "title": "Floyd-Warshall 全點對最短路徑",
+      "group": "Algorithms",
+      "sub": "同時計算所有節點對之間的最短距離。",
+      "body": "<h3>核心觀念與使用情境</h3><p>同時計算所有節點對之間的最短距離。</p><h3>解題步驟</h3><p>依序允許節點 k 成為中繼點，更新 d[i][j]。</p><h3>複雜度</h3><p>O(V³) 時間、O(V²) 空間。</p><h3>Python 參考實作</h3><pre><code>d=[[0,3,10],[99,0,2],[99,99,0]]\nfor k in range(3):\n    for i in range(3):\n        for j in range(3): d[i][j]=min(d[i][j],d[i][k]+d[k][j])\nprint(d[0][2])</code></pre><h3>預期輸出</h3><pre><code>5</code></pre><h3>常見錯誤</h3><p>k 必須在最外層；負環需額外處理。</p><h3>動手練習</h3><p>修改 0→2 為 4。</p><h3>動畫與參考程式的差異</h3><p>參考程式的 99 為此小型範例的不可達哨兵；一般程式應使用 float(&quot;inf&quot;)。</p>",
+      "ex": "修改 0→2 為 4。"
+    },
+    {
+      "id": "alkruskal",
+      "title": "Kruskal 最小生成樹",
+      "group": "Algorithms",
+      "sub": "以最小總權重連接無向加權圖所有頂點。",
+      "body": "<h3>核心觀念與使用情境</h3><p>以最小總權重連接無向加權圖所有頂點。</p><h3>解題步驟</h3><p>將邊依權重排序，使用 Union Find 拒絕形成環的邊。</p><h3>複雜度</h3><p>O(E log E) 時間，O(V) 並查集空間。</p><h3>Python 參考實作</h3><pre><code>e=[(4,0,1),(1,1,2),(2,0,2)]; p=list(range(3)); total=0\ndef root(x):\n    while x!=p[x]:x=p[x]\n    return x\nfor w,u,v in sorted(e):\n    a,b=root(u),root(v)\n    if a!=b:p[a]=b;total+=w\nprint(total)</code></pre><h3>預期輸出</h3><pre><code>3</code></pre><h3>常見錯誤</h3><p>非連通圖只能得到生成森林。</p><h3>動手練習</h3><p>加入第四個節點。</p>",
+      "ex": "加入第四個節點。"
+    },
+    {
+      "id": "alprim",
+      "title": "Prim 最小生成樹",
+      "group": "Algorithms",
+      "sub": "從任一頂點逐步擴張已連接的集合。",
+      "body": "<h3>核心觀念與使用情境</h3><p>從任一頂點逐步擴張已連接的集合。</p><h3>解題步驟</h3><p>每次選擇跨越已訪問與未訪問集合的最小權重邊。</p><h3>複雜度</h3><p>矩陣版 O(V²)，優先佇列版通常 O(E log V)。</p><h3>Python 參考實作</h3><pre><code>e=[(4,0,1),(1,1,2),(2,0,2)]; seen={0}; total=0\nwhile len(seen)&lt;3:\n    w,u,v=min((w,u,v) for w,u,v in e if (u in seen)!=(v in seen))\n    seen.update([u,v]);total+=w\nprint(total)</code></pre><h3>預期輸出</h3><pre><code>3</code></pre><h3>常見錯誤</h3><p>不能選擇兩端皆在集合內的邊。</p><h3>動手練習</h3><p>從頂點 2 開始；本例掃描邊版成本較高。</p><h3>動畫與參考程式的差異</h3><p>動畫採逐次掃描已排序邊，非優先佇列實作；複雜度與教科書的 heap 版本不同。</p>",
+      "ex": "從頂點 2 開始；本例掃描邊版成本較高。"
+    },
+    {
+      "id": "almemo",
+      "title": "Memoization 記憶化",
+      "group": "Algorithms",
+      "sub": "重複子問題可保存結果，避免指數級重算。",
+      "body": "<h3>核心觀念與使用情境</h3><p>重複子問題可保存結果，避免指數級重算。</p><h3>解題步驟</h3><p>遞迴 Fibonacci，使用字典快取已求出的 n。</p><h3>複雜度</h3><p>O(n) 時間與 O(n) 空間（含堆疊）。</p><h3>Python 參考實作</h3><pre><code>memo={0:0,1:1}\ndef f(n):\n    if n not in memo:memo[n]=f(n-1)+f(n-2)\n    return memo[n]\nprint(f(8),len(memo))</code></pre><h3>預期輸出</h3><pre><code>21 9</code></pre><h3>常見錯誤</h3><p>快取鍵必須包含決定結果的全部狀態。</p><h3>動手練習</h3><p>改為 10 並查看快取大小。</p>",
+      "ex": "改為 10 並查看快取大小。"
+    },
+    {
+      "id": "alknapsack",
+      "title": "0/1 Knapsack 0/1 背包",
+      "group": "Algorithms",
+      "sub": "容量有限，每個物品只能選擇一次。",
+      "body": "<h3>核心觀念與使用情境</h3><p>容量有限，每個物品只能選擇一次。</p><h3>解題步驟</h3><p>dp[c] 表示容量 c 的最大價值；容量必須反向更新。</p><h3>複雜度</h3><p>O(nW) 時間、O(W) 空間，W 為容量。</p><h3>Python 參考實作</h3><pre><code>items=[(2,3),(3,4),(4,5)]; W=5; dp=[0]*(W+1)\nfor w,v in items:\n    for c in range(W,w-1,-1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[W])</code></pre><h3>預期輸出</h3><pre><code>7</code></pre><h3>常見錯誤</h3><p>正向更新會重複使用同一物品。</p><h3>動手練習</h3><p>將容量改為 4。</p>",
+      "ex": "將容量改為 4。"
+    },
+    {
+      "id": "allcs",
+      "title": "Longest Common Subsequence 最長共同子序列",
+      "group": "Algorithms",
+      "sub": "找兩個序列依序出現但不必相鄰的最長共同部分。",
+      "body": "<h3>核心觀念與使用情境</h3><p>找兩個序列依序出現但不必相鄰的最長共同部分。</p><h3>解題步驟</h3><p>字元相同取左上加一，不同取上方與左方較大值。</p><h3>複雜度</h3><p>O(mn) 時間與空間。</p><h3>Python 參考實作</h3><pre><code>a=&quot;ABCBDAB&quot;; b=&quot;BDCAB&quot;; d=[[0]*(len(b)+1) for _ in range(len(a)+1)]\nfor i,x in enumerate(a,1):\n    for j,y in enumerate(b,1):d[i][j]=d[i-1][j-1]+1 if x==y else max(d[i-1][j],d[i][j-1])\nprint(d[-1][-1])</code></pre><h3>預期輸出</h3><pre><code>4</code></pre><h3>常見錯誤</h3><p>子序列不同於連續子字串。</p><h3>動手練習</h3><p>將其中一個字串改為空字串。</p>",
+      "ex": "將其中一個字串改為空字串。"
+    },
+    {
+      "id": "allis",
+      "title": "Longest Increasing Subsequence 最長遞增子序列",
+      "group": "Algorithms",
+      "sub": "找出保持原始索引順序且嚴格遞增的最長子序列。",
+      "body": "<h3>核心觀念與使用情境</h3><p>找出保持原始索引順序且嚴格遞增的最長子序列。</p><h3>解題步驟</h3><p>dp[i] 是以 i 結尾的長度，遍歷較早且較小的值。</p><h3>複雜度</h3><p>此版 O(n²) 時間、O(n) 空間。</p><h3>Python 參考實作</h3><pre><code>a=[10,9,2,5,3,7,101,18]; d=[1]*len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j]&lt;a[i]:d[i]=max(d[i],d[j]+1)\nprint(max(d,default=0))</code></pre><h3>預期輸出</h3><pre><code>4</code></pre><h3>常見錯誤</h3><p>不可先排序原始輸入，否則失去索引順序。</p><h3>動手練習</h3><p>加入重複值。</p>",
+      "ex": "加入重複值。"
+    },
+    {
+      "id": "alrabin",
+      "title": "Rabin-Karp 滾動雜湊",
+      "group": "Algorithms",
+      "sub": "以雜湊篩選可能相符的子字串，減少逐字比較。",
+      "body": "<h3>核心觀念與使用情境</h3><p>以雜湊篩選可能相符的子字串，減少逐字比較。</p><h3>解題步驟</h3><p>窗口右移時扣除最左字元的權重，再加入新字元；雜湊相同仍驗證原文。</p><h3>複雜度</h3><p>平均 O(n+m)，碰撞多時最差 O(nm)。</p><h3>Python 參考實作</h3><pre><code>s=&quot;ababa&quot;; p=&quot;aba&quot;; m=len(p); b=31; mod=101\ndef h(t):\n    v=0\n    for c in t:v=(v*b+ord(c))%mod\n    return v\nx=h(s[:m]); y=h(p); power=pow(b,m-1,mod); out=[]\nfor i in range(len(s)-m+1):\n    if x==y and s[i:i+m]==p:out.append(i)\n    if i+m&lt;len(s):x=((x-ord(s[i])*power)*b+ord(s[i+m]))%mod\nprint(out)</code></pre><h3>預期輸出</h3><pre><code>[0, 2]</code></pre><h3>常見錯誤</h3><p>雜湊相等不代表文字相等。</p><h3>動手練習</h3><p>改變模數，觀察碰撞仍需驗證。</p>",
+      "ex": "改變模數，觀察碰撞仍需驗證。"
+    },
+    {
+      "id": "algcd",
+      "title": "Euclidean Algorithm 歐幾里得演算法",
+      "group": "Algorithms",
+      "sub": "求兩個非負整數的最大公因數。",
+      "body": "<h3>核心觀念與使用情境</h3><p>求兩個非負整數的最大公因數。</p><h3>解題步驟</h3><p>反覆以 (b,a%b) 取代 (a,b)，直到 b=0。</p><h3>複雜度</h3><p>O(log min(a,b)) 次餘數運算（正整數）。</p><h3>Python 參考實作</h3><pre><code>a,b=48,18\nwhile b:a,b=b,a%b\nprint(a)</code></pre><h3>預期輸出</h3><pre><code>6</code></pre><h3>常見錯誤</h3><p>避免 b=0 時取餘數。</p><h3>動手練習</h3><p>測試 0 與 18。</p>",
+      "ex": "測試 0 與 18。"
+    },
+    {
+      "id": "alsieve",
+      "title": "Sieve of Eratosthenes 質數篩法",
+      "group": "Algorithms",
+      "sub": "一次找出指定上限內所有質數。",
+      "body": "<h3>核心觀念與使用情境</h3><p>一次找出指定上限內所有質數。</p><h3>解題步驟</h3><p>由 2 起，將質數的倍數從 p² 開始標記為非質數。</p><h3>複雜度</h3><p>O(n log log n) 時間、O(n) 空間。</p><h3>Python 參考實作</h3><pre><code>n=20; prime=[True]*(n+1);prime[0]=prime[1]=False\np=2\nwhile p*p&lt;=n:\n    if prime[p]:\n        for j in range(p*p,n+1,p):prime[j]=False\n    p+=1\nprint([i for i in range(n+1) if prime[i]])</code></pre><h3>預期輸出</h3><pre><code>[2, 3, 5, 7, 11, 13, 17, 19]</code></pre><h3>常見錯誤</h3><p>0 與 1 不是質數。</p><h3>動手練習</h3><p>將上限改為 50。</p>",
+      "ex": "將上限改為 50。"
+    },
+    {
+      "id": "albit",
+      "title": "Bit Manipulation 位元操作",
+      "group": "Algorithms",
+      "sub": "利用 AND、OR、XOR 與移位讀取或修改旗標。",
+      "body": "<h3>核心觀念與使用情境</h3><p>利用 AND、OR、XOR 與移位讀取或修改旗標。</p><h3>解題步驟</h3><p>以 1&lt;&lt;k 建立遮罩，OR 設定、AND NOT 清除、XOR 切換。</p><h3>複雜度</h3><p>固定寬度整數單次操作 O(1)。</p><h3>Python 參考實作</h3><pre><code>x=0\nx|=1&lt;&lt;2\nprint(x)\nx^=1&lt;&lt;0\nprint(x)\nx&amp;=~(1&lt;&lt;2)\nprint(x)</code></pre><h3>預期輸出</h3><pre><code>4\n5\n1</code></pre><h3>常見錯誤</h3><p>Python 整數任意精度，成本並非永遠固定；負數需注意表示。</p><h3>動手練習</h3><p>設定第 3 位並測試遮罩。</p>",
+      "ex": "設定第 3 位並測試遮罩。"
     }
   ],
   "samples": {
@@ -3786,7 +4026,37 @@
       "dsbtree": "# 最小度數 2 的滿節點 [10,20,30] 分裂\nkeys=[10,20,30]\nmid=len(keys)//2\nprint(keys[mid],keys[:mid],keys[mid+1:])",
       "dsbplus": "leaves=[[10,20],[30,40],[50,60]]\nprint([x for leaf in leaves for x in leaf if 20<=x<=50])",
       "dssegment": "a=[2,4,6,8]\nt=[0]*8\nt[4:]=a\nfor i in range(3,0,-1): t[i]=t[2*i]+t[2*i+1]\nprint(t[1],t[2])",
-      "dsfenwick": "a=[2,4,6,8]; bit=[0]*5\nfor i,v in enumerate(a,1):\n    while i<len(bit):\n        bit[i]+=v; i+=i&-i\ni=3; total=0\nwhile i>0:\n    total+=bit[i]; i-=i&-i\nprint(total)"
+      "dsfenwick": "a=[2,4,6,8]; bit=[0]*5\nfor i,v in enumerate(a,1):\n    while i<len(bit):\n        bit[i]+=v; i+=i&-i\ni=3; total=0\nwhile i>0:\n    total+=bit[i]; i-=i&-i\nprint(total)",
+      "alspace": "a=[1,2,3,4]\ns=0\nfor x in a: s+=x*x\nb=[x*x for x in a]\nprint(s,sum(b))",
+      "alcases": "a=[3,5,7,9]\nfor t in [3,7,10]:\n    count=0\n    for x in a:\n        count+=1\n        if x==t: break\n    print(count)",
+      "alamort": "cap=1; cost=0\nfor n in range(8):\n    if n==cap:\n        cost+=n; cap*=2\n    cost+=1\nprint(cap,cost)",
+      "alheap": "a=[5,1,4,2,3]\ndef down(i,n):\n    while 2*i+1<n:\n        j=2*i+1\n        if j+1<n and a[j+1]>a[j]: j+=1\n        if a[i]>=a[j]: break\n        a[i],a[j]=a[j],a[i]; i=j\nfor i in range(len(a)//2-1,-1,-1): down(i,len(a))\nfor end in range(len(a)-1,0,-1):\n    a[0],a[end]=a[end],a[0]; down(0,end)\nprint(a)",
+      "alshell": "a=[8,3,7,1,5]\ng=len(a)//2\nwhile g:\n    for i in range(g,len(a)):\n        x=a[i]; j=i\n        while j>=g and a[j-g]>x:\n            a[j]=a[j-g]; j-=g\n        a[j]=x\n    g//=2\nprint(a)",
+      "alradix": "a=[170,45,75,90,2,802]\ne=1\nwhile max(a)//e:\n    b=[[] for _ in range(10)]\n    for x in a: b[x//e%10].append(x)\n    a=[x for row in b for x in row]; e*=10\nprint(a)",
+      "albucket": "a=[21,4,19,33,12,7]\nb=[[] for _ in range(4)]\nfor x in a: b[x//10].append(x)\nprint([x for row in b for x in sorted(row)])",
+      "alstable": "a=[(\"Amy\",80),(\"Bob\",80),(\"Chen\",95)]\nprint([name for name,score in sorted(a,key=lambda x:-x[1])])",
+      "alhash": "a=[2,7,11,15]; t=9; seen={}\nfor i,x in enumerate(a):\n    if t-x in seen:\n        print(seen[t-x],i); break\n    seen[x]=i",
+      "almono": "a=[2,1,4,3]; st=[]; ans=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<x: ans[st.pop()]=x\n    st.append(i)\nprint(ans)",
+      "almonoq": "from collections import deque\na=[1,3,2,5,4]; k=3; q=deque(); out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-k: q.popleft()\n    while q and a[q[-1]]<=x: q.pop()\n    q.append(i)\n    if i>=k-1: out.append(a[q[0]])\nprint(out)",
+      "aldivide": "a=[1,2,3,4]\ndef solve(l,r):\n    if r-l==1:return a[l]\n    m=(l+r)//2\n    return solve(l,m)+solve(m,r)\nprint(solve(0,len(a)))",
+      "alperm": "def visit(path,rest):\n    if not rest: print(path); return\n    for i,x in enumerate(rest): visit(path+[x],rest[:i]+rest[i+1:])\nvisit([],[1,2,3])",
+      "alcomb": "a=[1,2,3,4]\ndef visit(start,path):\n    if len(path)==2: print(path); return\n    for i in range(start,len(a)): visit(i+1,path+[a[i]])\nvisit(0,[])",
+      "alpre": "g={1:(2,3),2:(4,5),3:(None,None),4:(None,None),5:(None,None)}\ndef walk(v):\n    if v is None:return []\n    l,r=g[v]\n    return [v]+walk(l)+walk(r)\nprint(walk(1))",
+      "alin": "g={1:(2,3),2:(4,5),3:(None,None),4:(None,None),5:(None,None)}\ndef walk(v):\n    if v is None:return []\n    l,r=g[v]\n    return walk(l)+[v]+walk(r)\nprint(walk(1))",
+      "alpost": "g={1:(2,3),2:(4,5),3:(None,None),4:(None,None),5:(None,None)}\ndef walk(v):\n    if v is None:return []\n    l,r=g[v]\n    return walk(l)+walk(r)+[v]\nprint(walk(1))",
+      "altopo": "from collections import deque\ng=[[1,2],[3],[3],[]]; deg=[0]*4\nfor row in g:\n    for v in row: deg[v]+=1\nq=deque(i for i in range(4) if deg[i]==0); out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        deg[v]-=1\n        if deg[v]==0:q.append(v)\nprint(out)",
+      "albellman": "e=[(0,1,4),(0,2,5),(1,2,-2)]; d=[0,float(\"inf\"),float(\"inf\")]\nfor _ in range(2):\n    for u,v,w in e:\n        if d[u]!=float(\"inf\"):d[v]=min(d[v],d[u]+w)\nprint(d)",
+      "alfloyd": "d=[[0,3,10],[99,0,2],[99,99,0]]\nfor k in range(3):\n    for i in range(3):\n        for j in range(3): d[i][j]=min(d[i][j],d[i][k]+d[k][j])\nprint(d[0][2])",
+      "alkruskal": "e=[(4,0,1),(1,1,2),(2,0,2)]; p=list(range(3)); total=0\ndef root(x):\n    while x!=p[x]:x=p[x]\n    return x\nfor w,u,v in sorted(e):\n    a,b=root(u),root(v)\n    if a!=b:p[a]=b;total+=w\nprint(total)",
+      "alprim": "e=[(4,0,1),(1,1,2),(2,0,2)]; seen={0}; total=0\nwhile len(seen)<3:\n    w,u,v=min((w,u,v) for w,u,v in e if (u in seen)!=(v in seen))\n    seen.update([u,v]);total+=w\nprint(total)",
+      "almemo": "memo={0:0,1:1}\ndef f(n):\n    if n not in memo:memo[n]=f(n-1)+f(n-2)\n    return memo[n]\nprint(f(8),len(memo))",
+      "alknapsack": "items=[(2,3),(3,4),(4,5)]; W=5; dp=[0]*(W+1)\nfor w,v in items:\n    for c in range(W,w-1,-1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[W])",
+      "allcs": "a=\"ABCBDAB\"; b=\"BDCAB\"; d=[[0]*(len(b)+1) for _ in range(len(a)+1)]\nfor i,x in enumerate(a,1):\n    for j,y in enumerate(b,1):d[i][j]=d[i-1][j-1]+1 if x==y else max(d[i-1][j],d[i][j-1])\nprint(d[-1][-1])",
+      "allis": "a=[10,9,2,5,3,7,101,18]; d=[1]*len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j]<a[i]:d[i]=max(d[i],d[j]+1)\nprint(max(d,default=0))",
+      "alrabin": "s=\"ababa\"; p=\"aba\"; m=len(p); b=31; mod=101\ndef h(t):\n    v=0\n    for c in t:v=(v*b+ord(c))%mod\n    return v\nx=h(s[:m]); y=h(p); power=pow(b,m-1,mod); out=[]\nfor i in range(len(s)-m+1):\n    if x==y and s[i:i+m]==p:out.append(i)\n    if i+m<len(s):x=((x-ord(s[i])*power)*b+ord(s[i+m]))%mod\nprint(out)",
+      "algcd": "a,b=48,18\nwhile b:a,b=b,a%b\nprint(a)",
+      "alsieve": "n=20; prime=[True]*(n+1);prime[0]=prime[1]=False\np=2\nwhile p*p<=n:\n    if prime[p]:\n        for j in range(p*p,n+1,p):prime[j]=False\n    p+=1\nprint([i for i in range(n+1) if prime[i]])",
+      "albit": "x=0\nx|=1<<2\nprint(x)\nx^=1<<0\nprint(x)\nx&=~(1<<2)\nprint(x)"
     },
     "C": {
       "intro": "#include <stdio.h>\nint main(void) {\n    puts(\"Hello World!\");\n    return 0;\n}",
