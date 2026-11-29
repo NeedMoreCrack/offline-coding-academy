@@ -53,3 +53,6 @@ node labs/linux/smoke.mjs firefox
 ## v0.5.5.2 升級
 
 先停止舊 Lab server、關閉舊 Lab 分頁。詳見 `MEMORY-MANAGEMENT.md`。新版 guestRevision=2，必須執行 prepare，再重新啟動 server 及下載 Runtime。
+
+## v0.5.5.3
+Worker 啟動診斷及新版 Benchmark：見 [STABILITY.md](STABILITY.md)。Guest revision 2 不變。

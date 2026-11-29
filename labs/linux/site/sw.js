@@ -1,5 +1,5 @@
-const SHELL='oca-linux-lab-shell-v2',RUNTIME='oca-linux-lab-runtime-v2';
+const SHELL='oca-linux-lab-shell-v3',RUNTIME='oca-linux-lab-runtime-v2';
 const shell=['./','./index.html','./style.css','./app.js','./boot-state.mjs','./vm-worker.js'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{await caches.delete('oca-linux-lab-shell-v1');await caches.delete('oca-linux-lab-runtime-v1');await self.clients.claim();})()));
+self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(shell.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await caches.delete('oca-linux-lab-shell-v1');await caches.delete('oca-linux-lab-shell-v2');await caches.delete('oca-linux-lab-runtime-v1');await self.clients.claim();})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET')return;if(u.pathname.startsWith(new URL('./runtime/',self.registration.scope).pathname)){if(u.searchParams.has('download'))return;e.respondWith(caches.open(RUNTIME).then(async c=>{const committed=await c.match(new URL('./runtime/manifest.json',self.registration.scope));return committed&&await c.match(e.request)||new Response('Linux runtime not committed',{status:503});}));return;}if(e.request.mode==='navigate'){e.respondWith(caches.open(SHELL).then(c=>c.match('./index.html')));return;}e.respondWith(caches.open(SHELL).then(async c=>await c.match(e.request)||fetch(e.request)));});

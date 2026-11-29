@@ -19,3 +19,6 @@ node labs/linux/benchmark.mjs firefox --resets=10
 - 比較第 1～10 次及 30 次重置的 private/RSS 趨勢、停止 60 秒後相對同一配置 baseline 的差額、停止 CPU、開機及 Git/Bash 延遲。不以任意 RSS 門檻宣稱通過記憶體安全驗收。
 
 第三方授權、BIOS 來源與安全隔離稽核未完成；勿公開分發生成的 Linux Runtime。
+
+## Schema 3
+新增失敗步驟、重置次數、VM 階段與瀏覽器事件；詳見 [STABILITY.md](STABILITY.md)。
