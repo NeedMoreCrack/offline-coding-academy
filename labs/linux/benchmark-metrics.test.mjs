@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {processTree,summarize,cpuBetween,parseMem} from './benchmark-metrics.mjs';
+const row=(pid,ppid,rss,cpu,start='1')=>({pid,ppid,rss,cpu,start});
+test('finds descendants independent of order and excludes unrelated processes',()=>{const rows=[row(4,3,4,0),row(9,1,999,0),row(3,2,3,0),row(2,1,2,0)];assert.deepEqual(processTree(rows,2).map(r=>r.pid),[4,3,2]);assert.equal(summarize(rows,2,0).rssBytes,9);});
+test('missing browser root is rejected',()=>assert.throws(()=>summarize([row(3,2,3,0)],2,0),/missing/));
+test('CPU is percentage of one core',()=>{const a=summarize([row(2,1,1,1),row(3,2,1,1)],2,1000),b=summarize([row(2,1,1,2),row(3,2,1,2)],2,2000);assert.equal(cpuBetween(a,b).oneCorePercent,200);});
+test('PID reuse and churn flagged without false CPU delta',()=>{const a=summarize([row(2,1,1,1),row(3,2,1,1)],2,0),b=summarize([row(2,1,1,2),row(3,2,1,99,'2')],2,1000);assert.equal(cpuBetween(a,b).oneCorePercent,100);assert.equal(cpuBetween(a,b).processChurn,true);});
+test('parse guest memory in KiB',()=>assert.deepEqual(parseMem('MemTotal: 123 kB\nMemFree: 45 kB\nMemAvailable: 67 kB\nSwapTotal: 0 kB'),{MemTotalKiB:123,MemFreeKiB:45,MemAvailableKiB:67,SwapTotalKiB:0}));
+test('reject missing memory and nonpositive CPU interval',()=>{assert.throws(()=>parseMem('bad'));const a=summarize([row(2,1,1,1)],2,0);assert.equal(cpuBetween(a,a),null);});
+test('private commit is summed only if available for every process',()=>{const rows=[{...row(2,1,10,0),privateBytes:20},{...row(3,2,15,0),privateBytes:30}];assert.equal(summarize(rows,2,0).privateBytes,50);delete rows[1].privateBytes;assert.equal(summarize(rows,2,0).privateBytes,null);});

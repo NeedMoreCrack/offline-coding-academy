@@ -7,7 +7,7 @@ for(const name of names){if(!['chromium','firefox'].includes(name))throw Error('
   await page.goto(origin);await page.locator('#download').waitFor();await page.waitForFunction(()=>!document.querySelector('#download').disabled);
   await page.locator('#download').click();await page.waitForFunction(()=>window.ocaLabDiagnostics().ready,{},{timeout:240000});
   await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!document.querySelector('#boot').disabled);
-  await page.locator('#boot').click();await page.waitForFunction(()=>window.ocaLabDiagnostics().guestReady,{},{timeout:240000});
+  assert.deepEqual(await page.locator('#ram option').evaluateAll(opts=>opts.map(o=>o.value)),['256','512']);await page.locator('#boot').click();await page.waitForFunction(()=>window.ocaLabDiagnostics().guestReady,{},{timeout:240000});
   const command=async(s,expected)=>{await page.locator('#command').fill(s);await page.locator('#send').click();await page.waitForFunction(t=>window.ocaLabDiagnostics().serial.includes(t),expected,{timeout:30000});};
   // Output tokens are split in the input, so command echo cannot satisfy these assertions.
   await command("printf 'KERNEL_%s\\n' \"$(uname -s)\"",'KERNEL_Linux');
@@ -22,6 +22,6 @@ for(const name of names){if(!['chromium','firefox'].includes(name))throw Error('
   await command("if [ ! -e ~/oca-reset-test ]; then printf 'RESET_%s\\n' OK; fi",'RESET_OK');
   await page.locator('#root').check();await page.locator('#boot').click();await page.waitForFunction(()=>window.ocaLabDiagnostics().serial.includes('OCA_GUEST_READY user=root'),{},{timeout:240000});
   await command("printf 'ROOT_UID_%s\\n' \"$(id -u)\"",'ROOT_UID_0');
-  await page.locator('#stop').click();await page.waitForFunction(()=>!document.querySelector('#clear').disabled);await page.locator('#clear').click();await page.waitForFunction(()=>!window.ocaLabDiagnostics().ready);assert.equal(await page.locator('#boot').isDisabled(),true);
+  await page.locator('#stop').click();await page.waitForFunction(()=>!document.querySelector('#clear').disabled);assert.equal(await page.evaluate(()=>window.ocaLabDiagnostics().workerActive),false);assert.equal(await page.evaluate(()=>window.ocaLabDiagnostics().phase),'idle');await page.locator('#clear').click();await page.waitForFunction(()=>!window.ocaLabDiagnostics().ready);assert.equal(await page.locator('#boot').isDisabled(),true);
   console.log(`${name}: PASS actual kernel, Bash, student/root, file permissions, Git, no default route, offline reload, reset, scoped cache clear`);
 }catch(e){console.error(name,await page.evaluate(()=>window.ocaLabDiagnostics?.()).catch(()=>null));throw e;}finally{await browser.close();}}

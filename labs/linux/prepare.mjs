@@ -36,6 +36,6 @@ try{
   const notices=path.join(stage,'notices');await mkdir(notices);for(const [name,dir] of [['v86',v.dir],['xterm',x.dir]])for(const n of await readdir(dir))if(/^(license|notice|copying)/i.test(n))await cp(path.join(dir,n),path.join(notices,`${name}-${n}`),{recursive:true});
   await download(`https://raw.githubusercontent.com/copy/v86/${commit}/LICENSE`,path.join(notices,'v86-upstream-LICENSE'));
   const files=[];for(const n of ['libv86.js','v86.wasm','seabios.bin','vgabios.bin','xterm.js','xterm.css','vmlinuz','initramfs.cpio.gz','apk-installed.txt']){const b=await readFile(path.join(stage,n));if(!b.length)throw Error(`Empty ${n}`);files.push({name:n,bytes:b.length,sha256:hash(b)});}
-  await writeFile(path.join(stage,'manifest.json'),JSON.stringify({schema:1,v86,xterm,alpine,alpineImage,biosCommit:commit,npmIntegrity:{v86:v.integrity,xterm:x.integrity},files},null,2));
+  await writeFile(path.join(stage,'manifest.json'),JSON.stringify({schema:1,guestRevision:2,v86,xterm,alpine,alpineImage,biosCommit:commit,npmIntegrity:{v86:v.integrity,xterm:x.integrity},files},null,2));
   await rm(target,{recursive:true,force:true});await rename(stage,target);console.log('Prepared',target,files.reduce((s,f)=>s+f.bytes,0),'bytes');
 }catch(e){console.error('Preparation failed; existing site/runtime left unchanged until final replacement.',e.message);process.exitCode=1;}
