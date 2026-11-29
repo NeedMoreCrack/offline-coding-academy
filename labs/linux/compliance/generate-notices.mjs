@@ -1,0 +1,4 @@
+import path from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { currentInventory, work, main } from './common.mjs';
+main(async()=>{const i=await currentInventory();await mkdir(work,{recursive:true});const lines=['Offline Coding Academy — DRAFT third-party inventory','NOT a complete license notice or corresponding source offer.','Deployment BLOCKED','Manifest SHA256: '+i.manifestSha256,''];for(const g of i.groups){lines.push(g.id);for(const p of g.packages)lines.push(`  ${p.name} ${p.version} (${p.arch}) | ${p.license} | ${p.upstream}`);lines.push('');}lines.push('Separate components requiring review:',...i.nonApk,'','Review actual copyright/license texts, source completeness, kernel/firmware provenance and publication method before release.');await writeFile(path.join(work,'THIRD-PARTY-NOTICES.txt'),lines.join('\n')+'\n');console.log('Draft notices generated; Deployment BLOCKED');});

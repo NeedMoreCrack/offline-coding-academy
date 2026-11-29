@@ -19,10 +19,8 @@ try{
   const alpineImage=`${imageTag}@${selectX86Manifest(index)}`;
   console.log('Alpine linux/386 image:',alpineImage);
   const v=await pack(`v86@${v86}`,path.join(work,'v86'));const x=await pack(`@xterm/xterm@${xterm}`,path.join(work,'xterm'));
-  const meta=JSON.parse(await readFile(path.join(v.dir,'package.json'),'utf8'));
-  let commit=process.env.OCA_V86_BIOS_COMMIT||meta.gitHead;
-  if(!commit){try{commit=npm(['view',`v86@${v86}`,'gitHead']).trim()}catch{}}
-  if(!commit){commit=run('git',['ls-remote','https://github.com/copy/v86.git','HEAD']).split(/\s+/)[0];console.warn('BIOS source uses resolved upstream HEAD, not verified against npm build. Record:',commit)}
+  const commit=process.env.OCA_V86_BIOS_COMMIT||'3d290f2fcdde31e41a70374fc87fc6ba19bc6849';
+  console.warn('Pinned BIOS snapshot; corresponding firmware source/build provenance still requires audit.');
   if(!/^[0-9a-f]{40}$/i.test(commit))throw Error('Invalid BIOS commit');
   for(const n of ['libv86.js','v86.wasm'])await cp(path.join(v.dir,'build',n),path.join(stage,n));
   for(const n of ['seabios.bin','vgabios.bin'])await download(`https://raw.githubusercontent.com/copy/v86/${commit}/bios/${n}`,path.join(stage,n));
